@@ -439,7 +439,7 @@ tbody tr:last-child td{border-bottom:none}
     <button class="nav-item" data-nav="export"><span class="ico">⬇️</span><span class="txt">导出</span></button>
     <button class="nav-item" data-nav="help"><span class="ico">❓</span><span class="txt">帮助</span></button>
   </nav>
-  <div class="sidebar-foot"><div>ZUH ULD 集装器管理</div><div class="ver">v6.0 · 桌面版</div></div>
+  <div class="sidebar-foot"><div>ZUH ULD 集装器管理</div><div class="ver">v6.2 · 桌面版</div></div>
 </aside>
 <main class="main">
 <header class="topbar">
@@ -577,7 +577,7 @@ tbody tr:last-child td{border-bottom:none}
             <div class="field"><label>自重（Kg）</label><input name="tare" placeholder="如 120" inputmode="numeric" autocomplete="off"></div>
           </div>
           <div class="field"><label>备注</label><input name="remark" placeholder="选填" autocomplete="off"></div>
-          <div class="continue-tip"><span class="ico">💡</span><span>核实后直接入库。保存后保留型号/航司以便连续录入；按 <kbd>Enter</kbd> 等同保存并继续</span></div>
+          <div class="continue-tip"><span class="ico">💡</span><span>核实后直接入库。出库/预入库记录可重新入库。保存后保留型号/航司以便连续录入；按 <kbd>Enter</kbd> 等同保存并继续</span></div>
           <div style="margin-top:16px;text-align:right;">
             <button type="button" class="btn primary" id="btnVerifySaveAdd" style="width:100%;">核实无误，直接入库</button>
           </div>
@@ -738,7 +738,7 @@ tbody tr:last-child td{border-bottom:none}
     </div>
     <div class="field"><label>自重（Kg）<span style="color:#94a3b8;font-weight:400">· 按规则自动带出</span></label><input name="tare" placeholder="如 120" inputmode="numeric" autocomplete="off"></div>
     <div class="field"><label>备注</label><input name="remark" placeholder="选填" autocomplete="off"></div>
-    <div class="continue-tip"><span class="ico">💡</span><span>保存后保留「三字代码」「航司代码」，自动清空五位数字 / 自重 / 备注，可连续录入；按 <kbd>Enter</kbd> 等同「保存并继续」</span></div>
+    <div class="continue-tip"><span class="ico">💡</span><span>出库记录保存后会自动重新入库并保留履历；保存后保留「三字代码」「航司代码」，自动清空五位数字 / 自重 / 备注，可连续录入；按 <kbd>Enter</kbd> 等同「保存并继续」</span></div>
   </form></div>
   <div class="modal-foot"><button class="btn ghost" data-close="modalAdd">取消</button><button class="btn primary" id="btnSaveAdd">保存并继续</button></div>
 </div></div>
@@ -747,7 +747,7 @@ tbody tr:last-child td{border-bottom:none}
   <div class="modal-head"><h2>批量导入</h2><button class="icon-btn" data-close="modalImport">✕</button></div>
   <div class="modal-body">
     <div class="grid2">
-      <div class="field"><label>合并方式</label><select id="importMode"><option value="append">追加 —— 编号已存在则跳过</option><option value="update">更新 —— 编号已存在则更新状态/自重/所属人</option></select></div>
+      <div class="field"><label>合并方式</label><select id="importMode"><option value="append">追加 —— 编号已存在则跳过（出库/预入库仍可重新入库）</option><option value="update">更新 —— 编号已存在则更新状态/自重/所属人</option></select></div>
       <div class="field"><label>导入状态</label>
         <select id="importStatus">
           <option value="auto">自动识别（UCM/京东按电报 / CSV和编号默认预入库）</option>
@@ -867,19 +867,21 @@ tbody tr:last-child td{border-bottom:none}
   <div class="modal-head"><h2>使用帮助</h2><button class="icon-btn" data-close="modalHelp">✕</button></div>
   <div class="modal-body"><div class="hint" style="font-size:13px;line-height:2">
     <p style="margin-bottom:12px"><b>① 强制选择操作人</b><br>未选择操作人时弹出不可关闭遮罩。</p>
-    <p style="margin-bottom:12px"><b>② 操作履历</b><br>完整记录每次操作，明细中可查看谁动过、何时操作。</p>
-    <p style="margin-bottom:12px"><b>③ 导出 Excel</b><br>一键导出标准 .xlsx，支持筛选结果或全部。</p>
-    <p style="margin-bottom:12px"><b>④ 自重规则</b><br>顺丰 O3：按编号表（导入弹窗维护，支持粘贴或 Excel 上传）；京东 JG：编号表 > 航司型号规则；其他：按设置页规则或默认表。</p>
-    <p style="margin-bottom:12px"><b>⑤ 出库方式</b><br>出港需上传 UWS，调机/陆运直接确认。</p>
-    <p style="margin-bottom:12px"><b>⑥ 操作人管理</b><br>删除操作人时历史记录不删；停用卡片可点 ↺ 恢复或点 ✕ 隐藏，工具栏可一次恢复所有隐藏。</p>
-    <p style="margin-bottom:12px"><b>⑦ 数据持久化</b><br>ULD 数据、航空公司、操作人、忽略名单、自重表（O3/JG）、默认型号自重表、航司型号规则均已接入 Supabase 云端存储，多端实时同步。</p>
-    <p style="margin-bottom:12px"><b>⑧ 分页</b><br>列表按页展示，可选每页 50/100/200/500 条，全选仅对当前页生效。</p>
-    <p style="margin-bottom:12px"><b>⑨ 撤销</b><br>删除、标记损坏/良好、状态变更、批量操作后可点 toast 上「↩ 撤销」按钮在 5 秒内回滚。</p>
-    <p style="margin-bottom:12px"><b>⑩ 云端同步</b><br>修改数据后自动推送到 Supabase 云端，其他设备通过实时订阅拉取最新。以云端数据为准。</p>
-    <p style="margin-bottom:12px"><b>⑪ 操作日志中心</b><br>侧边栏「操作日志」页汇总所有 ULD 的操作履历，可按操作人 / 动作 / 关键词筛选，点编号可跳转详情。</p>
-    <p style="margin-bottom:12px"><b>⑫ 提示音</b><br>各操作自动播放轻音效（成功/警告/危险/错误）。顶栏 🔔 可开关，状态自动保存。</p>
-    <p style="margin-bottom:12px"><b>⑬ 移动端筛选</b><br>手机上点「⚙️ 筛选」展开面板，选完筛选项 / 点面板外区域 / 按 Enter 搜索会自动收起。</p>
-    <p style="margin-bottom:12px"><b>⑭ Service Worker / PWA</b><br>部署到 http/https 后可离线访问缓存资源，桌面图标全屏打开。本地 file:// 打开时不生效。</p>
+    <p style="margin-bottom:12px"><b>② 操作履历</b><br>完整记录每次操作，明细中可查看谁动过、何时操作。每个 ULD 在内存保留最近 200 条、云端/本地保留最近 100 条。</p>
+    <p style="margin-bottom:12px"><b>③ 出库后重新入库</b><br>列表「重新入库」按钮、入库核实、新增弹窗、批量导入均支持出库记录重新入库，并自动记录履历。</p>
+    <p style="margin-bottom:12px"><b>④ 导出 Excel</b><br>一键导出标准 .xlsx，支持筛选结果或全部。</p>
+    <p style="margin-bottom:12px"><b>⑤ 自重规则</b><br>顺丰 O3：按编号表（导入弹窗维护，支持粘贴或 Excel 上传）；京东 JG：编号表 > 航司型号规则；其他：按设置页规则或默认表。</p>
+    <p style="margin-bottom:12px"><b>⑥ 出库方式</b><br>出港需上传 UWS，调机/陆运直接确认。</p>
+    <p style="margin-bottom:12px"><b>⑦ 操作人管理</b><br>删除操作人时历史记录不删；停用卡片可点 ↺ 恢复或点 ✕ 隐藏，工具栏可一次恢复所有隐藏。</p>
+    <p style="margin-bottom:12px"><b>⑧ 数据持久化</b><br>ULD 数据、航空公司、操作人、忽略名单、自重表（O3/JG）、默认型号自重表、航司型号规则均已接入 Supabase 云端存储，多端实时同步。</p>
+    <p style="margin-bottom:12px"><b>⑨ 分页</b><br>列表按页展示，可选每页 50/100/200/500 条，全选仅对当前页生效。</p>
+    <p style="margin-bottom:12px"><b>⑩ 撤销</b><br>删除、标记损坏/良好、状态变更、批量操作后可点 toast 上「↩ 撤销」按钮在 5 秒内回滚。</p>
+    <p style="margin-bottom:12px"><b>⑪ 云端同步</b><br>修改数据后自动推送到 Supabase 云端，其他设备通过实时订阅拉取最新。以云端数据为准。</p>
+    <p style="margin-bottom:12px"><b>⑫ 操作日志中心</b><br>侧边栏「操作日志」页汇总所有 ULD 的操作履历，可按操作人 / 动作 / 关键词筛选，点编号可跳转详情。</p>
+    <p style="margin-bottom:12px"><b>⑬ 提示音</b><br>各操作自动播放轻音效（成功/警告/危险/错误）。顶栏 🔔 可开关，状态自动保存。</p>
+    <p style="margin-bottom:12px"><b>⑭ 移动端筛选</b><br>手机上点「⚙️ 筛选」展开面板，选完筛选项 / 点面板外区域 / 按 Enter 搜索会自动收起。</p>
+    <p style="margin-bottom:12px"><b>⑮ 导入重新入库</b><br>默认「追加」模式下，出库或预入库记录导入时会自动重新入库并保留履历，不再被跳过。</p>
+    <p style="margin-bottom:12px"><b>⑯ 性能优化</b><br>数据量大时自动使用指纹检测 + 筛选/序列化/日志缓存；本地写入延迟到空闲执行；建议单机数据量 5 万条内。</p>
   </div></div>
   <div class="modal-foot"><button class="btn ghost" data-close="modalHelp">知道了</button></div>
 </div></div>
@@ -913,7 +915,7 @@ tbody tr:last-child td{border-bottom:none}
 (function(){
 'use strict';
 
-/* ============ 应用配置（集中管理） ============ */
+/* ============ 应用配置 ============ */
 const APP_CONFIG = {
   admin: { operator: '王建辉', password: '11112222' },
   models: ['AKE','LD3','LD7','PMC','PAG','PGA','PLB','PRA','RKN','DQF','FQA','AAY'],
@@ -935,7 +937,7 @@ const APP_CONFIG = {
   }
 };
 
-/* ============ 提示音引擎（Web Audio API） ============ */
+/* ============ 提示音 ============ */
 const SoundFX = (function(){
   let ctx = null, enabled = true;
   try{ const s = localStorage.getItem('ULD_SOUND_ENABLED'); if(s !== null) enabled = (s === '1'); }catch(e){}
@@ -996,6 +998,11 @@ const SUPABASE_TABLE = APP_CONFIG.supabase.table;
 const SUPABASE_ROW_ID = APP_CONFIG.supabase.rowId;
 const CONFIG_ROW_ID = APP_CONFIG.supabase.configRowId;
 
+/* 性能相关上限 */
+const MAX_LOGS_IN_MEMORY = 200;   // 每个 ULD 内存日志上限
+const MAX_LOGS_SERIALIZE = 100;   // 序列化/云端日志上限
+const LOCAL_SAVE_DELAY = 300;     // 本地写入延迟（空闲执行）
+
 /* ============ 数据加载 ============ */
 let AIRLINES = Object.assign({}, APP_CONFIG.defaultAirlines);
 try{ const s = localStorage.getItem(AIRLINES_KEY); if(s){ const o = JSON.parse(s); if(o&&typeof o==='object'&&!Array.isArray(o)&&Object.keys(o).length) AIRLINES=o; } }catch(e){}
@@ -1013,7 +1020,6 @@ if(!OPERATORS.includes(ADMIN_OPERATOR)) OPERATORS.unshift(ADMIN_OPERATOR);
 let IGNORED_OPERATORS = new Set();
 try{ const arr = JSON.parse(localStorage.getItem(IGNORED_OPERATORS_KEY) || '[]'); if(Array.isArray(arr)) IGNORED_OPERATORS = new Set(arr.filter(x=>typeof x==='string'&&x.trim())); }catch(e){}
 
-/* ============ O3/JG 自重表 ============ */
 let O3_TARE_BY_NO = {};
 try{
   const raw = localStorage.getItem(O3_TARE_KEY);
@@ -1070,7 +1076,6 @@ try{ if(typeof supabase !== 'undefined' && supabase.createClient) supabaseClient
 let _lastLocalSaveTs = 0, _lastConfigSaveTs = 0;
 let _lastPushedSnapshot = '';
 let _lastLocalSnapshot = '';
-const rowVersion = { main: 0, config: 0 };
 
 /* ============ 变量 ============ */
 let ulds=[], uid=1;
@@ -1088,7 +1093,70 @@ let currentOperator = localStorage.getItem('ULD_CURRENT_OPERATOR') || '';
 let _undoStack = [];
 let logPage = 1;
 const LOG_PAGE_SIZE = 100;
-let _allLogsCache = null;
+
+/* ============ 性能缓存与版本 ============ */
+let _dataVersion = 0;              // 数据版本号，每次实质变更 +1
+let _lastSavedVersion = -1;        // 已保存的版本
+let _lastFingerprint = '';         // 数据轻量指纹
+let _serialCache = { v: -1, arr: null, json: '' };
+let _filterCache = { key: '', v: -1, list: null };
+let _logsCache = { v: -1, list: null };
+let _modelFilterSig = '';
+let _airlineFilterSig = '';
+let _localSaveTimer = null;
+let _pendingLocalJson = '';
+
+function bumpDataVersion(){
+  _dataVersion++;
+  _filterCache.v = -1;
+  _logsCache.v = -1;
+  _serialCache.v = -1;
+}
+
+/* 轻量指纹：用于在 render 时检测数据是否实质变更（所有写操作都会更新 time） */
+function computeFingerprint(){
+  const n = ulds.length;
+  let maxTime = 0, s1 = 0, s2 = 0, s3 = 0, g = 0, d = 0;
+  for(let i = 0; i < n; i++){
+    const u = ulds[i];
+    const t = u.time instanceof Date ? u.time.getTime() : (Number(u.time) || 0);
+    if(t > maxTime) maxTime = t;
+    const ss = u.stockStatus;
+    if(ss === 'inbound') s1++;
+    else if(ss === 'outbound') s2++;
+    else if(ss === 'preinbound') s3++;
+    const aw = u.airworthiness;
+    if(aw === 'good') g++;
+    else if(aw === 'damaged') d++;
+  }
+  return n + '|' + maxTime + '|' + s1 + '|' + s2 + '|' + s3 + '|' + g + '|' + d;
+}
+
+/* 序列化缓存：同一版本只 stringify 一次 */
+function getSerializedUlds(){
+  if(_serialCache.v === _dataVersion) return _serialCache;
+  const arr = ulds.map(u => serializeUld(u));
+  const json = JSON.stringify(arr);
+  _serialCache = { v: _dataVersion, arr, json };
+  return _serialCache;
+}
+
+/* 本地写入：延迟到空闲执行，避免阻塞主线程 */
+function scheduleLocalSave(json){
+  _pendingLocalJson = json;
+  clearTimeout(_localSaveTimer);
+  _localSaveTimer = setTimeout(()=>{
+    const j = _pendingLocalJson;
+    _pendingLocalJson = '';
+    if(!j) return;
+    const doWrite = ()=>{ try{ localStorage.setItem(ULD_DATA_KEY, j); }catch(e){ console.warn('本地保存失败', e); } };
+    if('requestIdleCallback' in window){
+      try{ requestIdleCallback(doWrite, { timeout: 1500 }); }catch(e){ doWrite(); }
+    } else {
+      doWrite();
+    }
+  }, LOCAL_SAVE_DELAY);
+}
 
 /* ============ 工具 ============ */
 const $=id=>document.getElementById(id);
@@ -1096,7 +1164,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function fmt(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
 function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());}
 
-/* ============ Toast + 撤销 + 提示音代理 ============ */
+/* ============ Toast + 撤销 ============ */
 function _rawToast(msg){
   $('toastMsg').textContent = msg;
   $('toastUndo').hidden = true;
@@ -1111,7 +1179,7 @@ function toast(msg){
     if(/^❌|密码错误|不存在|未识别|无法识别|格式不正确/.test(s)) SoundFX.play('error');
     else if(/^🗑|已删除|标记为损坏|已清空/.test(s)) SoundFX.play('danger');
     else if(/^⚠️|批量|出库|已跳过|已隐藏/.test(s)) SoundFX.play('warn');
-    else if(/^✅|已导出|已保存|已新增|已入库|已恢复|已同步|导入完成|已核实/.test(s)) SoundFX.play('success');
+    else if(/^✅|已导出|已保存|已新增|已入库|已恢复|已同步|导入完成|已核实|重新入库/.test(s)) SoundFX.play('success');
     else if(/已撤销|已开启|已关闭|已清除/.test(s)) SoundFX.play('click');
   }catch(e){}
   _rawToast(msg);
@@ -1126,7 +1194,7 @@ function toastUndo(msg, undoFn){
   _rawToast._t = setTimeout(()=>{ el.classList.remove('show'); _undoStack = []; }, APP_CONFIG.undoWindowMs);
   try{
     const s = String(msg);
-    if(/^✅|已新增|已入库|已恢复/.test(s)) SoundFX.play('success');
+    if(/^✅|已新增|已入库|已恢复|重新入库/.test(s)) SoundFX.play('success');
     else if(/^🗑|已删除|标记为损坏/.test(s)) SoundFX.play('danger');
     else if(/^⚠️/.test(s)) SoundFX.play('warn');
   }catch(e){}
@@ -1153,13 +1221,18 @@ function download(content, filename, mime){
 }
 
 /* ============ ULD 序列化 ============ */
-function serializeUld(u){
+function serializeUld(u, maxLogs){
+  const limit = maxLogs || MAX_LOGS_SERIALIZE;
+  const logs = Array.isArray(u.logs) ? u.logs.slice(0, limit).map(l=>({
+    time:(l.time instanceof Date?l.time.getTime():(Number(l.time)||Date.now())),
+    op:l.op||'', action:l.action||'', detail:l.detail||''
+  })) : [];
   return { id:u.id, no:u.no, airlineCode:u.airlineCode||'', airlineName:u.airlineName||'',
     stockStatus:u.stockStatus||'inbound', airworthiness:u.airworthiness||'good',
     tare:u.tare||'', op:u.op||'', remark:u.remark||'',
     time:(u.time instanceof Date ? u.time.getTime() : (Number(u.time)||Date.now())),
     outboundAt:(u.outboundAt ? Number(u.outboundAt) : null),
-    logs:Array.isArray(u.logs) ? u.logs.map(l=>({time:(l.time instanceof Date?l.time.getTime():(Number(l.time)||Date.now())),op:l.op||'',action:l.action||'',detail:l.detail||''})) : [] };
+    logs };
 }
 function deserializeUld(raw){
   if(!raw||typeof raw!=='object')return null;
@@ -1184,36 +1257,39 @@ const AIRWORTHINESS={good:{label:'良好',cls:'good'},damaged:{label:'损坏',cl
 function getVersionFromPayload(p){ if(!p) return 0; if(Array.isArray(p)) return 0; return Number(p._v) || 0; }
 function getDataFromPayload(p){ if(!p) return null; if(Array.isArray(p)) return p; return Array.isArray(p.data) ? p.data : null; }
 
-function saveUldsLocal(){ try{ localStorage.setItem(ULD_DATA_KEY, JSON.stringify(ulds.map(serializeUld))); }catch(e){} }
+/* 兼容旧调用：仍可通过 JSON 触发本地保存 */
+function saveUldsLocalByJson(json){ scheduleLocalSave(json); }
 
-let _saveUldsTimer = null;
 function saveUlds(){
-  const snapshot = JSON.stringify(ulds.map(serializeUld));
-  if(snapshot === _lastLocalSnapshot) return;
-  _lastLocalSnapshot = snapshot;
-  saveUldsLocal();
+  if(_lastSavedVersion === _dataVersion) return;
+  const snap = getSerializedUlds();
+  _lastSavedVersion = _dataVersion;
+  if(snap.json === _lastLocalSnapshot) return;
+  _lastLocalSnapshot = snap.json;
+  scheduleLocalSave(snap.json);
   if(!supabaseClient) return;
-  if(snapshot === _lastPushedSnapshot) return;
+  if(snap.json === _lastPushedSnapshot) return;
   clearTimeout(_saveUldsTimer);
   _saveUldsTimer = setTimeout(()=>{
-    const current = JSON.stringify(ulds.map(serializeUld));
-    if(current === _lastPushedSnapshot) return;
-    pushUldsToCloud(current);
+    const cur = getSerializedUlds();
+    if(cur.json === _lastPushedSnapshot) return;
+    pushUldsToCloud(cur.json, cur.arr);
   }, APP_CONFIG.debounce.saveUlds);
 }
 
-async function pushUldsToCloud(snapshot){
+let _saveUldsTimer = null;
+
+async function pushUldsToCloud(snapshotJson, snapshotArr){
   if(!supabaseClient) return;
   try{
     const { data } = await supabaseClient.from(SUPABASE_TABLE).select('payload').eq('id', SUPABASE_ROW_ID).maybeSingle();
     const remoteV = getVersionFromPayload(data?.payload);
     const newV = remoteV + 1;
     const now = Date.now();
-    const newPayload = { _v: newV, _t: now, data: JSON.parse(snapshot) };
+    const newPayload = { _v: newV, _t: now, data: snapshotArr };
     _lastLocalSaveTs = now;
     await supabaseClient.from(SUPABASE_TABLE).update({ payload: newPayload, updated_at: new Date().toISOString() }).eq('id', SUPABASE_ROW_ID);
-    rowVersion.main = newV;
-    _lastPushedSnapshot = snapshot;
+    _lastPushedSnapshot = snapshotJson;
   }catch(e){ console.warn('ULD 云端推送失败', e); }
 }
 
@@ -1225,7 +1301,7 @@ async function loadUlds(){
         const arr = getDataFromPayload(data.payload);
         if(Array.isArray(arr)){
           ulds = arr.map(deserializeUld).filter(Boolean);
-          rowVersion.main = getVersionFromPayload(data.payload);
+          bumpDataVersion();
           return true;
         }
       }
@@ -1237,6 +1313,7 @@ async function loadUlds(){
     const arr = JSON.parse(raw);
     if(!Array.isArray(arr)) return false;
     ulds = arr.map(deserializeUld).filter(Boolean);
+    bumpDataVersion();
     return true;
   }catch(e){ return false; }
 }
@@ -1260,7 +1337,7 @@ function cleanupExpiredOutbound(){
   return removed;
 }
 
-/* ============ 云端配置（航司/操作人/自重表） ============ */
+/* ============ 云端配置 ============ */
 function getConfigSnapshot(){
   return {
     airlines: AIRLINES, operators: OPERATORS, ignoredOperators: Array.from(IGNORED_OPERATORS),
@@ -1294,7 +1371,6 @@ async function _pushConfigToCloud(){
     const remoteV = getVersionFromPayload(data?.payload);
     const newV = remoteV + 1;
     await supabaseClient.from(SUPABASE_TABLE).update({ payload: { _v: newV, _t: Date.now(), data: getConfigSnapshot() }, updated_at: new Date().toISOString() }).eq('id', CONFIG_ROW_ID);
-    rowVersion.config = newV;
     _lastConfigSaveTs = Date.now();
   }catch(e){ console.warn('配置云端推送失败', e); }
 }
@@ -1308,7 +1384,6 @@ async function loadConfigFromCloud(){
       else if(data.payload.airlines) cfg = data.payload;
     }
     if(cfg && typeof cfg === 'object'){
-      rowVersion.config = getVersionFromPayload(data.payload);
       return applyConfigSnapshot(cfg);
     }
   }catch(e){}
@@ -1353,7 +1428,22 @@ function resolveTare(no,model,airlineCode,rawTare){
   return tareMap[m]||'—';
 }
 
-function addLog(u,op,action,detail){if(!u.logs)u.logs=[];u.logs.unshift({time:new Date(),op,action,detail:detail||''});}
+/* 写日志：内存裁剪，避免数组无限增长 */
+function addLog(u,op,action,detail){
+  if(!u.logs) u.logs=[];
+  u.logs.unshift({time:new Date(),op,action,detail:detail||''});
+  if(u.logs.length > MAX_LOGS_IN_MEMORY) u.logs.length = MAX_LOGS_IN_MEMORY;
+}
+
+/* 判断已存在记录是否允许被导入更新（出库/预入库可重新入库） */
+function canUpdateExisting(exist, targetStatus, mode){
+  if(!exist) return true;
+  if(exist.stockStatus === targetStatus) return mode === 'update';
+  if(exist.stockStatus === 'outbound' && targetStatus !== 'outbound') return true;
+  if(exist.stockStatus === 'preinbound' && targetStatus === 'inbound') return true;
+  if(exist.stockStatus === 'inbound') return true;
+  return mode === 'update';
+}
 
 /* ============ 种子数据 ============ */
 function seed(){
@@ -1434,27 +1524,49 @@ function refreshUIAfterConfigSync(){
 
 /* ============ 筛选 ============ */
 function rebuildModelFilter(){
-  const sel=$('modelFilter'); const cur=sel.value||'all';
+  const sel=$('modelFilter'); if(!sel) return;
+  const cur=sel.value||'all';
   const set={}; MODELS.forEach(m=>set[m]=true); ulds.forEach(u=>{ const m=getModel(u); if(m) set[m]=true; });
+  const sig=Object.keys(set).sort().join(',');
+  if(sig===_modelFilterSig && sel.options.length>0){
+    if(cur!=='all'&&!set[cur]){ sel.value='all'; filterModel='all'; } else { sel.value=cur; filterModel=cur; }
+    return;
+  }
+  _modelFilterSig=sig;
   let html='<option value="all">全部型号</option>';
   Object.keys(set).sort().forEach(m=>{ html+='<option value="'+esc(m)+'">'+esc(m)+'</option>'; });
-  sel.innerHTML=html; if(cur!=='all'&&!set[cur]) cur='all'; sel.value=cur; filterModel=cur;
+  sel.innerHTML=html;
+  if(cur!=='all'&&!set[cur]){ sel.value='all'; filterModel='all'; } else { sel.value=cur; filterModel=cur; }
 }
 function rebuildAirlineFilter(){
-  const sel=$('airlineFilter'); const cur=sel.value||'all'; const codes={};
+  const sel=$('airlineFilter'); if(!sel) return;
+  const cur=sel.value||'all'; const codes={};
   Object.keys(AIRLINES).forEach(c=>codes[c]=AIRLINES[c]);
   ulds.forEach(u=>{ if(u.airlineCode) codes[u.airlineCode]=u.airlineName||u.airlineCode; });
+  const sig=Object.keys(codes).sort().map(c=>c+':'+codes[c]).join('|');
+  if(sig===_airlineFilterSig && sel.options.length>0){
+    if(cur!=='all'&&!codes[cur]){ sel.value='all'; filterAirline='all'; } else { sel.value=cur; filterAirline=cur; }
+    return;
+  }
+  _airlineFilterSig=sig;
   let html='<option value="all">全部航空公司</option>';
   Object.keys(codes).sort().forEach(c=>{ html+='<option value="'+esc(c)+'">'+esc(codes[c])+'（'+esc(c)+'）</option>'; });
-  sel.innerHTML=html; if(cur!=='all'&&!codes[cur]) cur='all'; sel.value=cur; filterAirline=cur;
+  sel.innerHTML=html;
+  if(cur!=='all'&&!codes[cur]){ sel.value='all'; filterAirline='all'; } else { sel.value=cur; filterAirline=cur; }
 }
 function hasActiveFilter(){ return filterStock!=='all'||filterModel!=='all'||filterAw!=='all'||filterAirline!=='all'||keyword.trim()!==''||filterDateFrom!==''||filterDateTo!==''; }
 function getFilterKey(){ return [filterStock,filterModel,filterAw,filterAirline,keyword.trim(),filterDateFrom,filterDateTo].join('|'); }
+
+/* 筛选结果缓存：同一 filterKey + 同一数据版本直接复用 */
 function getFilteredList(){
+  const key = getFilterKey();
+  if(_filterCache.key === key && _filterCache.v === _dataVersion && _filterCache.list){
+    return _filterCache.list;
+  }
   const k=keyword.trim().toLowerCase();
   const fromTs=filterDateFrom?new Date(filterDateFrom+'T00:00:00').getTime():null;
   const toTs=filterDateTo?new Date(filterDateTo+'T23:59:59.999').getTime():null;
-  return ulds.filter(u=>{
+  const list = ulds.filter(u=>{
     const okStock=(filterStock==='all'||u.stockStatus===filterStock);
     const okModel=(filterModel==='all'||getModel(u)===filterModel);
     const okAw=(filterAw==='all'||u.airworthiness===filterAw);
@@ -1464,6 +1576,8 @@ function getFilteredList(){
     if(fromTs!==null||toTs!==null){ const t=(u.time instanceof Date?u.time:new Date(u.time)).getTime(); if(fromTs!==null&&!(t>=fromTs)) okDate=false; if(toTs!==null&&!(t<=toTs)) okDate=false; }
     return okStock&&okModel&&okAw&&okAir&&okKw&&okDate;
   }).sort((a,b)=>b.time-a.time);
+  _filterCache = { key, v: _dataVersion, list };
+  return list;
 }
 function updateDateWrap(){ const w=$('dateWrap'); if(w) w.classList.toggle('has-value', !!(filterDateFrom||filterDateTo)); }
 
@@ -1503,7 +1617,7 @@ function rowHtml(u){
   let acts='<button class="btn ghost" data-act="view" data-id="'+u.id+'">明细</button>';
   if(u.stockStatus==='preinbound') acts+='<button class="btn primary" data-act="in" data-id="'+u.id+'">确认入库</button>';
   else if(u.stockStatus==='inbound') acts+='<button class="btn warn" data-act="out" data-id="'+u.id+'">出库</button>';
-  else acts+='<button class="btn ghost" data-act="in" data-id="'+u.id+'">重新入库</button>';
+  else acts+='<button class="btn primary" data-act="in" data-id="'+u.id+'">重新入库</button>';
   if(u.airworthiness==='good') acts+='<button class="btn danger" data-act="damage" data-id="'+u.id+'">标记损坏</button>';
   else acts+='<button class="btn success" data-act="restore" data-id="'+u.id+'">标记良好</button>';
   acts+='<button class="btn danger-ghost" data-act="del" data-id="'+u.id+'">删除</button>';
@@ -1530,14 +1644,25 @@ function updateExportFilterBtn(count){
 }
 
 function render(opts){
-  _allLogsCache = null;
+  // ★ 指纹检测：数据实质变更（所有写操作更新 time）则失效缓存；skipSave 时（外部同步）直接失效
+  if(opts && opts.skipSave){
+    bumpDataVersion();
+    _lastFingerprint = computeFingerprint();
+  } else {
+    const fp = computeFingerprint();
+    if(fp !== _lastFingerprint){ _lastFingerprint = fp; bumpDataVersion(); }
+  }
+
   const key=getFilterKey();
   if(key!==lastFilterKey){ selectedIds.clear(); lastFilterKey=key; currentPage=1; }
+
   rebuildModelFilter(); rebuildAirlineFilter(); updateDateWrap();
+
   const paged = getPagedList();
   currentList = paged.items;
   const existIds = new Set(ulds.map(u=>u.id));
   selectedIds.forEach(id=>{ if(!existIds.has(id)) selectedIds.delete(id); });
+
   let cIn=0,cOut=0,cPre=0,good=0,damaged=0;
   paged.all.forEach(u=>{ if(u.stockStatus==='inbound')cIn++; else if(u.stockStatus==='outbound')cOut++; else if(u.stockStatus==='preinbound')cPre++; if(u.airworthiness==='good')good++; else if(u.airworthiness==='damaged')damaged++; });
   const total=paged.all.length, rate=total?Math.round(good/total*100):0;
@@ -1567,12 +1692,13 @@ function setupRealtime(){
           try{
             const loaded = await loadUlds();
             if(loaded){
-              const current = JSON.stringify(ulds.map(serializeUld));
-              if(current === _lastPushedSnapshot) return;
-              _lastPushedSnapshot = current;
               restoreUidFromUlds();
               const removed = cleanupExpiredOutbound();
               if(removed > 0) toast('🧹 已自动清理 '+removed+' 条超过 3 个月的出库记录');
+              const snap = getSerializedUlds();
+              _lastPushedSnapshot = snap.json;
+              _lastLocalSnapshot = snap.json;
+              _lastSavedVersion = _dataVersion;
               render({skipSave:true});
               if(!$('view-verify').hidden) renderVerifyList();
             }
@@ -1591,13 +1717,9 @@ function setupRealtime(){
   }catch(e){}
 }
 
-/* ============ 操作人视图 ============ */
-function buildOperatorCard(op,inactive,canDelete){
-  const recs=ulds.filter(u=>u.op===op);
-  const inCount=recs.filter(u=>u.stockStatus==='inbound').length;
-  const outCount=recs.filter(u=>u.stockStatus==='outbound').length;
-  const preCount=recs.filter(u=>u.stockStatus==='preinbound').length;
-  const total=recs.length;
+/* ============ 操作人视图（单次遍历统计） ============ */
+function buildOperatorCard(op, stat, inactive, canDelete){
+  const inCount = stat.in||0, outCount = stat.out||0, preCount = stat.pre||0, total = stat.total||0;
   const isAdminSelf=(op===ADMIN_OPERATOR);
   const showDel=(canDelete&&!isAdminSelf);
   const showRestore=(inactive&&canDelete);
@@ -1622,11 +1744,28 @@ function renderOperatorsView(){
   const container=$('operatorCards'); if(!container) return;
   const admin=isAdmin(); const addBtn=$('btnAddOperator'), tip=$('opAdminTip');
   if(addBtn) addBtn.style.display=admin?'':'none'; if(tip) tip.hidden=admin;
-  const activeSet=new Set(OPERATORS); const historic=new Set();
-  ulds.forEach(u=>{ if(u.op&&!activeSet.has(u.op)&&!IGNORED_OPERATORS.has(u.op)) historic.add(u.op); });
-  let html=''; OPERATORS.forEach(op=>{ html+=buildOperatorCard(op,false,admin); });
-  Array.from(historic).sort().forEach(op=>{ html+=buildOperatorCard(op,true,admin); });
+
+  // ★ 一次遍历完成所有操作人统计
+  const statMap = Object.create(null);
+  const activeSet = new Set(OPERATORS);
+  const historic = new Set();
+  for(let i=0;i<ulds.length;i++){
+    const u = ulds[i]; const op = u.op;
+    if(!op) continue;
+    let s = statMap[op];
+    if(!s){ s = statMap[op] = { total:0, in:0, out:0, pre:0 }; }
+    s.total++;
+    if(u.stockStatus==='inbound') s.in++;
+    else if(u.stockStatus==='outbound') s.out++;
+    else if(u.stockStatus==='preinbound') s.pre++;
+    if(!activeSet.has(op) && !IGNORED_OPERATORS.has(op)) historic.add(op);
+  }
+  const emptyStat = { total:0, in:0, out:0, pre:0 };
+  let html='';
+  OPERATORS.forEach(op=>{ html+=buildOperatorCard(op, statMap[op]||emptyStat, false, admin); });
+  Array.from(historic).sort().forEach(op=>{ html+=buildOperatorCard(op, statMap[op]||emptyStat, true, admin); });
   container.innerHTML=html;
+
   const el=$('opCount'); if(el) el.textContent=`活跃 ${OPERATORS.length} 人`+(historic.size?` · 已停用 ${historic.size} 人`:'')+(admin?' · 管理员视图':' · 只读视图');
   const restoreHiddenBtn=$('btnRestoreHidden');
   if(restoreHiddenBtn){
@@ -1821,11 +1960,13 @@ function handleAction(act,id){
   if(act==='in'){
     if(!checkOperator())return;
     const snap=serializeUld(u);
-    const old=STOCK[u.stockStatus]?STOCK[u.stockStatus].label:u.stockStatus;
+    const oldStatus=u.stockStatus;
+    const old=STOCK[oldStatus]?STOCK[oldStatus].label:oldStatus;
+    const isReentry = oldStatus==='outbound';
     u.stockStatus='inbound'; u.op=currentOperator; u.time=new Date(); u.outboundAt=null;
-    addLog(u,currentOperator,'确认入库',`状态变更: ${old} -> 入库`);
+    addLog(u,currentOperator,isReentry?'重新入库':'确认入库',`状态变更: ${old} -> 入库`);
     closeModal('modalDetail'); render();
-    toastUndo('✅ '+u.no+' 已入库', ()=>{ const idx=ulds.findIndex(x=>x.id===id); if(idx>=0) ulds[idx]=deserializeUld(snap); render(); toast('✅ 已撤销'); });
+    toastUndo('✅ '+u.no+' 已'+(isReentry?'重新':'')+'入库', ()=>{ const idx=ulds.findIndex(x=>x.id===id); if(idx>=0) ulds[idx]=deserializeUld(snap); render(); toast('✅ 已撤销'); });
   }
   else if(act==='out'){ showOutboundMethodModal([id]); return; }
   else if(act==='damage'){
@@ -1967,13 +2108,14 @@ function execQuickImport(goodItems,box,failedCount,op){
     const tare=item.tare||resolveTare(no,model,code,'');
     const exist=ulds.find(u=>u.no.toUpperCase()===no);
     if(exist){
-      if(mode==='append'){ skipped++; return; }
+      if(!canUpdateExisting(exist, status, mode)){ skipped++; return; }
       const oldStatus=STOCK[exist.stockStatus]?STOCK[exist.stockStatus].label:exist.stockStatus;
+      const isReenter = (exist.stockStatus==='outbound' && status!=='outbound');
       exist.stockStatus=status; exist.airlineCode=code; exist.airlineName=AIRLINES[code];
       if(tare && tare!=='—') exist.tare=tare;
       exist.op=op; exist.time=new Date();
       if(status==='outbound')exist.outboundAt=Date.now(); else exist.outboundAt=null;
-      addLog(exist,op,'快捷导入更新',`状态变更: ${oldStatus} -> ${statusLabel}`);
+      addLog(exist,op,isReenter?'重新入库':'快捷导入更新',`状态变更: ${oldStatus} -> ${statusLabel}`);
       updated++;
     } else {
       const u={id:'u'+(uid++),no,airlineCode:code,airlineName:AIRLINES[code],stockStatus:status,airworthiness:'good',tare,op,remark:'',time:new Date(),outboundAt:status==='outbound'?Date.now():null};
@@ -2139,12 +2281,14 @@ function execImportUCM(ucm,goodItems,failedCount,box,op){
     const code=item.airlineCode, tare=resolveTare(item.no,item.model,code,'');
     const exist=ulds.find(u=>u.no.toUpperCase()===item.no);
     if(exist){
-      if(mode==='append'){ skipped++; return; }
+      if(!canUpdateExisting(exist, targetStatus, mode)){ skipped++; return; }
       const oldStatus=STOCK[exist.stockStatus]?STOCK[exist.stockStatus].label:exist.stockStatus;
+      const isReenter = (exist.stockStatus==='outbound' && targetStatus!=='outbound');
       exist.stockStatus=targetStatus; exist.airlineCode=code; exist.airlineName=AIRLINES[code];
       exist.tare=tare==='—'?exist.tare:tare; exist.op=op; exist.remark=remarkText; exist.time=new Date();
       if(targetStatus==='outbound')exist.outboundAt=Date.now(); else exist.outboundAt=null;
-      addLog(exist,op,'电报导入更新',`状态变更: ${oldStatus} -> ${resultLabel}`); updated++;
+      addLog(exist,op,isReenter?'重新入库':'电报导入更新',`状态变更: ${oldStatus} -> ${resultLabel}`);
+      updated++;
     } else {
       const u={id:'u'+(uid++),no:item.no,airlineCode:code,airlineName:AIRLINES[code],stockStatus:targetStatus,airworthiness:'good',tare,op,remark:remarkText,time:new Date(),outboundAt:targetStatus==='outbound'?Date.now():null};
       addLog(u,op,'电报导入建档',`初始状态: ${resultLabel}`); ulds.push(u); added++;
@@ -2164,12 +2308,14 @@ function execImportCSV(goodRows,failedCount,tareFilled,box,op){
   goodRows.forEach(item=>{
     const exist=ulds.find(u=>u.no.toUpperCase()===item.finalNo);
     if(exist){
-      if(mode==='append'){ skipped++; return; }
+      if(!canUpdateExisting(exist, targetStatus, mode)){ skipped++; return; }
       const oldStatus=STOCK[exist.stockStatus]?STOCK[exist.stockStatus].label:exist.stockStatus;
+      const isReenter = (exist.stockStatus==='outbound' && targetStatus!=='outbound');
       exist.tare=item.tare; exist.airlineCode=item.ownerCode; exist.airlineName=AIRLINES[item.ownerCode];
       exist.stockStatus=targetStatus; exist.op=op; exist.time=new Date();
       if(targetStatus==='outbound')exist.outboundAt=Date.now(); else exist.outboundAt=null;
-      addLog(exist,op,'CSV导入更新',`状态变更: ${oldStatus} -> ${statusLabel}`); updated++;
+      addLog(exist,op,isReenter?'重新入库':'CSV导入更新',`状态变更: ${oldStatus} -> ${statusLabel}`);
+      updated++;
     } else {
       const u={id:'u'+(uid++),no:item.finalNo,airlineCode:item.ownerCode,airlineName:AIRLINES[item.ownerCode],stockStatus:targetStatus,airworthiness:'good',tare:item.tare,op,remark:'',time:new Date(),outboundAt:targetStatus==='outbound'?Date.now():null};
       addLog(u,op,'CSV导入建档',`初始状态: ${statusLabel}`); ulds.push(u); added++;
@@ -2294,7 +2440,7 @@ function renderAirlineList(){
       if(ulds.some(u=>u.airlineCode===code)){ toast('❌ 该航司下已有集装器记录'); return; }
       if(!confirm('确定删除航空公司「'+AIRLINES[code]+'」（'+code+'）吗？')) return;
       delete AIRLINES[code]; saveAirlinesConfig();
-      rebuildAirlineFilter(); renderAirlineList(); renderTareEditor();
+      _airlineFilterSig=''; rebuildAirlineFilter(); renderAirlineList(); renderTareEditor();
       toast('🗑 已删除航空公司：'+code);
     });
   });
@@ -2329,7 +2475,7 @@ $('btnAddAirline').addEventListener('click',()=>{
   if(!name){ toast('❌ 请输入航空公司名称'); nameIn.focus(); return; }
   AIRLINES[code]=name; saveAirlinesConfig();
   codeIn.value=''; nameIn.value='';
-  rebuildAirlineFilter(); fillAirlineOptions(); renderAirlineList(); renderTareEditor();
+  _airlineFilterSig=''; rebuildAirlineFilter(); fillAirlineOptions(); renderAirlineList(); renderTareEditor();
   toast('✅ 已新增航空公司：'+name+'（'+code+'）');
 });
 $('btnSaveTare').addEventListener('click',()=>{
@@ -2352,7 +2498,7 @@ function applyNav(nav){
   if(nav==='operators'){ $('view-operators').hidden=false; renderOperatorsView(); return; }
   if(nav==='verify'){ $('view-verify').hidden=false; renderVerifyList(); return; }
   if(nav==='settings'){ $('view-settings').hidden=false; renderSettings(); return; }
-  if(nav==='logs'){ $('view-logs').hidden=false; _allLogsCache=null; logPage=1; renderLogsView(); return; }
+  if(nav==='logs'){ $('view-logs').hidden=false; logPage=1; renderLogsView(); return; }
   $('view-inventory').hidden=false;
   filterStock=cfg.filter||'all';
   document.querySelectorAll('#filters .chip').forEach(c=>{ c.classList.toggle('active', c.dataset.filter===cfg.filter); });
@@ -2552,8 +2698,17 @@ $('btnVerifySelected').addEventListener('click',function(){
         const exist=ulds.find(u=>u.no.toUpperCase()===fullNo);
         if(exist){
           const st=STOCK[exist.stockStatus]||STOCK.inbound, aw=AIRWORTHINESS[exist.airworthiness]||AIRWORTHINESS.good;
-          existTip.innerHTML=`<div class="title"><span>⚠️ 该编号已存在于系统中</span><button type="button" class="btn-link" data-detail-id="${exist.id}">查看明细</button></div><div>当前状态：<b>${st.label}</b> · 适航性：<b>${aw.label}</b></div><div>操作人：${esc(exist.op||'—')} · 更新时间：${fmt(exist.time)}</div>`;
-          existTip.style.display='flex'; btnSave.disabled=true; btnSave.style.opacity='0.6'; btnSave.textContent='该编号已存在，请勿重复入库';
+          const canReenter = (exist.stockStatus==='outbound' || exist.stockStatus==='preinbound');
+          let extra='';
+          if(exist.stockStatus==='outbound') extra='<div style="color:#15803d;font-weight:600">✅ 该集装器当前为「出库」，可核实后重新入库</div>';
+          if(exist.stockStatus==='preinbound') extra='<div style="color:#15803d;font-weight:600">✅ 该集装器当前为「预入库」，可核实后直接入库</div>';
+          existTip.innerHTML=`<div class="title"><span>⚠️ 该编号已存在于系统中</span><button type="button" class="btn-link" data-detail-id="${exist.id}">查看明细</button></div><div>当前状态：<b>${st.label}</b> · 适航性：<b>${aw.label}</b></div><div>操作人：${esc(exist.op||'—')} · 更新时间：${fmt(exist.time)}</div>${extra}`;
+          existTip.style.display='flex';
+          btnSave.disabled=!canReenter;
+          btnSave.style.opacity=canReenter?'1':'0.6';
+          btnSave.textContent = canReenter
+            ? (exist.stockStatus==='outbound' ? '核实无误，重新入库' : '核实无误，确认入库')
+            : '该编号已存在，请勿重复入库';
         } else { existTip.style.display='none'; btnSave.disabled=false; btnSave.style.opacity='1'; btnSave.textContent='核实无误，直接入库'; }
       } else { existTip.style.display='none'; btnSave.disabled=false; btnSave.style.opacity='1'; btnSave.textContent='核实无误，直接入库'; }
     }
@@ -2580,16 +2735,42 @@ $('btnVerifySelected').addEventListener('click',function(){
     if(!/^[A-Z0-9]{2}$/.test(code)){ toast('❌ 航司代码必须是 2 位'); codeIn.focus(); return; }
     if(!AIRLINES[code]){ toast('❌ 航司代码「'+code+'」不在系统内'); codeIn.focus(); return; }
     const no=model+num+code;
-    if(ulds.some(u=>u.no.toUpperCase()===no)){ toast('❌ 编号 '+no+' 已存在'); numIn.focus(); return; }
     const tareRaw=tareIn.value.trim();
     const tare=resolveTare(no,model,code,tareRaw);
-    const aw=form.querySelector('select[name="airworthiness"]').value;
-    const remark=form.querySelector('input[name="remark"]').value.trim();
+    const awSel=form.querySelector('select[name="airworthiness"]');
+    const aw=awSel?awSel.value:'good';
+    const remarkIn=form.querySelector('input[name="remark"]');
+    const remark=remarkIn?remarkIn.value.trim():'';
+    const existRecord=ulds.find(u=>u.no.toUpperCase()===no);
+
+    if(existRecord){
+      if(existRecord.stockStatus==='outbound' || existRecord.stockStatus==='preinbound'){
+        const oldStatus=existRecord.stockStatus;
+        const oldLabel=STOCK[oldStatus]?STOCK[oldStatus].label:oldStatus;
+        existRecord.stockStatus='inbound';
+        existRecord.airworthiness = aw==='damaged'?'damaged':'good';
+        existRecord.airlineCode=code;
+        existRecord.airlineName=AIRLINES[code]||existRecord.airlineName||code;
+        if(tareRaw) existRecord.tare=tare;
+        else if(!existRecord.tare || existRecord.tare==='—') existRecord.tare=tare;
+        existRecord.op=op; existRecord.time=new Date(); existRecord.outboundAt=null;
+        if(remark) existRecord.remark=remark;
+        const actName = oldStatus==='outbound' ? '重新入库' : '入库核实确认';
+        addLog(existRecord, op, actName, `状态变更: ${oldLabel} -> 入库` + (remark?`，备注：${remark}`:''));
+        render(); renderVerifyList();
+        numIn.value=''; tareIn.value=''; if(remarkIn) remarkIn.value='';
+        syncAll(); numIn.focus();
+        toast('✅ '+no+' 已'+(oldStatus==='outbound'?'重新':'')+'入库');
+        return;
+      }
+      toast('❌ 编号 '+no+' 已存在（当前状态：'+(STOCK[existRecord.stockStatus]||STOCK.inbound).label+'）'); numIn.focus(); return;
+    }
+
     const u={id:'u'+(uid++),no,airlineCode:code,airlineName:AIRLINES[code],stockStatus:'inbound',airworthiness:aw,tare,op,remark,time:new Date(),outboundAt:null};
     addLog(u,op,'入库核实新建','核实无误，直接入库');
     ulds.push(u);
     render(); renderVerifyList();
-    numIn.value=''; tareIn.value=''; form.querySelector('input[name="remark"]').value='';
+    numIn.value=''; tareIn.value=''; if(remarkIn) remarkIn.value='';
     syncAll(); numIn.focus();
     toast('✅ 已核实并入库 '+no);
   }
@@ -2614,8 +2795,13 @@ $('btnVerifySelected').addEventListener('click',function(){
         const exist=ulds.find(u=>u.no.toUpperCase()===fullNo);
         if(exist){
           const st=STOCK[exist.stockStatus]||STOCK.inbound, aw=AIRWORTHINESS[exist.airworthiness]||AIRWORTHINESS.good;
-          existTip.innerHTML=`<div class="title"><span>⚠️ 该编号已存在于系统中</span><button type="button" class="btn-link" data-detail-id="${exist.id}">查看明细</button></div><div>当前状态：<b>${st.label}</b> · 适航性：<b>${aw.label}</b></div><div>操作人：${esc(exist.op||'—')} · 更新时间：${fmt(exist.time)}</div>`;
-          existTip.style.display='flex'; btnSave.disabled=true; btnSave.style.opacity='0.6'; btnSave.textContent='该编号已存在，请勿重复新增';
+          const canReenter = exist.stockStatus==='outbound';
+          let extra = canReenter ? '<div style="color:#15803d;font-weight:600">✅ 该集装器当前为「出库」，保存后将重新入库</div>' : '';
+          existTip.innerHTML=`<div class="title"><span>⚠️ 该编号已存在于系统中</span><button type="button" class="btn-link" data-detail-id="${exist.id}">查看明细</button></div><div>当前状态：<b>${st.label}</b> · 适航性：<b>${aw.label}</b></div><div>操作人：${esc(exist.op||'—')} · 更新时间：${fmt(exist.time)}</div>${extra}`;
+          existTip.style.display='flex';
+          btnSave.disabled=!canReenter;
+          btnSave.style.opacity=canReenter?'1':'0.6';
+          btnSave.textContent = canReenter ? '保存并重新入库' : '该编号已存在，请勿重复新增';
         } else { existTip.style.display='none'; btnSave.disabled=false; btnSave.style.opacity='1'; btnSave.textContent='保存并继续'; }
       } else { existTip.style.display='none'; btnSave.disabled=false; btnSave.style.opacity='1'; btnSave.textContent='保存并继续'; }
     }
@@ -2639,11 +2825,43 @@ function saveAddAndContinue(){
   if(!/^[A-Z0-9]{2}$/.test(code)){ toast('❌ 航司代码必须是 2 位'); const el=document.querySelector('#formAdd input[name="code"]'); if(el){el.focus();el.select();} return; }
   if(!AIRLINES[code]){ toast('❌ 航司代码「'+code+'」不在系统内'); const el=document.querySelector('#formAdd input[name="code"]'); if(el){el.focus();el.select();} return; }
   const no=model+num+code;
-  if(ulds.some(u=>u.no.toUpperCase()===no)){ toast('❌ 编号 '+no+' 已存在'); const el=document.querySelector('#formAdd input[name="num"]'); if(el){el.focus();el.select();} return; }
   const tareRaw=String(fd.get('tare')||'').trim();
   const tare=resolveTare(no,model,code,tareRaw);
-  const stockStatus=fd.get('stockStatus');
-  const u={id:'u'+(uid++),no,airlineCode:code,airlineName:AIRLINES[code],stockStatus,airworthiness:fd.get('airworthiness')==='damaged'?'damaged':'good',tare,op,remark:String(fd.get('remark')||'').trim(),time:new Date(),outboundAt:stockStatus==='outbound'?Date.now():null};
+  const stockStatus=fd.get('stockStatus')||'inbound';
+  const awVal=fd.get('airworthiness')==='damaged'?'damaged':'good';
+  const remarkVal=String(fd.get('remark')||'').trim();
+  const existRecord=ulds.find(u=>u.no.toUpperCase()===no);
+
+  if(existRecord){
+    if(existRecord.stockStatus==='outbound'){
+      const oldLabel=STOCK[existRecord.stockStatus]?STOCK[existRecord.stockStatus].label:existRecord.stockStatus;
+      existRecord.stockStatus=stockStatus;
+      existRecord.airworthiness=awVal;
+      existRecord.airlineCode=code;
+      existRecord.airlineName=AIRLINES[code]||existRecord.airlineName||code;
+      if(tareRaw) existRecord.tare=tare;
+      else if(!existRecord.tare || existRecord.tare==='—') existRecord.tare=tare;
+      existRecord.op=op; existRecord.time=new Date();
+      existRecord.outboundAt = stockStatus==='outbound' ? Date.now() : null;
+      if(remarkVal) existRecord.remark=remarkVal;
+      const actName = stockStatus==='outbound' ? '更新为出库' : '重新入库';
+      addLog(existRecord, op, actName, `状态变更: ${oldLabel} -> ${(STOCK[stockStatus]||STOCK.inbound).label}`);
+      render();
+      const numIn=document.querySelector('#formAdd input[name="num"]'), tareIn=document.querySelector('#formAdd input[name="tare"]'), remarkIn=document.querySelector('#formAdd input[name="remark"]');
+      if(numIn) numIn.value='';
+      if(tareIn) tareIn.value='';
+      if(remarkIn) remarkIn.value='';
+      if(typeof window.__syncThreeParts==='function') window.__syncThreeParts();
+      if(numIn){ numIn.focus(); numIn.select(); }
+      toast('✅ '+no+' 已'+(stockStatus==='outbound'?'更新为出库':'重新入库')+'，可继续录入');
+      return;
+    }
+    toast('❌ 编号 '+no+' 已存在（当前状态：'+(STOCK[existRecord.stockStatus]||STOCK.inbound).label+'）');
+    const el=document.querySelector('#formAdd input[name="num"]'); if(el){el.focus();el.select();}
+    return;
+  }
+
+  const u={id:'u'+(uid++),no,airlineCode:code,airlineName:AIRLINES[code],stockStatus,airworthiness:awVal,tare,op,remark:remarkVal,time:new Date(),outboundAt:stockStatus==='outbound'?Date.now():null};
   addLog(u,op,'手工新建',`初始状态: ${STOCK[stockStatus].label}`);
   ulds.push(u);
   render();
@@ -2860,13 +3078,26 @@ $('btnRestoreHidden').addEventListener('click',()=>{
   toast('✅ 已重新显示 '+n+' 张停用卡片');
 });
 
-/* ============ 操作日志中心 ============ */
+/* ============ 操作日志中心（带版本缓存） ============ */
 function buildAllLogs(){
-  if(_allLogsCache) return _allLogsCache;
+  if(_logsCache.v === _dataVersion && _logsCache.list) return _logsCache.list;
   const list=[];
-  ulds.forEach(u=>{ (u.logs||[]).forEach(l=>{ list.push({ time:l.time instanceof Date?l.time:new Date(Number(l.time)||Date.now()), op:l.op||'', action:l.action||'', detail:l.detail||'', uldNo:u.no, uldId:u.id }); }); });
+  for(let i=0;i<ulds.length;i++){
+    const u = ulds[i];
+    const logs = u.logs;
+    if(!logs || !logs.length) continue;
+    for(let j=0;j<logs.length;j++){
+      const l = logs[j];
+      list.push({
+        time: l.time instanceof Date ? l.time : new Date(Number(l.time)||Date.now()),
+        op: l.op||'', action: l.action||'', detail: l.detail||'',
+        uldNo: u.no, uldId: u.id
+      });
+    }
+  }
   list.sort((a,b)=>b.time-a.time);
-  _allLogsCache=list; return list;
+  _logsCache = { v: _dataVersion, list };
+  return list;
 }
 function getFilteredLogs(){
   const all=buildAllLogs();
@@ -2988,9 +3219,9 @@ setInterval(loadWeather,30*60*1000);
 /* ============ 启动 ============ */
 window.addEventListener('beforeunload', ()=>{
   try{
-    const snapshot = JSON.stringify(ulds.map(serializeUld));
-    if(snapshot !== _lastLocalSnapshot){
-      localStorage.setItem(ULD_DATA_KEY, snapshot);
+    if(_lastSavedVersion !== _dataVersion){
+      const { json } = getSerializedUlds();
+      localStorage.setItem(ULD_DATA_KEY, json);
     }
   }catch(e){}
 });
@@ -3008,20 +3239,30 @@ setInterval(()=>{
 (async function initData(){
   let loaded=false;
   try{ loaded=await loadUlds(); }catch(e){}
-  if(!loaded) seed(); else restoreUidFromUlds();
+  if(!loaded){
+    seed();
+    // 首次种子数据立即落本地
+    const snap = getSerializedUlds();
+    _lastLocalSnapshot = snap.json;
+    scheduleLocalSave(snap.json);
+    _lastSavedVersion = _dataVersion;
+  } else {
+    restoreUidFromUlds();
+  }
   let cfgLoaded=false;
   try{ cfgLoaded=await loadConfigFromCloud(); }catch(e){}
   if(cfgLoaded){ refreshUIAfterConfigSync(); }
   else { saveConfigToCloud(); }
   const removed=cleanupExpiredOutbound();
   if(removed>0) toast('🧹 已自动清理 '+removed+' 条超过 3 个月的出库记录');
+  _lastFingerprint = computeFingerprint();
   updateDateWrap(); updateSearchClear(); updateVerifySearchClear();
   render({skipSave:true}); renderVerifyList();
   setupRealtime();
   updateAdminUI();
 })();
 
-/* ============ Service Worker 注册 ============ */
+/* ============ Service Worker ============ */
 if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
   window.addEventListener('load', ()=>{
     navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('SW 注册失败:', err));
