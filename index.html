@@ -15,6 +15,7 @@
 <link rel="icon" type="image/png" href="./logo.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
 :root{--bg:#f1f5f9;--card:#fff;--line:#e2e8f0;--text:#0f172a;--muted:#64748b;--blue:#2563eb;--green:#16a34a;--red:#ef4444;--amber:#d97706;--violet:#8b5cf6;--sidebar:#0f172a;--sidebar-hover:#1e293b;--sidebar-text:#94a3b8}
 html,body{height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow:hidden;-webkit-font-smoothing:antialiased;font-size:14px;-webkit-tap-highlight-color:transparent}
@@ -34,7 +35,7 @@ button,input,select,textarea{font-family:inherit;-webkit-tap-highlight-color:tra
 .nav-sep{height:1px;background:#1e293b;margin:10px 8px}
 .sidebar-foot{padding:12px 16px 16px;border-top:1px solid #1e293b;font-size:11px;color:#475569;line-height:1.6}
 .sidebar-foot .ver{color:#334155;margin-top:2px;font-size:10.5px}
-.main{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;height:100dvh}
+.main{flex:1;display:flex;flex-direction:column;min-width:0;height:100vh;height:100dvh;position:relative}
 .topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 24px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .topbar h1{font-size:18px;font-weight:700;letter-spacing:-.01em}
 .topbar-actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
@@ -76,13 +77,16 @@ button,input,select,textarea{font-family:inherit;-webkit-tap-highlight-color:tra
 .btn-export-nos:disabled{opacity:.45;cursor:not-allowed;background:#f1f5f9;color:#94a3b8;border-color:var(--line)}
 .table-card{background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
 .table-head{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);font-size:13.5px;font-weight:600;flex-wrap:wrap;gap:10px}
+.head-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+.head-title .btn{padding:5px 12px;font-size:12px;border-radius:7px;min-height:32px}
 .table-head .muted{font-weight:500;font-size:12px;color:var(--muted)}
 .table-head .head-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .table-head .btn{padding:6px 12px;font-size:12px;border-radius:7px}
-.table-scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:13px;min-width:1080px}
-th{text-align:left;padding:10px 14px;background:#f8fafc;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;border-bottom:1px solid var(--line)}
-td{padding:11px 14px;border-bottom:1px solid #f1f5f9;white-space:nowrap}
+.table-scroll{overflow-x:auto;overscroll-behavior-x:contain}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:880px}
+th{text-align:left;padding:9px 12px;background:#f8fafc;color:var(--muted);font-size:11.5px;font-weight:600;letter-spacing:.02em;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:9px 12px;border-bottom:1px solid #f1f5f9;white-space:nowrap}
+.uld-cell{display:inline-flex;align-items:center;gap:7px}
 th.check-cell,td.check-cell{width:34px;padding-left:12px;padding-right:4px;text-align:center}
 th.check-cell input,td.check-cell input{width:15px;height:15px;cursor:pointer;accent-color:#2563eb;vertical-align:middle}
 tbody tr{cursor:pointer;transition:background .12s}tbody tr:hover{background:#f8fafc}tbody tr.selected{background:#eff6ff}tbody tr.selected:hover{background:#dbeafe}
@@ -94,9 +98,11 @@ tbody tr:last-child td{border-bottom:none}
 .badge{display:inline-flex;align-items:center;gap:5px;padding:2.5px 9px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.6}
 .badge::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
 .badge.in{color:#15803d;background:#dcfce7}.badge.out{color:#475569;background:#e2e8f0}.badge.pre{color:#b45309;background:#fef3c7}.badge.good{color:#15803d;background:#dcfce7}.badge.damaged{color:#b91c1c;background:#fee2e2}
-.row-actions{display:flex;gap:4px;align-items:center}.row-actions .btn{padding:4px 9px;font-size:11.5px;border-radius:6px}
+.row-actions{display:flex;gap:4px;align-items:center}.row-actions .btn{padding:4px 9px;font-size:11.5px;border-radius:6px;min-height:30px}
 .btn{border:none;cursor:pointer;border-radius:8px;font-size:13px;font-weight:600;padding:8px 15px;transition:.15s;font-family:inherit;white-space:nowrap;background:#f1f5f9;color:#334155;min-height:38px}
 .btn:hover{filter:brightness(.97)}.btn:active{transform:scale(.98)}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none;transform:none}
+.btn:disabled:hover,.btn[disabled]:hover{filter:none}
 .btn.primary{background:var(--blue);color:#fff}.btn.primary:hover{background:#1d4ed8}
 .btn.danger{background:var(--red);color:#fff}.btn.danger:hover{background:#dc2626}
 .btn.success{background:var(--green);color:#fff}.btn.success:hover{background:#15803d}
@@ -141,6 +147,7 @@ tbody tr:last-child td{border-bottom:none}
 .no-preview b{color:var(--blue);font-weight:700}
 .grid2{display:flex;gap:11px}.grid3{display:flex;gap:9px}
 .hint{font-size:11.5px;color:var(--muted);line-height:1.8}
+kbd{display:inline-block;padding:0 5px;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:4px;background:#f8fafc;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;font-weight:700;color:#334155;line-height:1.6;vertical-align:1px}
 .req-mark{color:#dc2626;font-weight:700;margin-left:2px}
 .continue-tip{display:flex;align-items:flex-start;gap:6px;margin-top:8px;padding:8px 11px;font-size:11.5px;font-weight:600;color:#1d4ed8;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;line-height:1.7}
 .continue-tip .ico{font-size:13px;line-height:1.5;flex:0 0 auto}
@@ -153,7 +160,10 @@ tbody tr:last-child td{border-bottom:none}
 .tpl-head .tt{font-size:12px;font-weight:700;color:#334155}
 .tpl-head .ts{font-size:10.5px;color:var(--muted);margin-top:2px}
 .tpl-btns{display:flex;gap:6px;flex:0 0 auto;align-items:center;flex-wrap:wrap}.tpl-btns .btn{padding:5px 10px;font-size:11.5px}
+.quick-unify{min-height:32px;padding:5px 8px;font-size:11.5px;font-weight:700;max-width:190px;border-color:#a5b4fc;color:#3730a3;background:#fff}
+.quick-unify:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(99,102,241,.15)}
 .tpl-text{width:100%;padding:10px 12px;border:none;background:#fff;outline:none;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.95;white-space:pre;overflow:auto;resize:vertical;min-height:120px;color:var(--text)}
+#o3TareText,#jgTareText{min-height:88px}
 .quick-box{border:1px solid #c7d2fe;border-radius:10px;overflow:hidden;background:#eef2ff;margin-bottom:14px}
 .quick-box .tpl-head{background:#e0e7ff;border-bottom-color:#c7d2fe}
 .quick-box .tt{color:#3730a3}.quick-box .ts{color:#4f46e5}
@@ -168,6 +178,7 @@ tbody tr:last-child td{border-bottom:none}
 .ucm-meta span b{color:#1e3a8a;font-weight:700}
 .ucm-dist{font-size:12px;color:#475569;margin-bottom:8px;line-height:1.9}
 .ucm-dist .m{display:inline-block;background:#dbeafe;color:#1e40af;font-weight:700;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;padding:1px 6px;border-radius:5px;margin-right:4px}
+.ucm-dist .tv{color:#15803d;font-weight:700;margin-left:4px;font-size:10.5px}.ucm-dist .tv.none{color:#b91c1c}
 .ucm-chips{display:flex;flex-wrap:wrap;gap:4px;max-height:96px;overflow-y:auto;padding-top:2px}
 .ucm-chip{font-size:10.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#fff;border:1px solid #bfdbfe;border-radius:5px;padding:1px 6px;color:#1e40af;white-space:nowrap}
 .ucm-more{font-size:11px;color:#64748b;padding:2px 4px}
@@ -198,6 +209,14 @@ tbody tr:last-child td{border-bottom:none}
 .method-card .ico{font-size:32px;margin-bottom:10px;display:block}
 .method-card .title{font-weight:700;font-size:14px;margin-bottom:4px}
 .method-card .desc{font-size:11.5px;color:var(--muted);line-height:1.5}
+/* ★ 新增：UWS 拖拽识别区 */
+.uws-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:2px dashed #bfdbfe;border-radius:12px;padding:28px 18px;background:#f8fbff;cursor:pointer;transition:.15s;text-align:center;margin-bottom:16px;position:relative}
+.uws-drop:hover,.uws-drop.dragover{border-color:#3b82f6;background:#eff6ff;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+.uws-drop-icon{font-size:34px;line-height:1;opacity:.85}
+.uws-drop-title{font-size:13.5px;font-weight:700;color:#1d4ed8}
+.uws-drop-sub{font-size:11.5px;color:#64748b}
+.uws-drop-file{font-size:11.5px;color:#15803d;font-weight:600;margin-top:4px;word-break:break-all;max-width:100%}
+.uws-drop-file[hidden]{display:none}
 .op-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
 .op-toolbar-title{display:flex;align-items:baseline;gap:10px;font-size:14px;font-weight:700;color:var(--text)}
 .op-toolbar-title .muted{font-size:12px;font-weight:500;color:var(--muted)}
@@ -288,6 +307,18 @@ tbody tr:last-child td{border-bottom:none}
 .tare-row label{width:70px;font-weight:600;color:#475569}
 .tare-row input{padding:6px 10px;border:1px solid var(--line);border-radius:8px;width:100px;font-size:13px;min-height:34px}
 .tare-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px}
+.chip.chip-verify{background:#ecfdf5;color:#047857;border-color:#a7f3d0;font-weight:700}
+.chip.chip-verify:hover{background:#d1fae5;border-color:#6ee7b7}
+:focus-visible{outline:2px solid #93c5fd;outline-offset:1px}
+.loadbar{position:absolute;left:0;right:0;top:0;height:2px;z-index:50;background:linear-gradient(90deg,transparent,#2563eb,#8b5cf6,transparent);background-size:40% 100%;background-repeat:no-repeat;animation:loadslide 1.1s linear infinite;opacity:0;transition:opacity .2s}
+.loadbar.on{opacity:1}
+.loadbar.done{opacity:0;animation:none}
+@keyframes loadslide{0%{background-position:-40% 0}100%{background-position:140% 0}}
+.btn.loading{opacity:.6;pointer-events:none}
+.page-total{color:#94a3b8;font-size:12px;margin-left:2px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
 @media (max-width:1000px) and (min-width:769px){
   .sidebar{width:64px;flex:0 0 64px}.brand{padding:16px 0;justify-content:center}.brand>div:last-child{display:none}.nav-item{justify-content:center;padding:10px 0}.nav-item .txt{display:none}.nav-item .ico{font-size:16px}.sidebar-foot{display:none}
 }
@@ -295,9 +326,9 @@ tbody tr:last-child td{border-bottom:none}
   .app{flex-direction:column;height:100vh;height:100dvh}
   .sidebar{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;flex:0 0 auto;flex-direction:row;overflow:visible;z-index:60;padding:0;border-top:1px solid #1e293b;padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -4px 20px rgba(0,0,0,.15)}
   .brand,.nav-sep,.sidebar-foot{display:none}
-  .nav{display:flex;flex-direction:row;padding:0;flex:0 0 auto;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav{display:flex;flex-direction:row;padding:0;flex:0 0 auto;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;scroll-snap-type:x proximity}
   .nav::-webkit-scrollbar{display:none}
-  .nav-item{flex-direction:column;gap:2px;padding:8px 4px 10px;font-size:10px;border-radius:0;margin-bottom:0;flex:0 0 auto;min-width:62px;min-height:56px;justify-content:center;text-align:center;position:relative}
+  .nav-item{flex-direction:column;gap:2px;padding:8px 4px 10px;font-size:10px;border-radius:0;margin-bottom:0;flex:0 0 auto;width:auto;min-width:62px;min-height:56px;justify-content:center;text-align:center;position:relative;scroll-snap-align:center}
   .nav-item .ico{font-size:20px;width:auto;line-height:1}.nav-item .txt{font-size:10px;font-weight:500;letter-spacing:0}
   .nav-item.active{background:transparent;color:#fff}
   .nav-item.active::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:3px;background:var(--blue);border-radius:0 0 3px 3px}
@@ -330,11 +361,14 @@ tbody tr:last-child td{border-bottom:none}
   .filters-right .btn-export-nos,.filters-right .btn-export-filter{grid-column:span 1;min-height:40px;font-size:12.5px;padding:8px 8px}
   .table-card{background:transparent;border:none;box-shadow:none;border-radius:0;overflow:visible}
   .table-head{flex-direction:column;align-items:stretch;padding:0 0 12px 0;border-bottom:none;gap:8px}
-  .table-head>span:first-child{display:none}
+  .table-head .head-title{width:100%}
+  .table-head .head-title .ht-txt{flex:0 0 auto;font-size:13px}
+  .table-head .head-title .btn{flex:1 1 auto;min-height:40px;font-size:12px;justify-content:center}
   .table-head .head-right{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .table-head .head-right .muted{grid-column:1/-1;margin-bottom:4px;font-size:12px}
   .table-head .head-right .btn{padding:9px 8px;font-size:11.5px;min-height:40px}
   .table-scroll{overflow:visible}
+  .table-scroll table{min-width:0!important}
   table,thead,tbody,tbody tr{display:block;min-width:0;width:100%}
   thead{display:none}
   tbody tr{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 46px 12px 14px;margin-bottom:10px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
@@ -384,6 +418,10 @@ tbody tr:last-child td{border-bottom:none}
   .page-btns{justify-content:space-between;gap:6px}
   .page-btns .pg-btn{flex:1;justify-content:center}
   .page-jump{flex:1;justify-content:center}
+  .quick-unify{max-width:none;flex:1 1 auto;min-height:40px;font-size:13px}
+  .uws-drop{padding:22px 14px}
+  .uws-drop-icon{font-size:30px}
+  .uws-drop-title{font-size:13px}
 }
 @media (max-width:480px){
   .stat-num{font-size:17px}.stat-label{font-size:10px}
@@ -391,6 +429,45 @@ tbody tr:last-child td{border-bottom:none}
   .topbar-actions .btn{font-size:11.5px;padding:8px 4px}
   .field .no-parts input{font-size:15px;padding:10px 2px}
 }
+
+/* ===== 货站系统对接（基础管理 / ULD管理） ===== */
+.cargo-hero{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(135deg,#0f172a,#1e293b);color:#e2e8f0;border-radius:14px;padding:16px 20px;margin-bottom:16px}
+.cargo-hero-title{font-size:15.5px;font-weight:700;letter-spacing:.01em}
+.cargo-hero-sub{font-size:12px;color:#94a3b8;margin-top:5px;line-height:1.7}
+.cargo-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:700;background:#334155;color:#cbd5e1;white-space:nowrap}
+.cargo-pill::before{content:'';width:7px;height:7px;border-radius:50%;background:#94a3b8}
+.cargo-pill.on{background:rgba(22,163,74,.18);color:#86efac}.cargo-pill.on::before{background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.22)}
+.cargo-pill.err{background:rgba(239,68,68,.18);color:#fca5a5}.cargo-pill.err::before{background:#ef4444}
+.cargo-pill.warn{background:rgba(217,119,6,.18);color:#fcd34d}.cargo-pill.warn::before{background:#f59e0b}
+.cargo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.cargo-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cargo-card h3{font-size:13.5px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cargo-card h3 small{font-weight:500;font-size:11px;color:var(--muted)}
+.cargo-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.cargo-switch{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#334155;cursor:pointer;padding:6px 0}
+.cargo-switch input{width:18px;height:18px;accent-color:#2563eb;cursor:pointer}
+.cargo-token{font-size:11.5px;color:var(--muted);line-height:1.8;word-break:break-all}
+.cargo-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cargo-stat{background:#f8fafc;border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.cargo-stat .k{font-size:11px;color:var(--muted);font-weight:600}
+.cargo-stat .v{font-size:18px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+.cargo-stat.p .v{color:#b45309}.cargo-stat.f .v{color:#b91c1c}.cargo-stat.s .v{color:#15803d}
+.cargo-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.cargo-badge.ok{background:#dcfce7;color:#15803d}.cargo-badge.wait{background:#fef3c7;color:#b45309}.cargo-badge.fail{background:#fee2e2;color:#b91c1c}.cargo-badge.seed{background:#e2e8f0;color:#475569}
+.cargo-log{max-height:260px;overflow:auto;padding:10px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.9;background:#0b1220;color:#94a3b8;border-radius:0 0 12px 12px}
+.cargo-log .ok{color:#4ade80}.cargo-log .err{color:#f87171}.cargo-log .warn{color:#fbbf24}
+.cargo-log .t{color:#475569;margin-right:6px}
+.cargo-progress{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden;margin:10px 0 6px}
+.cargo-progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2563eb,#22c55e);transition:width .2s}
+.cargo-cloud{display:flex;align-items:flex-start;gap:6px;font-size:11.5px;line-height:1.8;color:#475569;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;padding:7px 10px;margin-top:10px;word-break:break-all}
+.cargo-cloud b{color:#1d4ed8}
+.cargo-err{background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;padding:8px 10px;border-radius:8px;line-height:1.7;margin-top:8px}
+.cargo-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#f8fafc;color:var(--muted);white-space:nowrap;font-family:inherit}
+.cargo-chip::before{content:'';width:7px;height:7px;border-radius:50%;background:#cbd5e1}
+.cargo-chip.on{background:#f0fdf4;border-color:#bbf7d0;color:#15803d}.cargo-chip.on::before{background:#22c55e}
+.cargo-chip.err{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.cargo-chip.err::before{background:#ef4444}
+.cargo-chip.warn{background:#fffbeb;border-color:#fde68a;color:#b45309}.cargo-chip.warn::before{background:#f59e0b}
+@media(max-width:768px){.cargo-grid{grid-template-columns:1fr}.cargo-hero{padding:14px 16px}.cargo-chip{flex:1 1 0;justify-content:center;min-width:0;padding:8px 6px;font-size:11.5px;min-height:40px;overflow:hidden;text-overflow:ellipsis}}
 </style>
 <script>
 (function(){
@@ -417,7 +494,7 @@ tbody tr:last-child td{border-bottom:none}
 <aside class="sidebar">
   <div class="brand">
     <div class="brand-logo">
-      <img src="./logo.png" alt="ZUH" onerror="this.style.display='none';this.parentElement.innerHTML='ZUH';this.parentElement.style.color='#fff';this.parentElement.style.background='var(--blue)';">
+      <img src="./logo.png" alt="ZUH" onerror="var p=this.parentElement;if(!p)return;this.style.display='none';p.textContent='ZUH';p.style.color='#fff';p.style.background='var(--blue)';p.style.fontWeight='800';p.style.fontSize='15px';">
     </div>
     <div>
       <div class="brand-name">ZUH ULD</div>
@@ -433,15 +510,17 @@ tbody tr:last-child td{border-bottom:none}
     <button class="nav-item" data-nav="logs"><span class="ico">📋</span><span class="txt">操作日志</span></button>
     <div class="nav-sep"></div>
     <button class="nav-item" data-nav="operators"><span class="ico">👤</span><span class="txt">操作人</span></button>
+    <button class="nav-item" data-nav="cargo" id="navCargo" hidden><span class="ico">🔗</span><span class="txt">货站对接</span></button>
     <button class="nav-item" data-nav="settings" id="navSettings" hidden><span class="ico">⚙️</span><span class="txt">设置</span></button>
     <div class="nav-sep"></div>
     <button class="nav-item" data-nav="import"><span class="ico">⬆️</span><span class="txt">导入</span></button>
     <button class="nav-item" data-nav="export"><span class="ico">⬇️</span><span class="txt">导出</span></button>
     <button class="nav-item" data-nav="help"><span class="ico">❓</span><span class="txt">帮助</span></button>
   </nav>
-  <div class="sidebar-foot"><div>ZUH ULD 集装器管理</div><div class="ver">v6.2 · 桌面版</div></div>
+  <div class="sidebar-foot"><div>ZUH ULD 集装器管理</div><div class="ver">v6.6.0 · 货站云同步版</div></div>
 </aside>
 <main class="main">
+<div class="loadbar" id="loadBar"></div>
 <header class="topbar">
   <div>
     <h1 id="pageTitle">ZUH ULD 集装器管理</h1>
@@ -458,8 +537,10 @@ tbody tr:last-child td{border-bottom:none}
     </div>
     <button class="btn ghost" id="btnImport">⬆ 导入</button>
     <button class="btn ghost" id="btnExport">⬇ 导出</button>
-    <button class="btn primary" id="btnAdd">＋ 新增</button>
+    <button class="btn primary" id="btnAdd" title="新增集装器（快捷键 N）">＋ 新增</button>
     <button class="btn success" id="btnTopVerifyNav">✅ 入库核实</button>
+    <button class="btn ghost" id="btnSync" title="从云端重新拉取最新数据与配置">🔄</button>
+    <button class="cargo-chip" id="cargoChip" type="button" title="打开货站系统对接" hidden>货站未登录</button>
     <button class="btn ghost" id="btnSoundToggle" title="提示音开关" style="font-size:16px;padding:8px 10px;min-width:38px">🔔</button>
   </div>
 </header>
@@ -481,7 +562,7 @@ tbody tr:last-child td{border-bottom:none}
           <button class="chip" data-filter="inbound">入库</button>
           <button class="chip" data-filter="outbound">出库</button>
           <button class="chip" data-filter="preinbound">预入库</button>
-          <button class="chip" id="chipVerifyNav" style="background:#ecfdf5;color:#047857;border-color:#a7f3d0;font-weight:700;">✅ 入库核实</button>
+          <button class="chip chip-verify" id="chipVerifyNav">✅ 入库核实</button>
         </div>
         <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false">
           <span class="ico">⚙️</span>
@@ -502,16 +583,19 @@ tbody tr:last-child td{border-bottom:none}
         </div>
         <div class="search-box">
           <span class="ico">🔍</span>
-          <input id="search" type="text" inputmode="numeric" placeholder="搜索编号 / 航司 / 操作人" autocomplete="off">
+          <input id="search" type="text" placeholder="搜索编号 / 航司 / 操作人" autocomplete="off" aria-label="搜索编号、航司或操作人" title="按 Ctrl+K 或 / 快速定位到搜索框">
           <button class="search-clear" id="searchClear" type="button" title="清空搜索" hidden>✕</button>
         </div>
         <button class="btn-export-nos" id="btnExportNos">⬇ 导出编号</button>
-        <button class="btn-export-filter" id="btnExportFilter">⬇ 导出筛选结果</button>
+        <button class="btn-export-filter" id="btnExportFilter" hidden>⬇ 导出筛选结果</button>
       </div>
     </div>
     <div class="table-card">
       <div class="table-head">
-        <span>集装器明细</span>
+        <div class="head-title">
+          <span class="ht-txt">集装器明细</span>
+          <button class="btn warn" id="btnTopOutbound" title="勾选后点此选择出库方式；未勾选时默认打开 UWS 出库（可选择 / 拖入识别）">📤 出库</button>
+        </div>
         <div class="head-right">
           <span class="muted" id="listCount"></span>
           <button class="btn success" id="btnBatchIn" style="display:none;">📥 批量入库 (0)</button>
@@ -522,14 +606,14 @@ tbody tr:last-child td{border-bottom:none}
       </div>
       <div class="table-scroll"><table>
         <thead><tr>
-          <th class="check-cell"><input type="checkbox" id="checkAll" title="全选 / 取消全选当前页"></th>
-          <th>型号</th><th>集装器编号</th><th>自重（KG）</th><th>航空公司</th><th>航司代码</th>
+          <th class="check-cell"><input type="checkbox" id="checkAll" title="全选 / 取消全选当前页" aria-label="全选当前页"></th>
+          <th>集装器编号</th><th>自重（KG）</th><th>航空公司</th>
           <th>库存状态</th><th>适航性</th><th>操作人</th><th>更新时间</th><th>操作</th>
         </tr></thead>
         <tbody id="tbody"></tbody>
       </table></div>
       <div class="pagination" id="pagination">
-        <div class="page-info"><span id="pageInfo">—</span></div>
+        <div class="page-info"><span id="pageInfo">—</span><span class="page-total" id="pageTotal"></span></div>
         <div class="page-btns">
           <button class="pg-btn" id="pagePrev">← 上一页</button>
           <span class="page-jump">第 <input id="pageJump" type="number" min="1" value="1"> 页</span>
@@ -590,7 +674,7 @@ tbody tr:last-child td{border-bottom:none}
         </div>
         <div class="search-box" style="margin-bottom:12px;width:100%;">
           <span class="ico">🔍</span>
-          <input id="verifySearch" type="text" inputmode="numeric" placeholder="搜索预入库编号 / 航空公司" autocomplete="off" style="width:100%;min-height:40px;">
+          <input id="verifySearch" type="text" placeholder="搜索预入库编号 / 航空公司" autocomplete="off" style="width:100%;min-height:40px;" aria-label="搜索预入库编号或航空公司">
           <button class="search-clear" id="verifySearchClear" type="button" title="清空搜索" hidden>✕</button>
         </div>
         <div class="verify-table-wrap">
@@ -625,6 +709,110 @@ tbody tr:last-child td{border-bottom:none}
         <button class="btn primary" id="btnSaveTare" style="margin-top:12px">保存自重规则</button>
         <div class="hint" style="margin-top:8px">仅影响新建 / 导入时自动带出，已存在记录不自动更新；留空表示不设置该型号。</div>
       </div>
+    </div>
+  </div>
+
+  <div id="view-cargo" hidden>
+    <div class="cargo-hero">
+      <div>
+        <div class="cargo-hero-title">🔗 珠海机场货站系统 · 基础管理 / ULD管理</div>
+        <div class="cargo-hero-sub">把本地集装器台账自动写入货站系统 ULD 管理：新增建档、自重与承运人校正、在港 / 出港（核销）状态同步。</div>
+      </div>
+      <div class="cargo-pill" id="cargoPill">未登录</div>
+    </div>
+
+    <div class="cargo-grid">
+      <div class="cargo-card">
+        <h3>① 连接货站系统 <small>账号登录或粘贴 Token</small></h3>
+        <div class="field" style="margin-bottom:10px">
+          <label>接口地址</label>
+          <input id="cargoApiBase" placeholder="http://61.145.253.220:7799" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="cargo-row">
+          <button class="btn primary" id="btnCargoLogin">登录货站系统</button>
+          <button class="btn ghost" id="btnCargoToken">粘贴 Token</button>
+          <button class="btn ghost" id="btnCargoTest">测试连接</button>
+        </div>
+        <div class="cargo-token" id="cargoTokenInfo">尚未登录</div>
+        <label class="cargo-switch" style="margin-top:6px"><input type="checkbox" id="cargoShareToken"> 多端共用登录（Token 存云端，默认开启）</label>
+        <div class="hint" style="margin-top:2px">默认开启：在一台设备登录后 Token 会同步到云端，其他设备免登录直接推送；取消勾选则仅本机保存，并清除云端 Token。Token 具备货站台账写入权限，请只在内部设备上使用。</div>
+      </div>
+
+      <div class="cargo-card">
+        <h3>② 同步规则</h3>
+        <label class="cargo-switch"><input type="checkbox" id="cargoAuto"> 启用自动同步（本地变更后自动推送）</label>
+        <label class="cargo-switch"><input type="checkbox" id="cargoReconcile"> 每小时自动全量比对（读取货站台账并修正差异）</label>
+        <div class="cargo-token" id="cargoReconInfo" style="margin:-2px 0 2px">下次自动比对：未启用</div>
+        <div class="grid2" style="margin:10px 0">
+          <div class="field" style="margin-bottom:0">
+            <label>国内 / 国际</label>
+            <select id="cargoDomestic" class="sel" style="max-width:none;width:100%">
+              <option value="2">国际（默认）</option><option value="1">国内</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>自重单位</label>
+            <select id="cargoUnit" class="sel" style="max-width:none;width:100%">
+              <option value="1">千克（kg）</option><option value="1000">克（g）</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:10px">
+          <label>同步范围</label>
+          <select id="cargoScope" class="sel" style="max-width:none;width:100%">
+            <option value="active">在港记录 + 已同步记录的出港</option><option value="all">全部记录（含历史出港）</option>
+          </select>
+        </div>
+        <div class="cargo-row" style="margin-bottom:0">
+          <button class="btn primary" id="btnCargoSaveCfg">保存设置</button>
+          <span class="cargo-token" id="cargoWeightMode">自重单位：自动识别</span>
+        </div>
+        <div class="hint" style="margin-top:8px">若货站 ULD 列表里的自重比实际偏大/偏小 1000 倍，把「自重单位」改成克，再点「全量比对同步」即可修正。</div>
+        <div class="cargo-cloud" id="cargoCloudInfo">☁️ 多端云同步：正在连接…</div>
+        <div class="hint" style="margin-top:6px">同步状态、同步日志与同步规则保存在云端，多端实时共享；同一时刻只有一台设备向货站写入（同步锁 90 秒自动续期 / 过期释放），避免重复建档、重复核销。其他设备写入的台账也会自动补推。</div>
+      </div>
+
+      <div class="cargo-card">
+        <h3>③ 数据同步 <small>本地 → 货站</small></h3>
+        <div class="cargo-stat-grid">
+          <div class="cargo-stat"><div class="k">范围内记录</div><div class="v" id="cargoCntTotal">0</div></div>
+          <div class="cargo-stat s"><div class="k">已同步</div><div class="v" id="cargoCntOk">0</div></div>
+          <div class="cargo-stat p"><div class="k">待同步</div><div class="v" id="cargoCntWait">0</div></div>
+          <div class="cargo-stat f"><div class="k">失败</div><div class="v" id="cargoCntFail">0</div></div>
+        </div>
+        <div class="cargo-row">
+          <button class="btn primary" id="btnCargoSync">立即同步待同步</button>
+          <button class="btn ghost" id="btnCargoFull">全量比对同步</button>
+          <button class="btn ghost" id="btnCargoSeed">标记为已同步</button>
+        </div>
+        <div class="cargo-progress" id="cargoProgWrap" hidden><i id="cargoProgBar"></i></div>
+        <div class="cargo-token" id="cargoProgTxt" hidden></div>
+      </div>
+    </div>
+
+    <div class="table-card" style="margin-top:16px">
+      <div class="table-head">
+        <div class="head-title"><span class="ht-txt">📋 同步明细</span><span class="muted" id="cargoListCount"></span></div>
+        <div class="head-right">
+          <select class="sel" id="cargoFilter" style="max-width:150px">
+            <option value="all">全部状态</option><option value="wait">待同步</option><option value="fail">失败</option><option value="ok">已同步</option>
+          </select>
+          <button class="btn ghost" id="btnCargoRefresh">↻ 刷新</button>
+        </div>
+      </div>
+      <div class="table-scroll"><table style="min-width:900px">
+        <thead><tr><th>ULD 编号</th><th>本地状态</th><th>自重（KG）</th><th>航司</th><th>货站状态</th><th>同步结果</th><th>时间</th><th>操作</th></tr></thead>
+        <tbody id="cargoTbody"></tbody>
+      </table></div>
+      <div class="empty" id="cargoEmpty" hidden><span class="big">🔗</span>暂无记录</div>
+    </div>
+
+    <div class="table-card" style="margin-top:16px">
+      <div class="table-head">
+        <div class="head-title"><span class="ht-txt">🧾 同步日志</span></div>
+        <div class="head-right"><button class="btn ghost" id="btnCargoClearLog">清空日志</button></div>
+      </div>
+      <div class="cargo-log" id="cargoLog"></div>
     </div>
   </div>
 
@@ -760,7 +948,10 @@ tbody tr:last-child td{border-bottom:none}
     <div class="quick-box">
       <div class="tpl-head">
         <div><div class="tt">⚡ 纯编号快捷导入</div><div class="ts">支持：① 完整编号 ② 型号+数字 ③ 纯 5 位数字（自动与 O3/JG 自重表匹配补全）</div></div>
-        <div class="tpl-btns"><button class="btn primary" id="btnQuickImport">导入</button></div>
+        <div class="tpl-btns">
+          <select class="sel quick-unify" id="quickAirline" title="后续统一航司：为不含航司代码的编号统一补全"></select>
+          <button class="btn primary" id="btnQuickImport">导入</button>
+        </div>
       </div>
       <textarea id="quickNoText" class="tpl-text" placeholder="支持三种格式，每行一个或空格 / 逗号分隔：&#10;① 完整编号：PAG50046JG&#10;② 型号+数字：PAG51402（按 JG/O3 自重表补全航司代码）&#10;③ 纯 5 位数字：51402（按 JG/O3 自重表自动补全完整编号）"></textarea>
       <div class="quick-preview" id="quickPreview">粘贴编号后会在这里显示识别结果（含自重自动匹配）</div>
@@ -824,9 +1015,12 @@ tbody tr:last-child td{border-bottom:none}
 <div class="modal" id="modalParseUWS" hidden><div class="modal-box">
   <div class="modal-head"><h2>出港 - 解析 UWS</h2><button class="icon-btn" data-close="modalParseUWS">✕</button></div>
   <div class="modal-body">
-    <div class="field" style="margin-bottom:16px;">
-      <label>选择 UWS 文件 (Excel)</label>
-      <input type="file" id="uwsFileInput" accept=".xlsx,.xls">
+    <div class="uws-drop" id="uwsDropZone">
+      <input type="file" id="uwsFileInput" accept=".xlsx,.xls" hidden>
+      <div class="uws-drop-icon">📂</div>
+      <div class="uws-drop-title">点击选择 UWS 文件，或直接拖拽到此处</div>
+      <div class="uws-drop-sub">支持 .xlsx / .xls 格式，拖入后自动识别</div>
+      <div class="uws-drop-file" id="uwsFileName" hidden></div>
     </div>
     <div id="uwsResultBox" hidden>
       <div class="ucm-preview">
@@ -863,6 +1057,50 @@ tbody tr:last-child td{border-bottom:none}
   <div class="modal-foot"><button class="btn ghost" data-close="modalBatchOp">取消</button><button class="btn primary" id="btnBatchOpConfirm">确认</button></div>
 </div></div>
 
+<div class="modal" id="modalCargoLogin" hidden><div class="modal-box" style="max-width:430px">
+  <div class="modal-head"><h2>登录货站系统</h2><button class="icon-btn" data-close="modalCargoLogin">✕</button></div>
+  <div class="modal-body">
+    <div class="field"><label>用户名</label><input id="cargoLoginName" type="text" placeholder="货站系统账号" autocomplete="username" spellcheck="false"></div>
+    <div class="field"><label>密码</label><input id="cargoLoginPwd" type="password" placeholder="登录密码" autocomplete="current-password"></div>
+    <div class="field"><label>验证码</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <input id="cargoLoginCode" type="text" maxlength="4" placeholder="4 位验证码" autocomplete="off" inputmode="numeric" style="flex:1;min-width:0">
+        <img id="cargoCaptchaImg" alt="验证码" title="看不清？点击刷新" style="height:44px;width:88px;border:1px solid var(--line);border-radius:8px;cursor:pointer;background:#fff;object-fit:cover">
+      </div>
+    </div>
+    <div class="cargo-err" id="cargoLoginErr" hidden></div>
+    <div class="hint" style="margin-top:10px">账号密码只用于换取 token，不会保存；token 失效后需重新登录。</div>
+  </div>
+  <div class="modal-foot"><button class="btn ghost" data-close="modalCargoLogin">取消</button><button class="btn primary" id="btnCargoDoLogin">登录</button></div>
+</div></div>
+
+<div class="modal" id="modalCargoToken" hidden><div class="modal-box" style="max-width:520px">
+  <div class="modal-head"><h2>粘贴 Token</h2><button class="icon-btn" data-close="modalCargoToken">✕</button></div>
+  <div class="modal-body">
+    <div class="field">
+      <label>Token <span class="req-mark">*</span></label>
+      <textarea id="cargoTokenInput" placeholder="粘贴登录后的 token（也可直接粘贴整段 Cookie，会自动识别 Admin-Token）" style="min-height:90px" spellcheck="false"></textarea>
+    </div>
+    <div class="field"><label>userCode（可选）</label><input id="cargoUserCode" type="text" placeholder="登录账号的 userCode，一般可留空" autocomplete="off" spellcheck="false"></div>
+    <div class="hint" style="line-height:1.9">获取方式：在货站系统页面按 <kbd>F12</kbd> → Application/应用 → Cookies → <b>Admin-Token</b>，或控制台执行 <kbd>document.cookie</kbd>。</div>
+    <div class="cargo-err" id="cargoTokenErr" hidden></div>
+  </div>
+  <div class="modal-foot"><button class="btn ghost" data-close="modalCargoToken">取消</button><button class="btn primary" id="btnCargoSaveToken">保存并测试</button></div>
+</div></div>
+
+<div class="modal" id="modalCargoArm" hidden><div class="modal-box" style="max-width:470px">
+  <div class="modal-head"><h2>启用自动同步</h2><button class="icon-btn" data-close="modalCargoArm">✕</button></div>
+  <div class="modal-body">
+    <div class="hint" style="font-size:13px;line-height:1.95">
+      检测到 <b id="cargoArmCount" style="color:#b45309">0</b> 条本地记录尚未推送到货站系统。<br><br>
+      <b>先全量同步</b>：把当前范围内记录全部写入货站 ULD 台账（量大时需要几分钟）。<br>
+      <b>只同步今后变更</b>：把现有记录标记为已同步，之后新增 / 入库 / 出库才自动推送。<br><br>
+      <span style="color:#b45309">建议先用「测试连接」确认接口正常，再选择。</span>
+    </div>
+  </div>
+  <div class="modal-foot"><button class="btn ghost" id="btnCargoArmSkip">只同步今后变更</button><button class="btn primary" id="btnCargoArmFull">先全量同步</button></div>
+</div></div>
+
 <div class="modal" id="modalHelp" hidden><div class="modal-box">
   <div class="modal-head"><h2>使用帮助</h2><button class="icon-btn" data-close="modalHelp">✕</button></div>
   <div class="modal-body"><div class="hint" style="font-size:13px;line-height:2">
@@ -871,7 +1109,7 @@ tbody tr:last-child td{border-bottom:none}
     <p style="margin-bottom:12px"><b>③ 出库后重新入库</b><br>列表「重新入库」按钮、入库核实、新增弹窗、批量导入均支持出库记录重新入库，并自动记录履历。</p>
     <p style="margin-bottom:12px"><b>④ 导出 Excel</b><br>一键导出标准 .xlsx，支持筛选结果或全部。</p>
     <p style="margin-bottom:12px"><b>⑤ 自重规则</b><br>顺丰 O3：按编号表（导入弹窗维护，支持粘贴或 Excel 上传）；京东 JG：编号表 > 航司型号规则；其他：按设置页规则或默认表。</p>
-    <p style="margin-bottom:12px"><b>⑥ 出库方式</b><br>出港需上传 UWS，调机/陆运直接确认。</p>
+    <p style="margin-bottom:12px"><b>⑥ 出库方式</b><br>出港需上传 / 拖入 UWS，调机 / 陆运直接确认。明细表头「📤 出库」：已勾选则选择出库方式；未勾选则默认为出港，直接打开 UWS 文件选择 / 拖入识别。UWS 弹窗支持点击选择或直接拖拽 .xlsx / .xls 文件，识别后需点「确认，执行出港」。</p>
     <p style="margin-bottom:12px"><b>⑦ 操作人管理</b><br>删除操作人时历史记录不删；停用卡片可点 ↺ 恢复或点 ✕ 隐藏，工具栏可一次恢复所有隐藏。</p>
     <p style="margin-bottom:12px"><b>⑧ 数据持久化</b><br>ULD 数据、航空公司、操作人、忽略名单、自重表（O3/JG）、默认型号自重表、航司型号规则均已接入 Supabase 云端存储，多端实时同步。</p>
     <p style="margin-bottom:12px"><b>⑨ 分页</b><br>列表按页展示，可选每页 50/100/200/500 条，全选仅对当前页生效。</p>
@@ -881,7 +1119,13 @@ tbody tr:last-child td{border-bottom:none}
     <p style="margin-bottom:12px"><b>⑬ 提示音</b><br>各操作自动播放轻音效（成功/警告/危险/错误）。顶栏 🔔 可开关，状态自动保存。</p>
     <p style="margin-bottom:12px"><b>⑭ 移动端筛选</b><br>手机上点「⚙️ 筛选」展开面板，选完筛选项 / 点面板外区域 / 按 Enter 搜索会自动收起。</p>
     <p style="margin-bottom:12px"><b>⑮ 导入重新入库</b><br>默认「追加」模式下，出库或预入库记录导入时会自动重新入库并保留履历，不再被跳过。</p>
-    <p style="margin-bottom:12px"><b>⑯ 性能优化</b><br>数据量大时自动使用指纹检测 + 筛选/序列化/日志缓存；本地写入延迟到空闲执行；建议单机数据量 5 万条内。</p>
+    <p style="margin-bottom:12px"><b>⑯ 快捷导入统一航司</b><br>「⚡ 纯编号快捷导入」右侧可选择「统一航司」：选后所有不含航司代码的编号（型号+数字 / 纯 5 位数字）都会补全为该航司代码；保持「自动识别」则仍按 O3/JG 自重表匹配。</p>
+    <p style="margin-bottom:12px"><b>⑰ 性能优化</b><br>数据量大时自动使用指纹检测 + 筛选/序列化/日志缓存；本地写入延迟到空闲执行；建议单机数据量 5 万条内。</p>
+    <p style="margin-bottom:12px"><b>⑱ 快捷键</b><br><kbd>Ctrl</kbd>+<kbd>K</kbd> 或 <kbd>/</kbd> 聚焦搜索框；<kbd>N</kbd> 新增集装器；<kbd>Enter</kbd> 保存并继续 / 提交搜索；<kbd>Esc</kbd> 关闭弹窗；<kbd>Delete</kbd> 删除已勾选记录。</p>
+    <p style="margin-bottom:12px"><b>⑲ 手动同步与导出范围</b><br>顶栏 <b>🔄</b> 立即从云端重新拉取数据与配置（多端协作时可主动刷新）。顶栏「⬇ 导出」导出<b>全部</b>记录；列表内「⬇ 导出筛选结果」仅导出当前筛选结果。</p>
+    <p style="margin-bottom:12px"><b>⑳ 货站系统对接</b><br>侧边栏「🔗 货站对接」：登录珠海机场货站系统（<b>基础管理 / ULD管理</b>）后，可把本地台账推送到货站系统——新增建档、自重/承运人校正、入库（在港）/ 出库（核销）状态同步。支持账号登录（含验证码）或粘贴 Token；启用自动同步时可选「先全量同步」或「只同步今后变更」。删除本地记录<b style="color:#dc2626">不会</b>删除货站系统数据。</p>
+    <p style="margin-bottom:12px"><b>㉑ 货站多端云同步</b><br>同步状态、失败原因、同步日志与同步规则（接口地址 / 国内国际 / 范围 / 自重单位 / 自动同步 / 每小时比对）已存入 Supabase，多端实时共享。任一设备新增 / 入库 / 出库，其他在线且已登录货站的设备会自动补推，不需要在每台设备重复操作。同一时刻只有一台设备向货站写入（<b>同步锁</b> 90 秒，同步中自动续期，结束或过期自动释放），避免重复建档 / 重复核销；被其他设备占用时会提示「正在同步，请稍后」。<b>「多端共用登录」默认开启</b>：任一台设备登录后 Token 自动存入云端，其他设备免登录即可推送；取消勾选后云端 Token 会被清除，各设备各自登录。删除本地记录仍<b style="color:#dc2626">不会</b>删除货站系统数据。</p>
+    <p style="margin-bottom:12px"><b>㉒ 每小时自动全量比对</b><br>在「货站对接」② 同步规则里勾选后，每小时的 :05 自动读取货站 ULD 台账，与本地逐条比对，把新增 / 自重或承运人不同 / 在港出港状态不同自动写入货站（无需人工确认）。多台设备同时开启时由同步锁保证只有一台执行，其余设备自动跳过。页面保持打开才会执行；日志里会留下「🕐 每小时比对」记录。该选项与「自动同步」可以同时开：日常变更秒级推送，全量比对兜底纠偏。</p>
   </div></div>
   <div class="modal-foot"><button class="btn ghost" data-close="modalHelp">知道了</button></div>
 </div></div>
@@ -998,10 +1242,9 @@ const SUPABASE_TABLE = APP_CONFIG.supabase.table;
 const SUPABASE_ROW_ID = APP_CONFIG.supabase.rowId;
 const CONFIG_ROW_ID = APP_CONFIG.supabase.configRowId;
 
-/* 性能相关上限 */
-const MAX_LOGS_IN_MEMORY = 200;   // 每个 ULD 内存日志上限
-const MAX_LOGS_SERIALIZE = 100;   // 序列化/云端日志上限
-const LOCAL_SAVE_DELAY = 300;     // 本地写入延迟（空闲执行）
+const MAX_LOGS_IN_MEMORY = 200;
+const MAX_LOGS_SERIALIZE = 100;
+const LOCAL_SAVE_DELAY = 300;
 
 /* ============ 数据加载 ============ */
 let AIRLINES = Object.assign({}, APP_CONFIG.defaultAirlines);
@@ -1095,9 +1338,9 @@ let logPage = 1;
 const LOG_PAGE_SIZE = 100;
 
 /* ============ 性能缓存与版本 ============ */
-let _dataVersion = 0;              // 数据版本号，每次实质变更 +1
-let _lastSavedVersion = -1;        // 已保存的版本
-let _lastFingerprint = '';         // 数据轻量指纹
+let _dataVersion = 0;
+let _lastSavedVersion = -1;
+let _lastFingerprint = '';
 let _serialCache = { v: -1, arr: null, json: '' };
 let _filterCache = { key: '', v: -1, list: null };
 let _logsCache = { v: -1, list: null };
@@ -1105,15 +1348,31 @@ let _modelFilterSig = '';
 let _airlineFilterSig = '';
 let _localSaveTimer = null;
 let _pendingLocalJson = '';
+let _uldByNoCache = { v: -1, n: -1, map: null };
 
 function bumpDataVersion(){
   _dataVersion++;
   _filterCache.v = -1;
   _logsCache.v = -1;
   _serialCache.v = -1;
+  _uldByNoCache.v = -1;
 }
 
-/* 轻量指纹：用于在 render 时检测数据是否实质变更（所有写操作都会更新 time） */
+/* O(1) 编号查重索引：版本或长度变化时重建（列表规模大时避免每项 O(n) 扫描） */
+function getUldByNo(no){
+  if(_uldByNoCache.v !== _dataVersion || _uldByNoCache.n !== ulds.length){
+    const map = new Map();
+    for(let i=0;i<ulds.length;i++){ map.set(String(ulds[i].no||'').toUpperCase(), ulds[i]); }
+    _uldByNoCache = { v:_dataVersion, n:ulds.length, map };
+  }
+  return _uldByNoCache.map.get(String(no||'').toUpperCase()) || null;
+}
+function buildNoMap(){
+  const map = new Map();
+  for(let i=0;i<ulds.length;i++){ map.set(String(ulds[i].no||'').toUpperCase(), ulds[i]); }
+  return map;
+}
+
 function computeFingerprint(){
   const n = ulds.length;
   let maxTime = 0, s1 = 0, s2 = 0, s3 = 0, g = 0, d = 0;
@@ -1132,7 +1391,6 @@ function computeFingerprint(){
   return n + '|' + maxTime + '|' + s1 + '|' + s2 + '|' + s3 + '|' + g + '|' + d;
 }
 
-/* 序列化缓存：同一版本只 stringify 一次 */
 function getSerializedUlds(){
   if(_serialCache.v === _dataVersion) return _serialCache;
   const arr = ulds.map(u => serializeUld(u));
@@ -1141,7 +1399,6 @@ function getSerializedUlds(){
   return _serialCache;
 }
 
-/* 本地写入：延迟到空闲执行，避免阻塞主线程 */
 function scheduleLocalSave(json){
   _pendingLocalJson = json;
   clearTimeout(_localSaveTimer);
@@ -1156,6 +1413,14 @@ function scheduleLocalSave(json){
       doWrite();
     }
   }, LOCAL_SAVE_DELAY);
+}
+
+/* 页面隐藏 / 卸载时同步落盘，避免关页丢最后一次修改 */
+function flushLocalSave(){
+  if(!_pendingLocalJson) return;
+  const j = _pendingLocalJson; _pendingLocalJson = '';
+  clearTimeout(_localSaveTimer);
+  try{ localStorage.setItem(ULD_DATA_KEY, j); }catch(e){}
 }
 
 /* ============ 工具 ============ */
@@ -1257,7 +1522,6 @@ const AIRWORTHINESS={good:{label:'良好',cls:'good'},damaged:{label:'损坏',cl
 function getVersionFromPayload(p){ if(!p) return 0; if(Array.isArray(p)) return 0; return Number(p._v) || 0; }
 function getDataFromPayload(p){ if(!p) return null; if(Array.isArray(p)) return p; return Array.isArray(p.data) ? p.data : null; }
 
-/* 兼容旧调用：仍可通过 JSON 触发本地保存 */
 function saveUldsLocalByJson(json){ scheduleLocalSave(json); }
 
 function saveUlds(){
@@ -1267,6 +1531,7 @@ function saveUlds(){
   if(snap.json === _lastLocalSnapshot) return;
   _lastLocalSnapshot = snap.json;
   scheduleLocalSave(snap.json);
+  try{ if(window.__cargoOnDataChanged) window.__cargoOnDataChanged(); }catch(e){}
   if(!supabaseClient) return;
   if(snap.json === _lastPushedSnapshot) return;
   clearTimeout(_saveUldsTimer);
@@ -1331,8 +1596,10 @@ function cleanupExpiredOutbound(){
   });
   const removed = before - ulds.length;
   if(removed > 0){
-    selectedIds.forEach(id=>{ if(!ulds.find(u=>u.id===id)) selectedIds.delete(id); });
-    if(detailId && !ulds.find(u=>u.id===detailId)){ detailId=null; closeModal('modalDetail'); }
+    const ids=new Set(); for(let i=0;i<ulds.length;i++) ids.add(ulds[i].id);
+    selectedIds.forEach(id=>{ if(!ids.has(id)) selectedIds.delete(id); });
+    verifySelectedIds.forEach(id=>{ if(!ids.has(id)) verifySelectedIds.delete(id); });
+    if(detailId && !ids.has(detailId)){ detailId=null; closeModal('modalDetail'); }
   }
   return removed;
 }
@@ -1342,50 +1609,88 @@ function getConfigSnapshot(){
   return {
     airlines: AIRLINES, operators: OPERATORS, ignoredOperators: Array.from(IGNORED_OPERATORS),
     o3Tare: O3_TARE_BY_NO, jgTare: JG_TARE_BY_NO, defaultTare: tareMap, airlineModelTare: AIRLINE_MODEL_TARE,
+    cargo: cargoCloudSnapshot(),
     updatedAt: Date.now()
   };
 }
 function applyConfigSnapshot(cfg){
   if(!cfg || typeof cfg !== 'object') return false;
   let changed = false;
-  try{ if(cfg.airlines && typeof cfg.airlines === 'object' && !Array.isArray(cfg.airlines) && Object.keys(cfg.airlines).length){ AIRLINES = cfg.airlines; localStorage.setItem(AIRLINES_KEY, JSON.stringify(AIRLINES)); changed = true; } }catch(e){}
-  try{ if(Array.isArray(cfg.operators) && cfg.operators.length){ const c = cfg.operators.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()); if(c.length){ if(!c.includes(ADMIN_OPERATOR)) c.unshift(ADMIN_OPERATOR); OPERATORS = c; localStorage.setItem(OPERATORS_KEY, JSON.stringify(OPERATORS)); changed = true; } } }catch(e){}
-  try{ if(Array.isArray(cfg.ignoredOperators)){ IGNORED_OPERATORS = new Set(cfg.ignoredOperators.filter(x=>typeof x==='string'&&x.trim())); localStorage.setItem(IGNORED_OPERATORS_KEY, JSON.stringify(Array.from(IGNORED_OPERATORS))); changed = true; } }catch(e){}
-  try{ if(cfg.o3Tare && typeof cfg.o3Tare === 'object' && !Array.isArray(cfg.o3Tare)){ O3_TARE_BY_NO = cfg.o3Tare; localStorage.setItem(O3_TARE_KEY, JSON.stringify(O3_TARE_BY_NO)); invalidateNoIndex(); changed = true; } }catch(e){}
-  try{ if(cfg.jgTare && typeof cfg.jgTare === 'object' && !Array.isArray(cfg.jgTare)){ JG_TARE_BY_NO = cfg.jgTare; localStorage.setItem(JG_TARE_KEY, JSON.stringify(JG_TARE_BY_NO)); invalidateNoIndex(); changed = true; } }catch(e){}
-  try{ if(cfg.defaultTare && typeof cfg.defaultTare === 'object' && !Array.isArray(cfg.defaultTare)){ tareMap = cfg.defaultTare; localStorage.setItem(DEFAULT_TARE_MAP_KEY, JSON.stringify(tareMap)); changed = true; } }catch(e){}
-  try{ if(cfg.airlineModelTare && typeof cfg.airlineModelTare === 'object' && !Array.isArray(cfg.airlineModelTare)){ AIRLINE_MODEL_TARE = cfg.airlineModelTare; localStorage.setItem(AIRLINE_MODEL_TARE_KEY, JSON.stringify(AIRLINE_MODEL_TARE)); changed = true; } }catch(e){}
+  const eq = (a, b) => { try{ return JSON.stringify(a) === JSON.stringify(b); }catch(e){ return false; } };
+  try{
+    if(cfg.airlines && typeof cfg.airlines === 'object' && !Array.isArray(cfg.airlines) && Object.keys(cfg.airlines).length && !eq(AIRLINES, cfg.airlines)){
+      AIRLINES = cfg.airlines; localStorage.setItem(AIRLINES_KEY, JSON.stringify(AIRLINES)); changed = true;
+    }
+  }catch(e){}
+  try{
+    if(Array.isArray(cfg.operators) && cfg.operators.length){
+      const c = cfg.operators.filter(x => typeof x === 'string' && x.trim()).map(x => x.trim());
+      if(c.length){
+        if(!c.includes(ADMIN_OPERATOR)) c.unshift(ADMIN_OPERATOR);
+        if(!eq(OPERATORS, c)){ OPERATORS = c; localStorage.setItem(OPERATORS_KEY, JSON.stringify(OPERATORS)); changed = true; }
+      }
+    }
+  }catch(e){}
+  try{
+    if(Array.isArray(cfg.ignoredOperators)){
+      const next = new Set(cfg.ignoredOperators.filter(x => typeof x === 'string' && x.trim()));
+      const a = Array.from(IGNORED_OPERATORS).sort().join('\u0001');
+      const b = Array.from(next).sort().join('\u0001');
+      if(a !== b){ IGNORED_OPERATORS = next; localStorage.setItem(IGNORED_OPERATORS_KEY, JSON.stringify(Array.from(IGNORED_OPERATORS))); changed = true; }
+    }
+  }catch(e){}
+  try{ if(cfg.o3Tare && typeof cfg.o3Tare === 'object' && !Array.isArray(cfg.o3Tare) && !eq(O3_TARE_BY_NO, cfg.o3Tare)){ O3_TARE_BY_NO = cfg.o3Tare; localStorage.setItem(O3_TARE_KEY, JSON.stringify(O3_TARE_BY_NO)); invalidateNoIndex(); changed = true; } }catch(e){}
+  try{ if(cfg.jgTare && typeof cfg.jgTare === 'object' && !Array.isArray(cfg.jgTare) && !eq(JG_TARE_BY_NO, cfg.jgTare)){ JG_TARE_BY_NO = cfg.jgTare; localStorage.setItem(JG_TARE_KEY, JSON.stringify(JG_TARE_BY_NO)); invalidateNoIndex(); changed = true; } }catch(e){}
+  try{ if(cfg.defaultTare && typeof cfg.defaultTare === 'object' && !Array.isArray(cfg.defaultTare) && !eq(tareMap, cfg.defaultTare)){ tareMap = cfg.defaultTare; localStorage.setItem(DEFAULT_TARE_MAP_KEY, JSON.stringify(tareMap)); changed = true; } }catch(e){}
+  try{ if(cfg.airlineModelTare && typeof cfg.airlineModelTare === 'object' && !Array.isArray(cfg.airlineModelTare) && !eq(AIRLINE_MODEL_TARE, cfg.airlineModelTare)){ AIRLINE_MODEL_TARE = cfg.airlineModelTare; localStorage.setItem(AIRLINE_MODEL_TARE_KEY, JSON.stringify(AIRLINE_MODEL_TARE)); changed = true; } }catch(e){}
   return changed;
 }
 
 let _configSaveTimer = null;
+let _configPushChain = Promise.resolve();
+let _configReady = false, _configCloudReadOk = false;
 function saveConfigToCloud(){
   if(!supabaseClient) return;
   clearTimeout(_configSaveTimer);
   _configSaveTimer = setTimeout(()=>_pushConfigToCloud(), APP_CONFIG.debounce.saveConfig);
 }
-async function _pushConfigToCloud(){
-  if(!supabaseClient) return;
-  try{
-    const { data } = await supabaseClient.from(SUPABASE_TABLE).select('payload').eq('id', CONFIG_ROW_ID).maybeSingle();
-    const remoteV = getVersionFromPayload(data?.payload);
-    const newV = remoteV + 1;
-    await supabaseClient.from(SUPABASE_TABLE).update({ payload: { _v: newV, _t: Date.now(), data: getConfigSnapshot() }, updated_at: new Date().toISOString() }).eq('id', CONFIG_ROW_ID);
-    _lastConfigSaveTs = Date.now();
-  }catch(e){ console.warn('配置云端推送失败', e); }
+function _pushConfigToCloud(){
+  if(!supabaseClient) return Promise.resolve();
+  _configPushChain = _configPushChain.then(async ()=>{
+    try{
+      const { data } = await supabaseClient.from(SUPABASE_TABLE).select('payload').eq('id', CONFIG_ROW_ID).maybeSingle();
+      const remotePayload = data && data.payload;
+      const remoteCargo = (remotePayload && !Array.isArray(remotePayload) && remotePayload.data) ? remotePayload.data.cargo : null;
+      // 初次加载完成前先合并云端配置，避免用本机默认值覆盖云端设置
+      if(!_configReady && remotePayload && !Array.isArray(remotePayload) && remotePayload.data){
+        try{ applyConfigSnapshot(remotePayload.data); }catch(e){}
+      }
+      if(remoteCargo){ try{ cargoApplyCloud(remoteCargo); }catch(e){} }
+      const newV = getVersionFromPayload(remotePayload) + 1;
+      await supabaseClient.from(SUPABASE_TABLE).update({ payload: { _v: newV, _t: Date.now(), data: getConfigSnapshot() }, updated_at: new Date().toISOString() }).eq('id', CONFIG_ROW_ID);
+      _lastConfigSaveTs = Date.now();
+    }catch(e){ console.warn('配置云端推送失败', e); }
+  });
+  return _configPushChain;
 }
 async function loadConfigFromCloud(){
   if(!supabaseClient) return false;
+  _configCloudReadOk = false;
   try{
     const { data } = await supabaseClient.from(SUPABASE_TABLE).select('payload').eq('id', CONFIG_ROW_ID).maybeSingle();
-    let cfg = null;
+    _configCloudReadOk = true;
+    let cfg = null, cargo = null;
     if(data && data.payload){
-      if(Array.isArray(data.payload) === false && data.payload.data) cfg = data.payload.data;
+      if(Array.isArray(data.payload) === false && data.payload.data){ cfg = data.payload.data; cargo = cfg.cargo || null; }
       else if(data.payload.airlines) cfg = data.payload;
     }
-    if(cfg && typeof cfg === 'object'){
-      return applyConfigSnapshot(cfg);
+    let changed = false;
+    if(cfg && typeof cfg === 'object') changed = applyConfigSnapshot(cfg);
+    if(cargo && typeof cargo === 'object'){
+      const cargoChanged = cargoApplyCloud(cargo);
+      if(cargoChanged){ try{ renderCargoView(); }catch(e){} }
     }
+    return changed;
   }catch(e){}
   return false;
 }
@@ -1428,14 +1733,12 @@ function resolveTare(no,model,airlineCode,rawTare){
   return tareMap[m]||'—';
 }
 
-/* 写日志：内存裁剪，避免数组无限增长 */
 function addLog(u,op,action,detail){
   if(!u.logs) u.logs=[];
   u.logs.unshift({time:new Date(),op,action,detail:detail||''});
   if(u.logs.length > MAX_LOGS_IN_MEMORY) u.logs.length = MAX_LOGS_IN_MEMORY;
 }
 
-/* 判断已存在记录是否允许被导入更新（出库/预入库可重新入库） */
 function canUpdateExisting(exist, targetStatus, mode){
   if(!exist) return true;
   if(exist.stockStatus === targetStatus) return mode === 'update';
@@ -1496,7 +1799,11 @@ function isAdmin(){ return currentOperator === ADMIN_OPERATOR; }
 function updateAdminUI(){
   const admin=isAdmin();
   const navS=$('navSettings'); if(navS) navS.hidden = !admin;
+  const navC=$('navCargo'); if(navC) navC.hidden = !admin;
+  const chip=$('cargoChip'); if(chip) chip.hidden = !admin;
   if(!admin && $('view-settings') && !$('view-settings').hidden){ applyNav('overview'); }
+  if(!admin && $('view-cargo') && !$('view-cargo').hidden){ applyNav('overview'); }
+  if(!admin){ try{ clearTimeout(_cargoAutoTimer); }catch(e){} }
 }
 function checkOperator(){
   if(!currentOperator){ $('globalOpWrap').classList.add('error'); SoundFX.play('error'); toast('请先在顶栏选择「当前操作人」'); openModal('modalRequireOperator'); return false; }
@@ -1515,7 +1822,7 @@ function refreshUIAfterConfigSync(){
     $('globalOpWrap').classList.remove('error');
     if(!$('modalRequireOperator').hidden) closeModal('modalRequireOperator');
   }
-  rebuildAirlineFilter(); fillAirlineOptions(); updateTareCounts();
+  rebuildAirlineFilter(true); fillAirlineOptions(); updateTareCounts(); fillQuickAirlineOptions();
   if(!$('view-settings').hidden) renderSettings();
   if(!$('view-operators').hidden) renderOperatorsView();
   invalidateNoIndex();
@@ -1523,11 +1830,17 @@ function refreshUIAfterConfigSync(){
 }
 
 /* ============ 筛选 ============ */
-function rebuildModelFilter(){
+let _modelSetCache = { v: -1, sig: '', set: null };
+let _airlineSetCache = { v: -1, sig: '', map: null };
+
+function rebuildModelFilter(force){
   const sel=$('modelFilter'); if(!sel) return;
   const cur=sel.value||'all';
-  const set={}; MODELS.forEach(m=>set[m]=true); ulds.forEach(u=>{ const m=getModel(u); if(m) set[m]=true; });
-  const sig=Object.keys(set).sort().join(',');
+  if(force || _modelSetCache.v!==_dataVersion){
+    const set={}; MODELS.forEach(m=>set[m]=true); ulds.forEach(u=>{ const m=getModel(u); if(m) set[m]=true; });
+    _modelSetCache={ v:_dataVersion, sig:Object.keys(set).sort().join(','), set };
+  }
+  const set=_modelSetCache.set, sig=_modelSetCache.sig;
   if(sig===_modelFilterSig && sel.options.length>0){
     if(cur!=='all'&&!set[cur]){ sel.value='all'; filterModel='all'; } else { sel.value=cur; filterModel=cur; }
     return;
@@ -1538,12 +1851,16 @@ function rebuildModelFilter(){
   sel.innerHTML=html;
   if(cur!=='all'&&!set[cur]){ sel.value='all'; filterModel='all'; } else { sel.value=cur; filterModel=cur; }
 }
-function rebuildAirlineFilter(){
+function rebuildAirlineFilter(force){
   const sel=$('airlineFilter'); if(!sel) return;
-  const cur=sel.value||'all'; const codes={};
-  Object.keys(AIRLINES).forEach(c=>codes[c]=AIRLINES[c]);
-  ulds.forEach(u=>{ if(u.airlineCode) codes[u.airlineCode]=u.airlineName||u.airlineCode; });
-  const sig=Object.keys(codes).sort().map(c=>c+':'+codes[c]).join('|');
+  const cur=sel.value||'all';
+  if(force || _airlineSetCache.v!==_dataVersion){
+    const codes={};
+    Object.keys(AIRLINES).forEach(c=>codes[c]=AIRLINES[c]);
+    ulds.forEach(u=>{ if(u.airlineCode) codes[u.airlineCode]=u.airlineName||u.airlineCode; });
+    _airlineSetCache={ v:_dataVersion, sig:Object.keys(codes).sort().map(c=>c+':'+codes[c]).join('|'), map:codes };
+  }
+  const codes=_airlineSetCache.map, sig=_airlineSetCache.sig;
   if(sig===_airlineFilterSig && sel.options.length>0){
     if(cur!=='all'&&!codes[cur]){ sel.value='all'; filterAirline='all'; } else { sel.value=cur; filterAirline=cur; }
     return;
@@ -1557,7 +1874,6 @@ function rebuildAirlineFilter(){
 function hasActiveFilter(){ return filterStock!=='all'||filterModel!=='all'||filterAw!=='all'||filterAirline!=='all'||keyword.trim()!==''||filterDateFrom!==''||filterDateTo!==''; }
 function getFilterKey(){ return [filterStock,filterModel,filterAw,filterAirline,keyword.trim(),filterDateFrom,filterDateTo].join('|'); }
 
-/* 筛选结果缓存：同一 filterKey + 同一数据版本直接复用 */
 function getFilteredList(){
   const key = getFilterKey();
   if(_filterCache.key === key && _filterCache.v === _dataVersion && _filterCache.list){
@@ -1594,6 +1910,7 @@ function getPagedList(){
 function renderPagination(total, pages, start){
   const end = Math.min(start + pageSize, total);
   $('pageInfo').textContent = total === 0 ? '共 0 条' : `第 ${start+1} - ${end} 条 / 共 ${total} 条`;
+  const pt=$('pageTotal'); if(pt) pt.textContent = total === 0 ? '' : ` · 第 ${currentPage}/${pages} 页`;
   $('pagePrev').disabled = currentPage <= 1;
   $('pageNext').disabled = currentPage >= pages;
   $('pageJump').max = pages; $('pageJump').value = currentPage;
@@ -1622,12 +1939,10 @@ function rowHtml(u){
   else acts+='<button class="btn success" data-act="restore" data-id="'+u.id+'">标记良好</button>';
   acts+='<button class="btn danger-ghost" data-act="del" data-id="'+u.id+'">删除</button>';
   return '<tr data-id="'+u.id+'" class="'+(checked?'selected':'')+'">'+
-    '<td class="check-cell"><input type="checkbox" class="row-check" data-id="'+u.id+'"'+(checked?' checked':'')+'></td>'+
-    '<td data-label="型号"><span class="model-pill">'+esc(model||'—')+'</span></td>'+
-    '<td data-label="编号"><span class="uld-no">'+esc(u.no)+'</span></td>'+
+    '<td class="check-cell"><input type="checkbox" class="row-check" data-id="'+u.id+'" aria-label="选择 '+esc(u.no)+'"'+(checked?' checked':'')+'></td>'+
+    '<td data-label="编号"><span class="uld-cell"><span class="model-pill">'+esc(model||'—')+'</span><span class="uld-no">'+esc(u.no)+'</span></span></td>'+
     '<td data-label="自重"><span>'+esc(tareNum(u.tare)||'—')+'</span></td>'+
-    '<td data-label="航空公司"><span>'+esc(u.airlineName||'—')+'</span></td>'+
-    '<td data-label="航司代码">'+(u.airlineCode?'<span class="code-pill">'+esc(u.airlineCode)+'</span>':'<span class="muted">—</span>')+'</td>'+
+    '<td data-label="航空公司"><span>'+esc(u.airlineName||'—')+'</span>'+(u.airlineCode?' <span class="code-pill">'+esc(u.airlineCode)+'</span>':'')+'</td>'+
     '<td data-label="库存状态"><span class="badge '+st.cls+'">'+st.label+'</span></td>'+
     '<td data-label="适航性"><span class="badge '+aw.cls+'">'+aw.label+'</span></td>'+
     '<td data-label="操作人"><span>'+esc(u.op||'—')+'</span></td>'+
@@ -1635,16 +1950,31 @@ function rowHtml(u){
     '<td class="act-cell"><div class="row-actions">'+acts+'</div></td></tr>';
 }
 
-function setNum(id,v){ const el=$(id); if(prevNum[id]===v) return; prevNum[id]=v; el.textContent=v; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); }
+let _popQueue=[], _popRaf=0;
+function setNum(id,v){
+  const el=$(id); if(!el||prevNum[id]===v) return;
+  prevNum[id]=v; el.textContent=v;
+  _popQueue.push(el);
+  if(_popRaf) return;
+  _popRaf=requestAnimationFrame(()=>{
+    _popRaf=0;
+    const els=_popQueue; _popQueue=[];
+    els.forEach(e=>e.classList.remove('pop'));
+    void document.body.offsetWidth;
+    els.forEach(e=>e.classList.add('pop'));
+  });
+}
 function updateExportFilterBtn(count){
   const btn=$('btnExportFilter'); const active=hasActiveFilter();
-  btn.textContent = active ? ('⬇ 导出筛选结果 ('+count+')') : ('⬇ 导出全部 ('+count+')');
-  btn.disabled = count===0;
+  if(btn){
+    btn.hidden = !active;  /* 未筛选时与顶栏「导出」重复，自动收起 */
+    btn.textContent = '⬇ 导出筛选结果 ('+count+')';
+    btn.disabled = count===0;
+  }
   const btnNos=$('btnExportNos'); if(btnNos){ btnNos.textContent='⬇ 导出编号 ('+count+')'; btnNos.disabled=count===0; }
 }
 
 function render(opts){
-  // ★ 指纹检测：数据实质变更（所有写操作更新 time）则失效缓存；skipSave 时（外部同步）直接失效
   if(opts && opts.skipSave){
     bumpDataVersion();
     _lastFingerprint = computeFingerprint();
@@ -1660,13 +1990,16 @@ function render(opts){
 
   const paged = getPagedList();
   currentList = paged.items;
-  const existIds = new Set(ulds.map(u=>u.id));
-  selectedIds.forEach(id=>{ if(!existIds.has(id)) selectedIds.delete(id); });
+  if(selectedIds.size){
+    const existIds = new Set(ulds.map(u=>u.id));
+    selectedIds.forEach(id=>{ if(!existIds.has(id)) selectedIds.delete(id); });
+  }
 
   let cIn=0,cOut=0,cPre=0,good=0,damaged=0;
   paged.all.forEach(u=>{ if(u.stockStatus==='inbound')cIn++; else if(u.stockStatus==='outbound')cOut++; else if(u.stockStatus==='preinbound')cPre++; if(u.airworthiness==='good')good++; else if(u.airworthiness==='damaged')damaged++; });
-  const total=paged.all.length, rate=total?Math.round(good/total*100):0;
-  setNum('cnt-inbound',cIn); setNum('cnt-outbound',cOut); setNum('cnt-preinbound',cPre); setNum('cnt-total',total); setNum('cnt-good',good); setNum('cnt-damaged',damaged); setNum('cnt-rate',rate+'%');
+  const total=paged.all.length;
+  const rateTxt = total ? ((Math.round(good/total*1000)/10).toString().replace(/\.0$/,'')+'%') : '0%';
+  setNum('cnt-inbound',cIn); setNum('cnt-outbound',cOut); setNum('cnt-preinbound',cPre); setNum('cnt-total',total); setNum('cnt-good',good); setNum('cnt-damaged',damaged); setNum('cnt-rate',rateTxt);
   $('listCount').textContent = hasActiveFilter() ? ('筛选结果 '+total+' 条 / 共 '+ulds.length+' 条') : ('共 '+total+' 条');
   $('tbody').innerHTML = paged.items.map(rowHtml).join('');
   $('empty').hidden = total > 0;
@@ -1674,6 +2007,9 @@ function render(opts){
   updateExportFilterBtn(total);
   updateCheckAllState(paged.items);
   if(!$('view-operators').hidden) renderOperatorsView();
+  if(!$('view-verify').hidden) renderVerifyList();
+  if(!$('view-logs').hidden) renderLogsView();
+  if($('view-cargo') && !$('view-cargo').hidden) renderCargoView();
   if(typeof window.__updateFilterDot==='function') window.__updateFilterDot();
   if(!(opts && opts.skipSave)) saveUlds();
   if(typeof window.__syncThreeParts==='function') window.__syncThreeParts();
@@ -1682,42 +2018,50 @@ function render(opts){
 
 /* ============ 实时 ============ */
 let _realtimeChannel = null;
+let _realtimeTimer = null;
 function setupRealtime(){
   if(!supabaseClient || _realtimeChannel) return;
   try{
     _realtimeChannel = supabaseClient.channel('uld-state-changes')
       .on('postgres_changes',
         { event: '*', schema: 'public', table: SUPABASE_TABLE, filter: 'id=eq.' + SUPABASE_ROW_ID },
-        async function(){
-          try{
-            const loaded = await loadUlds();
-            if(loaded){
-              restoreUidFromUlds();
-              const removed = cleanupExpiredOutbound();
-              if(removed > 0) toast('🧹 已自动清理 '+removed+' 条超过 3 个月的出库记录');
-              const snap = getSerializedUlds();
-              _lastPushedSnapshot = snap.json;
-              _lastLocalSnapshot = snap.json;
-              _lastSavedVersion = _dataVersion;
-              render({skipSave:true});
-              if(!$('view-verify').hidden) renderVerifyList();
-            }
-          }catch(e){}
+        function(){
+          clearTimeout(_realtimeTimer);
+          _realtimeTimer = setTimeout(async function(){
+            try{
+              const loaded = await loadUlds();
+              if(loaded){
+                restoreUidFromUlds();
+                const removed = cleanupExpiredOutbound();
+                if(removed > 0) toast('🧹 已自动清理 '+removed+' 条超过 3 个月的出库记录');
+                const snap = getSerializedUlds();
+                _lastPushedSnapshot = snap.json;
+                _lastLocalSnapshot = snap.json;
+                _lastSavedVersion = _dataVersion;
+                render({skipSave:true});
+                if(!$('view-verify').hidden) renderVerifyList();
+                if(typeof window.__cargoOnDataChanged === 'function') window.__cargoOnDataChanged();
+              }
+            }catch(e){}
+          }, 260);
         })
       .on('postgres_changes',
         { event: '*', schema: 'public', table: SUPABASE_TABLE, filter: 'id=eq.' + CONFIG_ROW_ID },
-        async function(){
-          if(Date.now() - _lastConfigSaveTs < 2000) return;
-          try{
-            const changed = await loadConfigFromCloud();
-            if(changed){ refreshUIAfterConfigSync(); toast('📥 已同步其他设备的配置更新'); }
-          }catch(e){}
+        function(){
+          clearTimeout(_realtimeConfigTimer);
+          _realtimeConfigTimer = setTimeout(async function(){
+            try{
+              const changed = await loadConfigFromCloud();
+              if(changed){ refreshUIAfterConfigSync(); toast('📥 已同步其他设备的配置更新'); }
+            }catch(e){}
+          }, 260);
         })
       .subscribe();
   }catch(e){}
 }
+let _realtimeConfigTimer = null;
 
-/* ============ 操作人视图（单次遍历统计） ============ */
+/* ============ 操作人视图 ============ */
 function buildOperatorCard(op, stat, inactive, canDelete){
   const inCount = stat.in||0, outCount = stat.out||0, preCount = stat.pre||0, total = stat.total||0;
   const isAdminSelf=(op===ADMIN_OPERATOR);
@@ -1745,7 +2089,6 @@ function renderOperatorsView(){
   const admin=isAdmin(); const addBtn=$('btnAddOperator'), tip=$('opAdminTip');
   if(addBtn) addBtn.style.display=admin?'':'none'; if(tip) tip.hidden=admin;
 
-  // ★ 一次遍历完成所有操作人统计
   const statMap = Object.create(null);
   const activeSet = new Set(OPERATORS);
   const historic = new Set();
@@ -1822,17 +2165,33 @@ function restoreHistoricOperator(name){
 function showOutboundMethodModal(ids){ if(!ids.length)return; if(!checkOperator())return; pendingOutboundIds=ids; openModal('modalOutboundMethod'); }
 function showOutboundConfirm(ids,method){ if(!ids.length)return; pendingOutboundIds=ids; pendingOutboundMethod=method; $('batchOpTitle').textContent=method+'出库'; $('batchOpMsg').innerHTML=`即将将 <b>${ids.length}</b> 个集装器设为「出库」（业务方式：<b>${method}</b>）。<br><span style="color:#64748b;font-size:12px">执行操作人：<b>${esc(currentOperator)}</b></span>`; openModal('modalBatchOp'); }
 
-$('btnMethodFlight').addEventListener('click',function(){ closeModal('modalOutboundMethod',{skipHook:true}); $('uwsFileInput').value=''; $('uwsResultBox').hidden=true; $('btnConfirmUWS').disabled=true; pendingUWSData=null; openModal('modalParseUWS'); });
+/* ★ UWS 弹窗：打开并重置状态（不清空 pendingOutboundIds） */
+function openUWSModal(){
+  $('uwsFileInput').value='';
+  $('uwsResultBox').hidden=true;
+  $('btnConfirmUWS').disabled=true;
+  pendingUWSData=null;
+  const fn=$('uwsFileName'); if(fn){ fn.hidden=true; fn.textContent=''; }
+  openModal('modalParseUWS');
+}
+
+$('btnMethodFlight').addEventListener('click',function(){ closeModal('modalOutboundMethod',{skipHook:true}); openUWSModal(); });
 $('btnMethodFerry').addEventListener('click',function(){ closeModal('modalOutboundMethod',{skipHook:true}); showOutboundConfirm(pendingOutboundIds,'调机'); });
 $('btnMethodTruck').addEventListener('click',function(){ closeModal('modalOutboundMethod',{skipHook:true}); showOutboundConfirm(pendingOutboundIds,'陆运'); });
 
-$('uwsFileInput').addEventListener('change',function(e){
-  const file=e.target.files[0]; if(!file)return;
+/* ★ UWS 文件解析（选择 / 拖拽共用） */
+function handleUWSFile(file){
+  if(!file) return;
+  const nm=(file.name||'').toLowerCase();
+  if(!/\.(xlsx|xls)$/.test(nm)){ toast('❌ 仅支持 .xlsx / .xls 文件'); return; }
+  if(typeof XLSX==='undefined'){ toast('❌ Excel 解析库未加载（需联网）'); return; }
+  const fnEl=$('uwsFileName'); if(fnEl){ fnEl.hidden=false; fnEl.textContent='正在解析：'+file.name; }
   const reader=new FileReader();
   reader.onload=function(evt){
     try{
       const data=new Uint8Array(evt.target.result);
       const wb=XLSX.read(data,{type:'array'}); const sheet=wb.Sheets[wb.SheetNames[0]];
+      if(!sheet){ if(fnEl){ fnEl.hidden=true; fnEl.textContent=''; } toast('❌ 文件无工作表'); return; }
       const rows=XLSX.utils.sheet_to_json(sheet,{header:1,defval:''});
       let result={flight:'',date:'',ulds:[],bulks:[]}; let mode='';
       for(let i=0;i<rows.length;i++){
@@ -1843,47 +2202,84 @@ $('uwsFileInput').addEventListener('change',function(e){
         if(mode==='main'){ if(rowStr.includes('箱板号')||rowStr.includes('Gross weight'))continue; const no=String(row[1]||'').trim().toUpperCase(); if(/^[A-Z]{3}\d{5}[A-Z0-9]{2}$/.test(no))result.ulds.push(no); }
         else if(mode==='bulk'){ if(rowStr.includes('箱板号')||rowStr.includes('Gross weight')||rowStr.includes('Total Gross'))continue; const no=String(row[1]||'').trim(); const weight=String(row[2]||'').trim(); if(no&&!isNaN(no))result.bulks.push({no,weight}); }
       }
-      if(!result.flight&&!result.ulds.length&&!result.bulks.length){toast('❌ 未能解析出有效数据');return;}
+      if(!result.flight&&!result.ulds.length&&!result.bulks.length){ if(fnEl){ fnEl.hidden=true; fnEl.textContent=''; } toast('❌ 未能解析出有效数据'); return; }
       pendingUWSData=result;
       $('uwsFlight').textContent=result.flight||'未知'; $('uwsDate').textContent=result.date||'未知';
       $('uwsUldCount').textContent=result.ulds.length; $('uwsUldChips').innerHTML=result.ulds.map(no=>`<span class="ucm-chip">${esc(no)}</span>`).join('');
       $('uwsBulkCount').textContent=result.bulks.length; $('uwsBulkChips').innerHTML=result.bulks.map(b=>`<span class="ucm-chip">${esc(b.no)} (${esc(b.weight)}kg)</span>`).join('');
       $('uwsResultBox').hidden=false; $('btnConfirmUWS').disabled=false;
-    }catch(err){ toast('❌ 文件解析失败'); }
+      if(fnEl){ fnEl.textContent='✅ 已识别：'+file.name; }
+    }catch(err){ if(fnEl){ fnEl.hidden=true; fnEl.textContent=''; } toast('❌ 文件解析失败'); }
   };
+  reader.onerror=function(){ if(fnEl){ fnEl.hidden=true; fnEl.textContent=''; } toast('❌ 文件读取失败'); };
   reader.readAsArrayBuffer(file);
-});
+}
+
+/* ★ UWS 拖拽识别 */
+(function initUWSDrop(){
+  const modal=$('modalParseUWS'), zone=$('uwsDropZone'), input=$('uwsFileInput');
+  if(!modal||!zone||!input) return;
+  function prevent(e){ e.preventDefault(); e.stopPropagation(); }
+  modal.addEventListener('dragover', function(e){ prevent(e); zone.classList.add('dragover'); });
+  modal.addEventListener('dragleave', function(e){ if(!modal.contains(e.relatedTarget)) zone.classList.remove('dragover'); });
+  modal.addEventListener('drop', function(e){
+    prevent(e);
+    zone.classList.remove('dragover');
+    const files=e.dataTransfer&&e.dataTransfer.files;
+    const f=files&&files[0];
+    if(!f) return;
+    handleUWSFile(f);
+  });
+  zone.addEventListener('click', function(){ input.click(); });
+  input.addEventListener('change', function(){
+    const f=this.files&&this.files[0];
+    if(f) handleUWSFile(f);
+    this.value='';
+  });
+})();
 
 $('btnConfirmUWS').addEventListener('click',function(){
   if(!pendingUWSData)return; if(!checkOperator())return;
   const op=currentOperator; closeModal('modalParseUWS',{skipHook:true});
+  const byNo=buildNoMap();
+  const createdIds=[];
   let uwsUldIds=[];
   pendingUWSData.ulds.forEach(no=>{
-    const exist=ulds.find(u=>u.no.toUpperCase()===no);
+    const exist=byNo.get(no);
     if(exist) uwsUldIds.push(exist.id);
     else{
       const id='u'+(uid++); const code=no.slice(-2);
       const u={id,no,airlineCode:code,airlineName:AIRLINES[code]||code,stockStatus:'preinbound',airworthiness:'good',tare:resolveTare(no,null,code,''),op,remark:'UWS出港自动创建',time:new Date(),outboundAt:null};
-      addLog(u,op,'UWS自动创建','出港前自动建档'); ulds.push(u); uwsUldIds.push(id);
+      addLog(u,op,'UWS自动创建','出港前自动建档'); ulds.push(u); byNo.set(no,u); uwsUldIds.push(id); createdIds.push(id);
     }
   });
   const finalIds=Array.from(new Set([...pendingOutboundIds,...uwsUldIds]));
-  const now=new Date(); let updateCount=0;
   const flight=pendingUWSData.flight||'', bulkCount=pendingUWSData.bulks.length;
-  finalIds.forEach(id=>{
-    const u=ulds.find(x=>x.id===id);
-    if(u){
+  const bulkNote=bulkCount>0?(' 含'+bulkCount+'件散卡'):'';
+  const now=new Date(); let updateCount=0;
+  const backup=[];
+  if(finalIds.length){
+    const idMap=new Map(); for(let i=0;i<ulds.length;i++) idMap.set(ulds[i].id, ulds[i]);
+    finalIds.forEach(id=>{
+      const u=idMap.get(id);
+      if(!u) return;
+      backup.push(serializeUld(u));
       if(u.stockStatus!=='outbound') updateCount++;
       const oldStatus=STOCK[u.stockStatus]?STOCK[u.stockStatus].label:u.stockStatus;
       u.stockStatus='outbound'; u.op=op; u.time=now; u.outboundAt=now.getTime();
-      let rm='[出港 '+flight+']'; if(bulkCount>0) rm+=' 含'+bulkCount+'件散卡';
-      if(u.remark) u.remark+=' | '+rm; else u.remark=rm;
+      const rm='[出港 '+(flight||'未知航班')+']'+bulkNote;
+      u.remark = u.remark ? (u.remark+' | '+rm) : rm;
       addLog(u,op,'出港出库',`状态变更: ${oldStatus} -> 出库，航班: ${flight}`);
-    }
-  });
+    });
+  }
   pendingOutboundIds=[]; pendingUWSData=null; selectedIds.clear(); render();
+  if(!finalIds.length){ toast('⚠️ 未解析出可出库的集装器，请检查 UWS 文件'); return; }
   let msg='✅ 已出港 '+updateCount+' 个集装器'; if(bulkCount>0) msg+='，并记录 '+bulkCount+' 件散卡'; msg+='（操作人 '+op+'）';
-  toast(msg);
+  toastUndo(msg, ()=>{
+    if(createdIds.length){ const del=new Set(createdIds); ulds=ulds.filter(x=>!del.has(x.id)); }
+    backup.forEach(snap=>{ const idx=ulds.findIndex(x=>x.id===snap.id); if(idx>=0) ulds[idx]=deserializeUld(snap); });
+    render(); toast('✅ 已撤销出港');
+  });
 });
 
 function batchSetStatus(status){
@@ -1900,10 +2296,26 @@ function batchSetStatus(status){
   openModal('modalBatchOp');
 }
 
+/* ★ 明细表头「出库」：勾选 → 选择方式；未勾选 → 默认 UWS 出港 */
+(function initTopOutboundBtn(){
+  const btn=$('btnTopOutbound'); if(!btn) return;
+  btn.addEventListener('click', ()=>{
+    if(!selectedIds.size){
+      // 未勾选：默认为 UWS 出库（文件选择 / 拖入识别）
+      if(!checkOperator()) return;
+      pendingOutboundIds=[];
+      openUWSModal();
+      return;
+    }
+    batchSetStatus('outbound');
+  });
+})();
+
 $('btnBatchOpConfirm').addEventListener('click',function(){
   const op=currentOperator; if(!op){toast('❌ 请先在顶栏选择操作人');return;}
   if(pendingOutboundMethod){
-    const targets=ulds.filter(u=>pendingOutboundIds.includes(u.id)); const now=new Date();
+    const idSet=new Set(pendingOutboundIds);
+    const targets=ulds.filter(u=>idSet.has(u.id)); const now=new Date();
     const backup = targets.map(u=>serializeUld(u));
     targets.forEach(u=>{
       const oldStatus=STOCK[u.stockStatus]?STOCK[u.stockStatus].label:u.stockStatus;
@@ -1945,6 +2357,7 @@ function deleteSelected(){
   const backup=ulds.filter(u=>ids.has(u.id)).map(serializeUld);
   ulds=ulds.filter(u=>!ids.has(u.id));
   selectedIds.clear();
+  verifySelectedIds.forEach(id=>{ if(ids.has(id)) verifySelectedIds.delete(id); });
   if(detailId&&!ulds.find(u=>u.id===detailId)){ detailId=null; closeModal('modalDetail'); }
   render();
   toastUndo('🗑 已删除 '+n+' 个集装器', ()=>{
@@ -1990,6 +2403,7 @@ function handleAction(act,id){
     const snap=serializeUld(u);
     ulds=ulds.filter(x=>x.id!==id);
     selectedIds.delete(id);
+    verifySelectedIds.delete(id);
     closeModal('modalDetail'); render();
     toastUndo('🗑 已删除 '+u.no, ()=>{
       const restored=deserializeUld(snap);
@@ -2026,19 +2440,21 @@ const MODAL_CLOSE_HOOKS={
   modalBatchOp:resetBatchPending,
   modalOutboundMethod:resetBatchPending,
   modalParseUWS:resetUWSPending,
-  modalImportConfirm:function(){ pendingImportAction=null; }
+  modalImportConfirm:function(){ pendingImportAction=null; },
+  modalDetail:function(){ detailId=null; }
 };
 function closeModal(id,opts){ const el=$(id); if(el) el.hidden=true; if(!opts||!opts.skipHook){ const hook=MODAL_CLOSE_HOOKS[id]; if(hook) hook(); } }
 
 /* ============ 快捷导入 / 电报解析 ============ */
 function cleanText(raw){ let s=String(raw||''); s=s.replace(/[\u200B-\u200D\uFEFF]/g,''); s=s.replace(/[\uFF01-\uFF5E]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0)); s=s.replace(/\u3000/g,' '); s=s.replace(/[，、；]/g,','); return s; }
 
-function parseQuickNos(raw){
+function parseQuickNos(raw, unifyCode){
   const cleaned=cleanText(raw);
   const tokens=cleaned.split(/[\s,;]+/).map(s=>s.trim().replace(/^[\.\s]+/,'').replace(/[\.\s]+$/,'').toUpperCase()).filter(Boolean);
   const seen=new Set(), valid=[], invalid=[];
-  const stat={full:0,modelNum:0,num:0};
+  const stat={full:0,modelNum:0,num:0,unify:0};
   const noIndex=buildNoIndex();
+  const U=String(unifyCode||'').trim().toUpperCase();
   tokens.forEach(t=>{
     if(/^[A-Z]{3}\d{5}[A-Z0-9]{2}$/.test(t)){
       if(seen.has(t))return; seen.add(t);
@@ -2046,26 +2462,50 @@ function parseQuickNos(raw){
       valid.push({no:t,tare,source:'full'}); stat.full++;
     } else if(/^[A-Z]{3}\d{5}$/.test(t)){
       const model=t.slice(0,3), num=t.slice(3);
+      if(U){
+        const no=model+num+U;
+        if(seen.has(no))return; seen.add(no);
+        valid.push({no,tare:resolveTare(no,model,U,''),source:'unify'}); stat.unify++;
+        return;
+      }
       const hits=(noIndex[num]||[]).filter(x=>x.model===model);
-      if(!hits.length){ invalid.push({token:t,reason:'型号+数字「'+t+'」未在自重表（顺丰O3/京东JG）中找到'}); return; }
+      if(!hits.length){ invalid.push({token:t,reason:'型号+数字「'+t+'」未在自重表（顺丰O3/京东JG）中找到，可在右侧选择统一航司'}); return; }
       hits.forEach(h=>{ if(seen.has(h.no))return; seen.add(h.no); const tare=h.tare||resolveTare(h.no,h.model,h.code,''); valid.push({no:h.no,tare,source:'modelNum'}); stat.modelNum++; });
     } else if(/^\d{5}$/.test(t)){
+      if(U){
+        const hits=noIndex[t]||[];
+        let model='';
+        const pref=hits.find(h=>h.code===U);
+        if(pref) model=pref.model;
+        else if(hits.length) model=hits[0].model;
+        if(!model){ invalid.push({token:t,reason:'纯数字「'+t+'」无法确定型号，请改用「型号+数字」格式'}); return; }
+        const no=model+t+U;
+        if(seen.has(no))return; seen.add(no);
+        valid.push({no,tare:resolveTare(no,model,U,''),source:'unify'}); stat.unify++;
+        return;
+      }
       const hits=noIndex[t]||[];
       if(!hits.length){ invalid.push({token:t,reason:'纯数字「'+t+'」未在自重表（顺丰O3/京东JG）中找到对应编号'}); return; }
       hits.forEach(h=>{ if(seen.has(h.no))return; seen.add(h.no); const tare=h.tare||resolveTare(h.no,h.model,h.code,''); valid.push({no:h.no,tare,source:'num'}); stat.num++; });
     } else invalid.push({token:t,reason:'格式不正确'});
   });
-  return {tokens,valid,invalid,stat};
+  return {tokens,valid,invalid,stat,unify:U};
 }
 
 function updateQuickPreview(){
   const el=$('quickPreview'); if(!el)return;
   const raw=$('quickNoText').value;
+  const uni=$('quickAirline')?$('quickAirline').value:'';
   if(!raw.trim()){ el.textContent='粘贴编号后会在这里显示识别结果（含自重自动匹配）'; return; }
-  const p=parseQuickNos(raw);
+  const p=parseQuickNos(raw, uni);
   let html='识别到 <b>'+p.tokens.length+'</b> 个输入；有效编号 <b class="ok">'+p.valid.length+'</b> 个';
-  const parts=[]; if(p.stat.full) parts.push('完整 '+p.stat.full); if(p.stat.modelNum) parts.push('型号+数字补全 '+p.stat.modelNum); if(p.stat.num) parts.push('纯数字展开 '+p.stat.num);
+  const parts=[];
+  if(p.stat.full) parts.push('完整 '+p.stat.full);
+  if(p.stat.modelNum) parts.push('型号+数字补全 '+p.stat.modelNum);
+  if(p.stat.num) parts.push('纯数字展开 '+p.stat.num);
+  if(p.stat.unify) parts.push('统一航司补全 '+p.stat.unify);
   if(parts.length) html+='（'+parts.join('，')+'）';
+  if(p.unify) html+='；统一航司 <b>'+esc(AIRLINES[p.unify]||p.unify)+'（'+esc(p.unify)+'）</b>';
   if(p.invalid.length>0) html+='；<b class="bad">无效 '+p.invalid.length+'</b> 个（'+p.invalid.slice(0,5).map(x=>esc(x.token)).join('、')+(p.invalid.length>5?' 等':'')+'）';
   if(p.valid.length>0){
     const MAX=48;
@@ -2090,7 +2530,8 @@ function doQuickImport(){
   if(!checkOperator())return;
   const op=currentOperator; const box=$('importResult'); const raw=$('quickNoText').value.trim();
   if(!raw){ box.className='import-result'; box.innerHTML='<span class="bad">请先粘贴编号列表。</span>'; toast('❌ 请先粘贴编号列表'); return; }
-  const p=parseQuickNos(raw); const goodItems=[], errors=[];
+  const uni=$('quickAirline')?$('quickAirline').value:'';
+  const p=parseQuickNos(raw, uni); const goodItems=[], errors=[];
   p.invalid.forEach(x=>errors.push('「'+x.token+'」'+x.reason));
   p.valid.forEach(item=>{ const code=item.no.slice(-2); if(!AIRLINES[code]){ errors.push('「'+item.no+'」航司代码「'+code+'」不在允许范围'); return; } goodItems.push(item); });
   if(!goodItems.length){ box.className='import-result'; box.innerHTML='<span class="bad">没有可导入的有效编号。</span>'+(errors.length?'<div class="hint" style="margin-top:6px">'+errors.slice(0,10).map(esc).join('<br>')+'</div>':''); toast('❌ 没有可导入的有效编号'); return; }
@@ -2103,10 +2544,11 @@ function execQuickImport(goodItems,box,failedCount,op){
   const status=statusOverride==='auto'?'preinbound':statusOverride;
   const statusLabel=(STOCK[status]||STOCK.preinbound).label;
   let added=0,updated=0,skipped=0;
+  const byNo=buildNoMap();
   goodItems.forEach(item=>{
     const no=item.no, code=no.slice(-2), model=no.slice(0,3);
     const tare=item.tare||resolveTare(no,model,code,'');
-    const exist=ulds.find(u=>u.no.toUpperCase()===no);
+    const exist=byNo.get(no)||null;
     if(exist){
       if(!canUpdateExisting(exist, status, mode)){ skipped++; return; }
       const oldStatus=STOCK[exist.stockStatus]?STOCK[exist.stockStatus].label:exist.stockStatus;
@@ -2120,7 +2562,7 @@ function execQuickImport(goodItems,box,failedCount,op){
     } else {
       const u={id:'u'+(uid++),no,airlineCode:code,airlineName:AIRLINES[code],stockStatus:status,airworthiness:'good',tare,op,remark:'',time:new Date(),outboundAt:status==='outbound'?Date.now():null};
       addLog(u,op,'快捷导入建档',`初始状态: ${statusLabel}`);
-      ulds.push(u); added++;
+      ulds.push(u); byNo.set(no,u); added++;
     }
   });
   if(added+updated>0){
@@ -2277,21 +2719,23 @@ function execImportUCM(ucm,goodItems,failedCount,box,op){
   const resultLabel=statusOverride==='auto'?ucm.actionLabel:(STOCK[targetStatus]||STOCK.preinbound).label;
   const remarkText=[ucm.flight?('航班 '+ucm.flight):'',ucm.date?ucm.date:'',ucm.route?ucm.route:''].filter(Boolean).join(' / ');
   let added=0,updated=0,skipped=0;
+  const byNo=buildNoMap();
   goodItems.forEach(item=>{
     const code=item.airlineCode, tare=resolveTare(item.no,item.model,code,'');
-    const exist=ulds.find(u=>u.no.toUpperCase()===item.no);
+    const exist=byNo.get(item.no)||null;
     if(exist){
       if(!canUpdateExisting(exist, targetStatus, mode)){ skipped++; return; }
       const oldStatus=STOCK[exist.stockStatus]?STOCK[exist.stockStatus].label:exist.stockStatus;
       const isReenter = (exist.stockStatus==='outbound' && targetStatus!=='outbound');
       exist.stockStatus=targetStatus; exist.airlineCode=code; exist.airlineName=AIRLINES[code];
-      exist.tare=tare==='—'?exist.tare:tare; exist.op=op; exist.remark=remarkText; exist.time=new Date();
+      exist.tare=tare==='—'?exist.tare:tare; exist.op=op; exist.time=new Date();
+      if(!exist.remark && remarkText) exist.remark=remarkText; /* 不覆盖已有人工备注 */
       if(targetStatus==='outbound')exist.outboundAt=Date.now(); else exist.outboundAt=null;
       addLog(exist,op,isReenter?'重新入库':'电报导入更新',`状态变更: ${oldStatus} -> ${resultLabel}`);
       updated++;
     } else {
       const u={id:'u'+(uid++),no:item.no,airlineCode:code,airlineName:AIRLINES[code],stockStatus:targetStatus,airworthiness:'good',tare,op,remark:remarkText,time:new Date(),outboundAt:targetStatus==='outbound'?Date.now():null};
-      addLog(u,op,'电报导入建档',`初始状态: ${resultLabel}`); ulds.push(u); added++;
+      addLog(u,op,'电报导入建档',`初始状态: ${resultLabel}`); ulds.push(u); byNo.set(item.no,u); added++;
     }
   });
   render(); box.className='import-result';
@@ -2305,8 +2749,9 @@ function execImportCSV(goodRows,failedCount,tareFilled,box,op){
   const targetStatus=statusOverride==='auto'?'preinbound':statusOverride;
   const statusLabel=(STOCK[targetStatus]||STOCK.preinbound).label;
   let added=0,updated=0,skipped=0;
+  const byNo=buildNoMap();
   goodRows.forEach(item=>{
-    const exist=ulds.find(u=>u.no.toUpperCase()===item.finalNo);
+    const exist=byNo.get(item.finalNo)||null;
     if(exist){
       if(!canUpdateExisting(exist, targetStatus, mode)){ skipped++; return; }
       const oldStatus=STOCK[exist.stockStatus]?STOCK[exist.stockStatus].label:exist.stockStatus;
@@ -2318,7 +2763,7 @@ function execImportCSV(goodRows,failedCount,tareFilled,box,op){
       updated++;
     } else {
       const u={id:'u'+(uid++),no:item.finalNo,airlineCode:item.ownerCode,airlineName:AIRLINES[item.ownerCode],stockStatus:targetStatus,airworthiness:'good',tare:item.tare,op,remark:'',time:new Date(),outboundAt:targetStatus==='outbound'?Date.now():null};
-      addLog(u,op,'CSV导入建档',`初始状态: ${statusLabel}`); ulds.push(u); added++;
+      addLog(u,op,'CSV导入建档',`初始状态: ${statusLabel}`); ulds.push(u); byNo.set(item.finalNo,u); added++;
     }
   });
   render(); box.className='import-result';
@@ -2350,18 +2795,23 @@ function parseCSV(text){
 }
 function csvCell(v){ v=String(v==null?'':v); return /[",\n\t]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
 
-function exportExcel(){
-  const list=getFilteredList(); if(!list.length){ toast('❌ 当前筛选结果为空，无导出数据'); return; }
+/* scope: 'all' 导出全部记录；省略/其它 导出当前筛选结果 */
+function exportExcel(scope){
+  const onlyFiltered = scope !== 'all';
+  const active = hasActiveFilter();
+  const list = onlyFiltered ? getFilteredList() : ulds.slice().sort((a,b)=>b.time-a.time);
+  if(!list.length){ toast(onlyFiltered ? '❌ 当前筛选结果为空，无导出数据' : '❌ 暂无可导出的记录'); return; }
   if(typeof XLSX==='undefined'){ toast('❌ Excel 解析库未加载（需联网）'); return; }
-  const EXPORT_HEADER=["型号","编号（数字）","航司代码","自重（KG）","航空公司","库存状态","适航性","操作人","备注","更新时间"];
-  const data=list.map(u=>{ const sp=splitNo(u.no); return {"型号":sp.model,"编号（数字）":sp.num,"航司代码":sp.code,"自重（KG）":tareNum(u.tare),"航空公司":u.airlineCode||'',"库存状态":(STOCK[u.stockStatus]||STOCK.inbound).label,"适航性":(AIRWORTHINESS[u.airworthiness]||AIRWORTHINESS.good).label,"操作人":u.op||'',"备注":u.remark||'',"更新时间":fmt(u.time)}; });
-  const active=hasActiveFilter(); const filename='集装器库存适航性'+(active?'_筛选结果':'')+'_'+stamp()+'.xlsx';
+  const EXPORT_HEADER=["型号","编号（数字）","航司代码","航空公司","自重（KG）","库存状态","适航性","操作人","备注","更新时间"];
+  const data=list.map(u=>{ const sp=splitNo(u.no); return {"型号":sp.model,"编号（数字）":sp.num,"航司代码":sp.code,"航空公司":u.airlineName||'',"自重（KG）":tareNum(u.tare),"库存状态":(STOCK[u.stockStatus]||STOCK.inbound).label,"适航性":(AIRWORTHINESS[u.airworthiness]||AIRWORTHINESS.good).label,"操作人":u.op||'',"备注":u.remark||'',"更新时间":fmt(u.time)}; });
+  const tag = (onlyFiltered && active) ? '筛选结果' : '全部';
+  const filename='集装器库存适航性_'+tag+'_'+stamp()+'.xlsx';
   try{
     const ws=XLSX.utils.json_to_sheet(data,{header:EXPORT_HEADER});
-    ws['!cols']=[{wch:8},{wch:12},{wch:10},{wch:12},{wch:14},{wch:10},{wch:8},{wch:10},{wch:24},{wch:18}];
+    ws['!cols']=[{wch:8},{wch:12},{wch:10},{wch:16},{wch:12},{wch:10},{wch:8},{wch:10},{wch:24},{wch:18}];
     const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,"集装器明细");
     XLSX.writeFile(wb,filename);
-    toast('✅ '+(active?'已导出筛选结果 '+list.length+' 条':'已导出全部 '+list.length+' 条'));
+    toast('✅ 已导出'+tag+' '+list.length+' 条');
   }catch(e){ toast('❌ 导出失败，请检查浏览器权限'); }
 }
 
@@ -2413,12 +2863,21 @@ function buildTemplateCSV(){
 }
 const SAMPLE_UCM=['UCM','O3240/01NOV26.B221D. DEL-ZUH','','OUT','','.PAG19391O3.PAG19991O3.PMC73302O3','.PAG18642O3.PAG12400O3.PAG15150O3','.PAG19963O3.PAG14658O3.PAG12777O3','.PAG21058O3.PAG17494O3.PAG14626O3','.PAG15561O3.PAG16634O3.PAG12665O3','.PAG21017O3.PAG11159O3.PAG19480O3','.PAG19622O3.PAG12017O3.PAG16788O3','.PAG12851O3.PAG19783O3.PAG19957O3','.PAG14997O3.PAG18966O3.PAG13071O3','.PAG15992O3.PAG14716O3.PAG13683O3','.PAG22352O3.PMC72588O3.PMC70299O3','.PMC73412O3.FQA18202O3.FQA18430O3','.FQA18071O3.FQA18388O3.FQA18329O3','.FQA18226O3.DQF30130O3'].join('\n');
 const SAMPLE_JD=['PAG  50817  JG  含底板重: 1220KG','AKE  10042 JG  空箱','50817.50364.50257.51347.50820.50111.51359.51002.51100.50642.51328'].join('\n');
-const PAGE_MAP={overview:{filter:'all',title:'ZUH ULD 集装器管理'},inbound:{filter:'inbound',title:'入库（在库）'},outbound:{filter:'outbound',title:'出库'},preinbound:{filter:'preinbound',title:'预入库'},operators:{title:'操作人管理'},verify:{title:'入库核实'},settings:{title:'系统设置'},logs:{title:'操作日志'}};
+const PAGE_MAP={overview:{filter:'all',title:'ZUH ULD 集装器管理'},inbound:{filter:'inbound',title:'入库（在库）'},outbound:{filter:'outbound',title:'出库'},preinbound:{filter:'preinbound',title:'预入库'},operators:{title:'操作人管理'},verify:{title:'入库核实'},settings:{title:'系统设置'},logs:{title:'操作日志'},cargo:{title:'货站对接 · 基础管理 / ULD管理'}};
 
 function fillAirlineOptions(){
   const sel=document.querySelector('select[name="airlineCode"]'); if(!sel) return;
   let html=''; Object.keys(AIRLINES).forEach(c=>{ html+='<option value="'+esc(c)+'">'+esc(AIRLINES[c])+'（'+esc(c)+'）</option>'; });
   sel.innerHTML=html;
+}
+
+function fillQuickAirlineOptions(){
+  const sel=$('quickAirline'); if(!sel) return;
+  const prev=sel.value||'';
+  let html='<option value="">航司：自动识别</option>';
+  Object.keys(AIRLINES).sort().forEach(c=>{ html+='<option value="'+esc(c)+'">统一为 '+esc(AIRLINES[c])+'（'+esc(c)+'）</option>'; });
+  sel.innerHTML=html;
+  if(Array.from(sel.options).some(o=>o.value===prev)) sel.value=prev; else sel.value='';
 }
 
 /* ============ 设置页 ============ */
@@ -2440,7 +2899,7 @@ function renderAirlineList(){
       if(ulds.some(u=>u.airlineCode===code)){ toast('❌ 该航司下已有集装器记录'); return; }
       if(!confirm('确定删除航空公司「'+AIRLINES[code]+'」（'+code+'）吗？')) return;
       delete AIRLINES[code]; saveAirlinesConfig();
-      _airlineFilterSig=''; rebuildAirlineFilter(); renderAirlineList(); renderTareEditor();
+      _airlineFilterSig=''; rebuildAirlineFilter(true); renderAirlineList(); renderTareEditor(); fillQuickAirlineOptions();
       toast('🗑 已删除航空公司：'+code);
     });
   });
@@ -2475,7 +2934,7 @@ $('btnAddAirline').addEventListener('click',()=>{
   if(!name){ toast('❌ 请输入航空公司名称'); nameIn.focus(); return; }
   AIRLINES[code]=name; saveAirlinesConfig();
   codeIn.value=''; nameIn.value='';
-  _airlineFilterSig=''; rebuildAirlineFilter(); fillAirlineOptions(); renderAirlineList(); renderTareEditor();
+  _airlineFilterSig=''; rebuildAirlineFilter(true); fillAirlineOptions(); fillQuickAirlineOptions(); renderAirlineList(); renderTareEditor();
   toast('✅ 已新增航空公司：'+name+'（'+code+'）');
 });
 $('btnSaveTare').addEventListener('click',()=>{
@@ -2489,16 +2948,27 @@ $('btnSaveTare').addEventListener('click',()=>{
 });
 
 /* ============ 导航 ============ */
+/* 移动端底部导航可横向滚动：切换到某个视图时把对应标签滚到可见处 */
+function scrollNavToActive(){
+  if(window.innerWidth>768) return;
+  const nav=document.querySelector('.nav'), act=document.querySelector('.nav-item.active');
+  if(!nav||!act) return;
+  const nr=nav.getBoundingClientRect(), ar=act.getBoundingClientRect();
+  if(ar.left<nr.left||ar.right>nr.right){ nav.scrollLeft += (ar.left-nr.left) - (nr.width-ar.width)/2; }
+}
 function applyNav(nav){
   if(nav==='settings' && !isAdmin()){ toast('❌ 仅管理员可访问设置'); nav='overview'; }
+  if(nav==='cargo' && !isAdmin()){ toast('❌ 仅管理员可访问货站对接'); nav='overview'; }
   const cfg=PAGE_MAP[nav]||{};
   if(cfg.title) $('pageTitle').textContent=cfg.title;
   document.querySelectorAll('.nav-item[data-nav]').forEach(n=>{ n.classList.toggle('active', n.dataset.nav===nav); });
-  $('view-inventory').hidden=true; $('view-operators').hidden=true; $('view-verify').hidden=true; $('view-settings').hidden=true; $('view-logs').hidden=true;
+  scrollNavToActive();
+  $('view-inventory').hidden=true; $('view-operators').hidden=true; $('view-verify').hidden=true; $('view-settings').hidden=true; $('view-logs').hidden=true; $('view-cargo').hidden=true;
   if(nav==='operators'){ $('view-operators').hidden=false; renderOperatorsView(); return; }
   if(nav==='verify'){ $('view-verify').hidden=false; renderVerifyList(); return; }
   if(nav==='settings'){ $('view-settings').hidden=false; renderSettings(); return; }
   if(nav==='logs'){ $('view-logs').hidden=false; logPage=1; renderLogsView(); return; }
+  if(nav==='cargo'){ $('view-cargo').hidden=false; renderCargoView(); return; }
   $('view-inventory').hidden=false;
   filterStock=cfg.filter||'all';
   document.querySelectorAll('#filters .chip').forEach(c=>{ c.classList.toggle('active', c.dataset.filter===cfg.filter); });
@@ -2510,9 +2980,10 @@ document.querySelectorAll('.nav-item[data-nav]').forEach(btn=>{
   btn.addEventListener('click',()=>{
     const nav=btn.dataset.nav;
     if(nav==='import'){ openImport(); return; }
-    if(nav==='export'){ exportExcel(); return; }
+    if(nav==='export'){ exportExcel('all'); return; }
     if(nav==='help'){ openModal('modalHelp'); return; }
     if(nav==='settings' && !isAdmin()){ toast('❌ 仅管理员可访问设置'); return; }
+    if(nav==='cargo' && !isAdmin()){ toast('❌ 仅管理员可访问货站对接'); return; }
     applyNav(nav);
   });
 });
@@ -2539,7 +3010,10 @@ $('tbody').addEventListener('change',e=>{
 $('checkAll').addEventListener('change',e=>{
   const checked=e.target.checked;
   currentList.forEach(u=>{ if(checked) selectedIds.add(u.id); else selectedIds.delete(u.id); });
-  $('tbody').innerHTML=currentList.map(rowHtml).join('');
+  $('tbody').querySelectorAll('.row-check').forEach(cb=>{
+    cb.checked=checked;
+    const tr=cb.closest('tr[data-id]'); if(tr) tr.classList.toggle('selected',checked);
+  });
   updateCheckAllState(currentList);
 });
 $('btnDelSelected').addEventListener('click',deleteSelected);
@@ -2554,6 +3028,7 @@ $('filters').addEventListener('click',e=>{
   document.querySelectorAll('#filters .chip').forEach(c=>c.classList.toggle('active',c===chip));
   const navKey=filterStock==='all'?'overview':filterStock;
   document.querySelectorAll('.nav-item[data-nav]').forEach(n=>n.classList.toggle('active',n.dataset.nav===navKey));
+  scrollNavToActive();
   const cfg=PAGE_MAP[navKey]; $('pageTitle').textContent=cfg.title;
   currentPage=1;
   render();
@@ -2610,6 +3085,11 @@ function updateVerifySearchClear(){ if(verifySearchClear) verifySearchClear.hidd
 function renderVerifyList(){
   updateVerifySearchClear();
   const tb=$('verifyTbody'); if(!tb) return;
+  if(verifySelectedIds.size){
+    const validPre=new Set();
+    for(let i=0;i<ulds.length;i++){ if(ulds[i].stockStatus==='preinbound') validPre.add(ulds[i].id); }
+    verifySelectedIds.forEach(id=>{ if(!validPre.has(id)) verifySelectedIds.delete(id); });
+  }
   const kw=($('verifySearch').value||'').trim().toLowerCase();
   const list=ulds.filter(u=>u.stockStatus==='preinbound'&&(!kw||u.no.toLowerCase().includes(kw)||(u.airlineName||'').toLowerCase().includes(kw))).sort((a,b)=>b.time-a.time);
   if(list.length===0){
@@ -2634,10 +3114,11 @@ function updateVerifyBtn(){
   btn.textContent=n>0?`✅ 批量核实入库 (${n})`:'✅ 批量核实入库';
   btn.disabled=n===0;
 }
+let _verifySearchTimer=null;
 if(verifySearchInput){
-  verifySearchInput.addEventListener('input',function(){ updateVerifySearchClear(); renderVerifyList(); });
+  verifySearchInput.addEventListener('input',function(){ updateVerifySearchClear(); clearTimeout(_verifySearchTimer); _verifySearchTimer=setTimeout(renderVerifyList,150); });
   verifySearchInput.addEventListener('focus',updateVerifySearchClear);
-  verifySearchInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); updateVerifySearchClear(); renderVerifyList(); } });
+  verifySearchInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); clearTimeout(_verifySearchTimer); updateVerifySearchClear(); renderVerifyList(); } });
 }
 if(verifySearchClear){
   verifySearchClear.addEventListener('pointerdown',e=>{ e.preventDefault(); });
@@ -2695,7 +3176,7 @@ $('btnVerifySelected').addEventListener('click',function(){
     const existTip=$('verifyExistTip'), btnSave=$('btnVerifySaveAdd');
     if(existTip&&btnSave){
       if(m.length===3&&n.length===5&&c.length===2){
-        const exist=ulds.find(u=>u.no.toUpperCase()===fullNo);
+        const exist=getUldByNo(fullNo);
         if(exist){
           const st=STOCK[exist.stockStatus]||STOCK.inbound, aw=AIRWORTHINESS[exist.airworthiness]||AIRWORTHINESS.good;
           const canReenter = (exist.stockStatus==='outbound' || exist.stockStatus==='preinbound');
@@ -2741,7 +3222,7 @@ $('btnVerifySelected').addEventListener('click',function(){
     const aw=awSel?awSel.value:'good';
     const remarkIn=form.querySelector('input[name="remark"]');
     const remark=remarkIn?remarkIn.value.trim():'';
-    const existRecord=ulds.find(u=>u.no.toUpperCase()===no);
+    const existRecord=getUldByNo(no);
 
     if(existRecord){
       if(existRecord.stockStatus==='outbound' || existRecord.stockStatus==='preinbound'){
@@ -2792,7 +3273,7 @@ $('btnVerifySelected').addEventListener('click',function(){
     const existTip=$('addExistTip'), btnSave=$('btnSaveAdd');
     if(existTip&&btnSave){
       if(m.length===3&&n.length===5&&c.length===2){
-        const exist=ulds.find(u=>u.no.toUpperCase()===fullNo);
+        const exist=getUldByNo(fullNo);
         if(exist){
           const st=STOCK[exist.stockStatus]||STOCK.inbound, aw=AIRWORTHINESS[exist.airworthiness]||AIRWORTHINESS.good;
           const canReenter = exist.stockStatus==='outbound';
@@ -2830,7 +3311,7 @@ function saveAddAndContinue(){
   const stockStatus=fd.get('stockStatus')||'inbound';
   const awVal=fd.get('airworthiness')==='damaged'?'damaged':'good';
   const remarkVal=String(fd.get('remark')||'').trim();
-  const existRecord=ulds.find(u=>u.no.toUpperCase()===no);
+  const existRecord=getUldByNo(no);
 
   if(existRecord){
     if(existRecord.stockStatus==='outbound'){
@@ -2919,8 +3400,8 @@ $('formAdd').addEventListener('keydown',function(e){
 })();
 
 /* ============ 导入弹窗 ============ */
-$('btnExport').addEventListener('click',exportExcel);
-$('btnExportFilter').addEventListener('click',exportExcel);
+$('btnExport').addEventListener('click',()=>exportExcel('all'));
+$('btnExportFilter').addEventListener('click',()=>exportExcel('filtered'));
 $('btnExportNos').addEventListener('click',exportNos);
 
 function updateTareCounts(){
@@ -2931,6 +3412,7 @@ function openImport(){
   $('importResult').innerHTML=''; $('importResult').className='';
   $('tplText').value=buildTemplateCSV();
   $('importText').value=''; $('o3TareText').value=''; $('jgTareText').value=''; $('quickNoText').value='';
+  fillQuickAirlineOptions();
   updateQuickPreview(); renderUCMPreview(null); updateTareCounts();
   openModal('modalImport');
 }
@@ -2965,7 +3447,8 @@ $('btnClearJGTare').addEventListener('click',()=>{
 
 $('btnSampleUcm').addEventListener('click',()=>{ $('importText').value=SAMPLE_UCM; updatePreview(); toast('✅ 示例电报已填入'); });
 $('btnSampleJD').addEventListener('click',()=>{ $('importText').value=SAMPLE_JD; updatePreview(); toast('✅ 京东电报示例已填入'); });
-$('importText').addEventListener('input',updatePreview);
+let _importPreviewTimer=null;
+$('importText').addEventListener('input',()=>{ clearTimeout(_importPreviewTimer); _importPreviewTimer=setTimeout(updatePreview,150); });
 $('btnCopyTpl').addEventListener('click',()=>{
   const ta=$('tplText'); ta.focus(); ta.select();
   let done=false;
@@ -2974,9 +3457,19 @@ $('btnCopyTpl').addEventListener('click',()=>{
 });
 
 $('btnQuickImport').addEventListener('click',doQuickImport);
-$('quickNoText').addEventListener('input',updateQuickPreview);
+let _quickPreviewTimer=null;
+$('quickNoText').addEventListener('input',()=>{ clearTimeout(_quickPreviewTimer); _quickPreviewTimer=setTimeout(updateQuickPreview,120); });
+(function bindQuickAirline(){
+  const sel=$('quickAirline'); if(!sel) return;
+  sel.addEventListener('change', ()=>{
+    updateQuickPreview();
+    const v=sel.value;
+    if(v) toast('已选择统一航司：'+(AIRLINES[v]||v)+'（'+v+'）');
+  });
+})();
 $('importFile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0]; if(!f) return;
+  e.target.value=''; /* 允许重复选择同一文件 */
   const name=(f.name||'').toLowerCase();
   if(/\.xlsx?$/.test(name)){
     if(typeof XLSX==='undefined'){ toast('❌ Excel 解析库未加载'); e.target.value=''; return; }
@@ -2997,7 +3490,7 @@ $('btnDelUld').addEventListener('click',()=>{
   const u=ulds.find(x=>x.id===detailId); if(!u)return;
   if(!confirm('确定删除集装器 '+u.no+' 吗？')) return;
   const snap=serializeUld(u);
-  ulds=ulds.filter(x=>x.id!==detailId); selectedIds.delete(detailId); detailId=null;
+  ulds=ulds.filter(x=>x.id!==detailId); selectedIds.delete(detailId); verifySelectedIds.delete(detailId); detailId=null;
   closeModal('modalDetail'); render();
   toastUndo('🗑 已删除 '+snap.no, ()=>{
     const restored=deserializeUld(snap);
@@ -3078,7 +3571,7 @@ $('btnRestoreHidden').addEventListener('click',()=>{
   toast('✅ 已重新显示 '+n+' 张停用卡片');
 });
 
-/* ============ 操作日志中心（带版本缓存） ============ */
+/* ============ 操作日志中心 ============ */
 function buildAllLogs(){
   if(_logsCache.v === _dataVersion && _logsCache.list) return _logsCache.list;
   const list=[];
@@ -3138,7 +3631,7 @@ function renderLogsView(){
   if(items.length===0){ tb.innerHTML=''; $('logEmpty').hidden=false; }
   else{
     $('logEmpty').hidden=true;
-    tb.innerHTML=items.map(l=>`<tr data-log-op="${esc(l.op)}"><td class="muted" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px">${fmt(l.time)}</td><td><b>${esc(l.op||'—')}</b></td><td><span class="code-pill" style="background:#e0e7ff;color:#3730a3">${esc(l.action)}</span></td><td><span class="uld-no" style="cursor:pointer" data-log-uld="${esc(l.uldId)}">${esc(l.uldNo)}</span></td><td class="muted" style="font-size:12px">${esc(l.detail||'—')}</td></tr>`).join('');
+    tb.innerHTML=items.map(l=>`<tr data-log-op="${esc(l.op)}"><td class="muted" data-label="时间" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px">${fmt(l.time)}</td><td data-label="操作人"><b>${esc(l.op||'—')}</b></td><td data-label="动作"><span class="code-pill" style="background:#e0e7ff;color:#3730a3">${esc(l.action)}</span></td><td data-label="编号"><span class="uld-no" style="cursor:pointer" data-log-uld="${esc(l.uldId)}">${esc(l.uldNo)}</span></td><td class="muted" data-label="详情" style="font-size:12px">${esc(l.detail||'—')}</td></tr>`).join('');
   }
   $('logPageInfo').textContent = total===0?'共 0 条':`第 ${start+1} - ${Math.min(start+LOG_PAGE_SIZE,total)} 条 / 共 ${total} 条`;
   $('logPagePrev').disabled=logPage<=1;
@@ -3158,6 +3651,7 @@ if($('logPageJump')) $('logPageJump').addEventListener('change',(e)=>{ const v=p
 if($('logTbody')) $('logTbody').addEventListener('click',e=>{ const el=e.target.closest('[data-log-uld]'); if(el&&el.dataset.logUld) showDetail(el.dataset.logUld); });
 
 /* ============ 关闭弹窗 / 键盘 ============ */
+function anyModalOpen(){ return Array.prototype.some.call(document.querySelectorAll('.modal'),m=>!m.hidden); }
 Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),btn=>{ btn.addEventListener('click',()=>closeModal(btn.dataset.close)); });
 Array.prototype.forEach.call(document.querySelectorAll('.modal'),m=>{
   m.addEventListener('click',e=>{ if(m.id==='modalRequireOperator')return; if(e.target===m) closeModal(m.id); });
@@ -3171,12 +3665,55 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(e.key==='Delete'||e.key==='Backspace'){
-    const modalOpen=Array.prototype.some.call(document.querySelectorAll('.modal'),m=>!m.hidden);
+    const modalOpen=anyModalOpen();
     if(modalOpen) return;
     if(shouldIgnoreDelete()) return;
     if(selectedIds.size>0){ e.preventDefault(); deleteSelected(); }
   }
 });
+
+/* ============ 快捷键 ============ */
+document.addEventListener('keydown',function(e){
+  const k=e.key;
+  if(e.ctrlKey||e.metaKey){
+    if(!e.altKey&&(k==='k'||k==='K')){
+      e.preventDefault();
+      if($('view-inventory').hidden) applyNav('overview');
+      const s=$('search'); if(s){ s.focus(); s.select(); }
+    }
+    return;
+  }
+  if(e.altKey||anyModalOpen()||shouldIgnoreDelete()) return;
+  if(k==='/'){ e.preventDefault(); if(!$('view-inventory').hidden){ const s=$('search'); if(s){ s.focus(); s.select(); } } return; }
+  if(k==='n'||k==='N'){ e.preventDefault(); $('btnAdd').click(); }
+});
+
+/* ============ 手动同步 ============ */
+let _syncing=false;
+async function manualSync(){
+  if(_syncing) return;
+  if(!supabaseClient){ toast('⚠️ 云端未连接，当前使用本地数据'); return; }
+  _syncing=true;
+  const btn=$('btnSync'); if(btn){ btn.classList.add('loading'); btn.textContent='⏳'; }
+  try{
+    const loaded=await loadUlds();
+    if(loaded){
+      restoreUidFromUlds();
+      cleanupExpiredOutbound();
+      const snap=getSerializedUlds();
+      _lastPushedSnapshot=snap.json; _lastLocalSnapshot=snap.json; _lastSavedVersion=_dataVersion;
+      render({skipSave:true});
+      if(!$('view-verify').hidden) renderVerifyList();
+    }
+    const changed=await loadConfigFromCloud();
+    _configReady = _configCloudReadOk;
+    if(changed) refreshUIAfterConfigSync();
+    if(typeof window.__cargoOnDataChanged==='function') window.__cargoOnDataChanged();
+    toast(loaded?('✅ 已同步云端数据，共 '+ulds.length+' 条'):'⚠️ 云端暂无数据，继续使用本地缓存');
+  }catch(e){ toast('❌ 同步失败，请检查网络后重试'); }
+  finally{ _syncing=false; if(btn){ btn.classList.remove('loading'); btn.textContent='🔄'; } }
+}
+$('btnSync').addEventListener('click',manualSync);
 
 /* ============ 提示音开关 ============ */
 (function initSoundToggle(){
@@ -3192,29 +3729,1149 @@ document.addEventListener('keydown',e=>{
 })();
 
 /* ============ 时间 / 天气 ============ */
+let _clockText='';
 function updateClock(){
-  const el=$('metaTime'); if(!el)return;
+  const el=$('metaTime'); if(!el||document.hidden)return;
   const d=new Date(), p=n=>String(n).padStart(2,'0');
   const week=['日','一','二','三','四','五','六'][d.getDay()];
-  el.textContent=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' 星期'+week+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  const txt=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' 星期'+week+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  if(txt!==_clockText){ _clockText=txt; el.textContent=txt; }
 }
-setInterval(updateClock,1000); updateClock();
+let _clockTimer=setInterval(updateClock,1000); updateClock();
+document.addEventListener('visibilitychange',()=>{
+  clearInterval(_clockTimer);
+  if(!document.hidden){ updateClock(); _clockTimer=setInterval(updateClock,1000); }
+});
 
 const WEATHER_CODES={0:'晴',1:'基本晴',2:'局部多云',3:'阴',45:'雾',48:'雾凇',51:'毛毛雨',53:'毛毛雨',55:'毛毛雨',56:'冻毛毛雨',57:'冻毛毛雨',61:'小雨',63:'中雨',65:'大雨',66:'冻雨',67:'冻雨',71:'小雪',73:'中雪',75:'大雪',77:'雪粒',80:'阵雨',81:'阵雨',82:'强阵雨',85:'阵雪',86:'阵雪',95:'雷暴',96:'雷暴冰雹',99:'雷暴冰雹'};
 const WEATHER_ICONS={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',48:'🌫️',51:'🌦️',53:'🌦️',55:'🌦️',56:'🌧️',57:'🌧️',61:'🌧️',63:'🌧️',65:'🌧️',66:'🌧️',67:'🌧️',71:'🌨️',73:'🌨️',75:'❄️',77:'❄️',80:'🌦️',81:'🌧️',82:'⛈️',85:'🌨️',86:'🌨️',95:'⛈️',96:'⛈️',99:'⛈️'};
 async function loadWeather(){
   const el=$('metaWeather'); if(!el)return;
+  let ctrl=null, to=null;
   try{
-    const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=22.0064&longitude=113.376&current_weather=true&timezone=Asia/Shanghai');
+    ctrl = (typeof AbortController!=='undefined') ? new AbortController() : null;
+    if(ctrl) to=setTimeout(()=>{ try{ ctrl.abort(); }catch(e){} }, 9000);
+    const res=await fetch('https://api.open-meteo.com/v1/forecast?latitude=22.0064&longitude=113.376&current_weather=true&timezone=Asia/Shanghai', ctrl?{signal:ctrl.signal}:undefined);
     if(!res.ok) throw new Error('http '+res.status);
     const data=await res.json(); const cw=data.current_weather;
     if(!cw) throw new Error('no data');
     const code=cw.weathercode, desc=WEATHER_CODES[code]||('天气代码'+code), ico=WEATHER_ICONS[code]||'🌡️';
     el.innerHTML='<span class="w-ico">'+ico+'</span>珠海 '+esc(desc)+' '+Math.round(cw.temperature)+'°C';
-  }catch(e){ el.textContent='珠海 天气获取失败'; }
+  }catch(e){ if(!/°C/.test(el.textContent||'')) el.textContent='珠海 天气暂不可用'; }
+  finally{ if(to) clearTimeout(to); }
 }
 loadWeather();
 setInterval(loadWeather,30*60*1000);
+
+/* ================= 货站系统对接（基础管理 > ULD管理） ================= */
+const CARGO_BASE_DEFAULT = 'http://61.145.253.220:7799';
+const CARGO_CFG_KEY = 'ULD_CARGO_CFG_V1';
+const CARGO_STATE_KEY = 'ULD_CARGO_STATE_V1';
+const CARGO_LOG_KEY = 'ULD_CARGO_LOG_V1';
+const CARGO_MAX_LOG = 300;
+const CARGO_MAX_ROWS = 500;
+
+let CARGO_CFG = { apiBase: CARGO_BASE_DEFAULT, token: '', userCode: '', tokenAt: 0, auto: false, domestic: 2, scope: 'active', weightScale: 1, lastRun: 0, lastUser: '', shareToken: true, shareTokenAt: 0, reconcile: false, cfgAt: 0 };
+let CARGO_STATE = {};
+let CARGO_LOGS = [];
+let _cargoBusy = false, _cargoAutoTimer = null, _cargoNeedLogin = false, _cargoAbort = false;
+
+function cargoLoad(){
+  try{ const c = JSON.parse(localStorage.getItem(CARGO_CFG_KEY) || 'null'); if(c && typeof c === 'object') CARGO_CFG = Object.assign(CARGO_CFG, c); }catch(e){}
+  /* v6.6：Token 默认云端共用；从未手动取消过（无 shareTokenAt）的老配置自动启用 */
+  try{ if(!CARGO_CFG.shareTokenAt && CARGO_CFG.shareToken !== true) CARGO_CFG.shareToken = true; }catch(e){}
+  try{ const s = JSON.parse(localStorage.getItem(CARGO_STATE_KEY) || 'null'); if(s && typeof s === 'object' && !Array.isArray(s)) CARGO_STATE = s; }catch(e){}
+  try{ const l = JSON.parse(localStorage.getItem(CARGO_LOG_KEY) || 'null'); if(Array.isArray(l)) CARGO_LOGS = l.slice(0, CARGO_MAX_LOG); }catch(e){}
+}
+function cargoSaveCfg(){ try{ localStorage.setItem(CARGO_CFG_KEY, JSON.stringify(CARGO_CFG)); }catch(e){} cargoCloudTouch(); }
+function cargoSaveState(){ try{ localStorage.setItem(CARGO_STATE_KEY, JSON.stringify(CARGO_STATE)); }catch(e){} cargoCloudTouch(); }
+function cargoSaveLogs(){ try{ localStorage.setItem(CARGO_LOG_KEY, JSON.stringify(CARGO_LOGS.slice(0, CARGO_MAX_LOG))); }catch(e){} cargoCloudTouch(); }
+
+/* ---------- 多端云同步：同步状态 / 规则 / 日志 / 同步锁 ---------- */
+/* 说明：数据挂在现有 Supabase config 行的 payload.data.cargo 下，无需新建表或改 RLS。 */
+const CARGO_CLOUD_VER = 1;
+const CARGO_LEASE_MS = 90000;
+const CARGO_CLOUD_LOG_MAX = 200;
+const CLIENT_ID = (function(){
+  try{
+    let id = localStorage.getItem('ULD_CLIENT_ID');
+    if(!id){ id = 'c' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); localStorage.setItem('ULD_CLIENT_ID', id); }
+    return id;
+  }catch(e){ return 'c' + Math.random().toString(36).slice(2, 10); }
+})();
+const CLIENT_NAME = (function(){
+  const ua = String((typeof navigator !== 'undefined' && navigator.userAgent) || '');
+  const plat = /Android/i.test(ua) ? '安卓' : /iPhone|iPad|iPod/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac OS X/i.test(ua) ? 'Mac' : /Linux/i.test(ua) ? 'Linux' : '设备';
+  return plat + '·' + CLIENT_ID.slice(-4).toUpperCase();
+})();
+let _cargoCloudReady = false;
+let _cargoCloudTimer = null;
+let _cargoLease = null;
+let _cargoLeaseTimer = null;
+let CARGO_CLOUD_UPDATED = 0;
+
+function cargoPersistCfgLocal(){ try{ localStorage.setItem(CARGO_CFG_KEY, JSON.stringify(CARGO_CFG)); }catch(e){} }
+function cargoPersistStateLocal(){ try{ localStorage.setItem(CARGO_STATE_KEY, JSON.stringify(CARGO_STATE)); }catch(e){} }
+function cargoPersistLogsLocal(){ try{ localStorage.setItem(CARGO_LOG_KEY, JSON.stringify(CARGO_LOGS.slice(0, CARGO_MAX_LOG))); }catch(e){} }
+
+function cargoPruneState(){
+  try{
+    if(!ulds || !ulds.length) return;
+    const alive = new Set(ulds.map(u => String(u.no || '').toUpperCase()));
+    const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    Object.keys(CARGO_STATE).forEach(k => {
+      const st = CARGO_STATE[k];
+      if(!alive.has(k) && Number((st && st.t) || 0) < cutoff) delete CARGO_STATE[k];
+    });
+  }catch(e){}
+}
+function cargoCloudSnapshot(){
+  cargoPruneState();
+  let stateOut = CARGO_STATE;
+  try{
+    const keys = Object.keys(CARGO_STATE);
+    if(keys.length > 5000){
+      keys.sort((a, b) => Number(CARGO_STATE[b].t || 0) - Number(CARGO_STATE[a].t || 0));
+      stateOut = {};
+      keys.slice(0, 5000).forEach(k => { stateOut[k] = CARGO_STATE[k]; });
+    }
+  }catch(e){}
+  const cfg = {
+    apiBase: cargoApiBase(),
+    domestic: Number(CARGO_CFG.domestic) || 2,
+    scope: CARGO_CFG.scope || 'active',
+    weightScale: Number(CARGO_CFG.weightScale) === 1000 ? 1000 : 1,
+    auto: !!CARGO_CFG.auto,
+    reconcile: !!CARGO_CFG.reconcile,
+    shareToken: !!CARGO_CFG.shareToken,
+    shareTokenAt: Number(CARGO_CFG.shareTokenAt) || 0,
+    cfgAt: Number(CARGO_CFG.cfgAt) || 0,
+    lastRun: Number(CARGO_CFG.lastRun) || 0,
+    lastUser: String(CARGO_CFG.lastUser || '')
+  };
+  if(CARGO_CFG.shareToken){
+    cfg.token = String(CARGO_CFG.token || '');
+    cfg.userCode = String(CARGO_CFG.userCode || '');
+    cfg.tokenAt = Number(CARGO_CFG.tokenAt) || 0;
+  }
+  return {
+    v: CARGO_CLOUD_VER,
+    updatedAt: Date.now(),
+    cfg: cfg,
+    state: stateOut,
+    logs: CARGO_LOGS.slice(0, CARGO_CLOUD_LOG_MAX),
+    lease: _cargoLease || null
+  };
+}
+/* 把云端快照合并到本机（按时间取胜，避免覆盖对方更新的记录）；skipCfg=true 时只合并状态/日志。 */
+function cargoApplyCloud(data, opts){
+  opts = opts || {};
+  if(!data || typeof data !== 'object') return false;
+  let changed = false;
+  if(Number(data.updatedAt) > CARGO_CLOUD_UPDATED) CARGO_CLOUD_UPDATED = Number(data.updatedAt);
+
+  if(!opts.skipCfg && data.cfg && typeof data.cfg === 'object'){
+    const rc = data.cfg;
+    let cfgChanged = false;
+    const setCfg = (k, v) => { if(v !== undefined && CARGO_CFG[k] !== v){ CARGO_CFG[k] = v; cfgChanged = true; } };
+    const remoteCfgAt = Number(rc.cfgAt || 0);
+    const adoptCfg = remoteCfgAt > (Number(CARGO_CFG.cfgAt) || 0);
+    if(adoptCfg){
+      if(typeof rc.apiBase === 'string' && rc.apiBase) setCfg('apiBase', rc.apiBase.replace(/\/+$/, ''));
+      if(rc.domestic != null) setCfg('domestic', Number(rc.domestic) || 2);
+      if(rc.scope) setCfg('scope', rc.scope === 'all' ? 'all' : 'active');
+      if(rc.weightScale != null) setCfg('weightScale', Number(rc.weightScale) === 1000 ? 1000 : 1);
+      if(typeof rc.auto === 'boolean') setCfg('auto', rc.auto);
+      if(typeof rc.reconcile === 'boolean') setCfg('reconcile', rc.reconcile);
+      CARGO_CFG.cfgAt = remoteCfgAt;
+      cfgChanged = true;
+    }
+    if(rc.lastRun != null && Number(rc.lastRun) > (Number(CARGO_CFG.lastRun) || 0)) setCfg('lastRun', Number(rc.lastRun));
+    const remoteShareAt = Number(rc.shareTokenAt || 0);
+    if(remoteShareAt > (Number(CARGO_CFG.shareTokenAt) || 0)){
+      CARGO_CFG.shareTokenAt = remoteShareAt;
+      CARGO_CFG.shareToken = !!rc.shareToken;
+      cfgChanged = true;
+    }
+    if(rc.shareToken && CARGO_CFG.shareToken && Number(rc.tokenAt || 0) > (Number(CARGO_CFG.tokenAt) || 0)){
+      CARGO_CFG.token = String(rc.token || '');
+      CARGO_CFG.userCode = String(rc.userCode || '');
+      CARGO_CFG.lastUser = String(rc.lastUser || CARGO_CFG.lastUser || '');
+      CARGO_CFG.tokenAt = Number(rc.tokenAt) || 0;
+      _cargoNeedLogin = false;
+      cfgChanged = true;
+    }
+    if(cfgChanged){
+      cargoPersistCfgLocal();
+      changed = true;
+      try{ cargoReconcileSchedule(); }catch(e){}
+    }
+  }
+
+  if(data.state && typeof data.state === 'object' && !Array.isArray(data.state)){
+    let stChanged = false;
+    Object.keys(data.state).forEach(k => {
+      const rv = data.state[k];
+      if(!rv || typeof rv !== 'object') return;
+      const lv = CARGO_STATE[k];
+      if(!lv || Number(rv.t || 0) >= Number(lv.t || 0)){
+        if(!lv || lv.sig !== rv.sig || lv.r !== rv.r || lv.c !== rv.c || lv.m !== rv.m || Number(lv.t) !== Number(rv.t)){
+          CARGO_STATE[k] = { sig: rv.sig || '', c: (rv.c === 0 || rv.c === 1) ? rv.c : null, r: rv.r || 'wait', m: String(rv.m || ''), t: Number(rv.t) || 0 };
+          stChanged = true;
+        }
+      }
+    });
+    if(stChanged){ cargoPersistStateLocal(); changed = true; }
+  }
+
+  if(Array.isArray(data.logs) && data.logs.length){
+    const seen = new Set(CARGO_LOGS.map(l => l.t + '|' + (l.k || '') + '|' + l.m));
+    let added = 0;
+    data.logs.forEach(l => {
+      if(!l || !l.m) return;
+      const t = Number(l.t) || Date.now();
+      const key = t + '|' + (l.k || 'info') + '|' + String(l.m);
+      if(seen.has(key)) return;
+      seen.add(key);
+      CARGO_LOGS.push({ t: t, m: String(l.m), k: l.k || 'info' });
+      added++;
+    });
+    if(added){
+      CARGO_LOGS.sort((a, b) => b.t - a.t);
+      if(CARGO_LOGS.length > CARGO_MAX_LOG) CARGO_LOGS.length = CARGO_MAX_LOG;
+      cargoPersistLogsLocal();
+      changed = true;
+    }
+  }
+
+  if(data.lease && typeof data.lease === 'object'){
+    const rl = data.lease;
+    if(!_cargoLease || Number(rl.ts || 0) > Number(_cargoLease.ts || 0)){
+      _cargoLease = { id: String(rl.id || ''), name: String(rl.name || ''), until: Number(rl.until) || 0, ts: Number(rl.ts) || 0 };
+    }
+  }
+  return changed;
+}
+async function cargoCloudPull(){
+  if(!supabaseClient) return null;
+  try{
+    const { data } = await supabaseClient.from(SUPABASE_TABLE).select('payload').eq('id', CONFIG_ROW_ID).maybeSingle();
+    const c = (data && data.payload && !Array.isArray(data.payload) && data.payload.data) ? data.payload.data.cargo : null;
+    if(c && typeof c === 'object'){ cargoApplyCloud(c); return c; }
+  }catch(e){}
+  return null;
+}
+function cargoCloudTouch(){
+  if(!_cargoCloudReady || !supabaseClient) return;
+  clearTimeout(_cargoCloudTimer);
+  _cargoCloudTimer = setTimeout(() => { _cargoCloudTimer = null; _pushConfigToCloud(); }, 1200);
+}
+function cargoCloudFlush(){
+  clearTimeout(_cargoCloudTimer);
+  _cargoCloudTimer = null;
+  if(!_cargoCloudReady || !supabaseClient) return Promise.resolve();
+  return _pushConfigToCloud();
+}
+function cargoLeaseHolder(){
+  return (_cargoLease && Number(_cargoLease.until) > Date.now()) ? _cargoLease : null;
+}
+function cargoLeaseIsMine(){ const h = cargoLeaseHolder(); return !!h && h.id === CLIENT_ID; }
+function cargoLeaseStartRenew(){
+  clearInterval(_cargoLeaseTimer);
+  _cargoLeaseTimer = setInterval(() => {
+    if(!cargoLeaseIsMine()){ clearInterval(_cargoLeaseTimer); _cargoLeaseTimer = null; return; }
+    _cargoLease.until = Date.now() + CARGO_LEASE_MS;
+    _cargoLease.ts = Date.now();
+    cargoCloudTouch();
+  }, 30000);
+}
+async function cargoLeaseAcquire(){
+  if(!supabaseClient){ cargoLeaseStartRenew(); return { ok: true, local: true }; }
+  try{ await cargoCloudPull(); }catch(e){}
+  const holder = cargoLeaseHolder();
+  if(holder && holder.id !== CLIENT_ID){ cargoRenderCloudInfo(); return { ok: false, holder: holder }; }
+  _cargoLease = { id: CLIENT_ID, name: CLIENT_NAME, until: Date.now() + CARGO_LEASE_MS, ts: Date.now() };
+  cargoRenderCloudInfo();
+  await _pushConfigToCloud();
+  try{
+    await cargoCloudPull();
+    const h2 = cargoLeaseHolder();
+    if(h2 && h2.id !== CLIENT_ID) return { ok: false, holder: h2 };
+  }catch(e){}
+  cargoLeaseStartRenew();
+  return { ok: true };
+}
+function cargoLeaseRelease(){
+  clearInterval(_cargoLeaseTimer);
+  _cargoLeaseTimer = null;
+  if(_cargoLease && _cargoLease.id === CLIENT_ID){
+    _cargoLease = { id: CLIENT_ID, name: CLIENT_NAME, until: 0, ts: Date.now() };
+    cargoRenderCloudInfo();
+    cargoCloudFlush();
+  }
+}
+
+function cargoLog(msg, kind){
+  CARGO_LOGS.unshift({ t: Date.now(), m: String(msg), k: kind || 'info' });
+  if(CARGO_LOGS.length > CARGO_MAX_LOG) CARGO_LOGS.length = CARGO_MAX_LOG;
+  cargoSaveLogs();
+}
+function cargoSleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+function cargoApiBase(){
+  let b = String(CARGO_CFG.apiBase || CARGO_BASE_DEFAULT).trim();
+  if(!b) b = CARGO_BASE_DEFAULT;
+  return b.replace(/\/+$/, '');
+}
+function cargoWeightKg(u){
+  const n = parseFloat(String(tareNum(u.tare)).replace(/[^\d.]/g, ''));
+  return isFinite(n) ? n : 0;
+}
+function cargoSig(u){
+  const code = String(u.no || '').toUpperCase();
+  return [code, cargoWeightKg(u), u.stockStatus || '', String(u.airlineCode || '').toUpperCase()].join('|');
+}
+function cargoScopedUlds(){
+  if(CARGO_CFG.scope === 'all') return ulds.slice();
+  return ulds.filter(u => u.stockStatus !== 'outbound' || !!CARGO_STATE[String(u.no || '').toUpperCase()]);
+}
+function cargoStatusOf(u){
+  const code = String(u.no || '').toUpperCase();
+  const st = CARGO_STATE[code];
+  const sig = cargoSig(u);
+  if(st && st.sig && st.sig === sig){
+    if(st.r === 'seed') return 'seed';
+    const want = u.stockStatus === 'outbound' ? 1 : 0;
+    if(st.c != null && Number(st.c) !== want) return 'wait';
+    return 'ok';
+  }
+  if(st && st.r === 'fail') return 'fail';
+  return 'wait';
+}
+function cargoPendingCodes(){
+  const out = [];
+  cargoScopedUlds().forEach(u => { const s = cargoStatusOf(u); if(s === 'wait' || s === 'fail') out.push(String(u.no || '').toUpperCase()); });
+  return out;
+}
+
+/* ---------- 接口封装 ---------- */
+async function cargoApi(path, opt){
+  opt = opt || {};
+  let url = cargoApiBase() + path;
+  if(opt.query){
+    const qs = new URLSearchParams();
+    Object.keys(opt.query).forEach(k => {
+      const v = opt.query[k];
+      if(v !== undefined && v !== null && v !== '') qs.append(k, v);
+    });
+    const s = qs.toString();
+    if(s) url += (url.indexOf('?') >= 0 ? '&' : '?') + s;
+  }
+  const headers = { 'source': 'PCadmin' };
+  if(CARGO_CFG.token) headers['token'] = CARGO_CFG.token;
+  if(CARGO_CFG.userCode) headers['userCode'] = CARGO_CFG.userCode;
+  let body;
+  if(opt.body !== undefined){ headers['Content-Type'] = 'application/json'; body = JSON.stringify(opt.body); }
+  const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+  const timer = setTimeout(() => { if(ctrl) ctrl.abort(); }, opt.timeout || 20000);
+  let res;
+  try{
+    res = await fetch(url, { method: opt.method || 'GET', headers, body, signal: ctrl ? ctrl.signal : undefined });
+  }catch(e){
+    clearTimeout(timer);
+    throw new Error(/abort/i.test(String(e && e.name)) ? '请求超时' : '网络连接失败（检查接口地址 / 网络）');
+  }
+  clearTimeout(timer);
+  if(!res.ok) throw new Error('接口异常 HTTP ' + res.status);
+  let j = null;
+  try{ j = await res.json(); }catch(e){ throw new Error('接口返回格式异常（非 JSON）'); }
+  if(Number(j.code) === 1003){
+    _cargoNeedLogin = true;
+    cargoUpdateChip();
+    throw new Error('登录失效，请重新登录货站系统');
+  }
+  if(Number(j.code) !== 1) throw new Error(j.message || ('接口错误 code=' + j.code));
+  return j.data;
+}
+
+/* ---------- 登录 / Token ---------- */
+function cargoRefreshCaptcha(){
+  const img = $('cargoCaptchaImg');
+  if(!img) return;
+  img.src = cargoApiBase() + '/login/getVerificode?time=' + Date.now();
+}
+function cargoOpenLogin(){
+  const nameEl = $('cargoLoginName');
+  if(nameEl) nameEl.value = CARGO_CFG.lastUser || '';
+  $('cargoLoginPwd').value = '';
+  $('cargoLoginCode').value = '';
+  $('cargoLoginErr').hidden = true;
+  cargoRefreshCaptcha();
+  openModal('modalCargoLogin');
+  setTimeout(() => { try{ nameEl.focus(); }catch(e){} }, 120);
+}
+async function cargoDoLogin(){
+  const name = ($('cargoLoginName').value || '').trim();
+  const pwd = $('cargoLoginPwd').value || '';
+  const code = ($('cargoLoginCode').value || '').trim();
+  const err = $('cargoLoginErr');
+  err.hidden = true;
+  if(!name || !pwd || !code){ err.textContent = '请填写用户名、密码和验证码'; err.hidden = false; return; }
+  const btn = $('btnCargoDoLogin');
+  btn.disabled = true; btn.textContent = '登录中…';
+  try{
+    const q = new URLSearchParams({ loginName: name, password: pwd, code: code });
+    const res = await fetch(cargoApiBase() + '/login/loginByAccountPlatform?' + q.toString(), { method: 'POST', headers: { 'source': 'PCadmin' } });
+    let j = null;
+    try{ j = await res.json(); }catch(e){ throw new Error('登录接口返回异常'); }
+    if(Number(j.code) !== 1) throw new Error(j.message || '登录失败');
+    const d = j.data || {};
+    CARGO_CFG.token = d.token || '';
+    CARGO_CFG.userCode = (d.user && (d.user.userCode || d.user.loginName)) || '';
+    CARGO_CFG.tokenAt = Date.now();
+    CARGO_CFG.lastUser = name;
+    CARGO_CFG.cfgAt = CARGO_CFG.tokenAt;
+    _cargoNeedLogin = false;
+    cargoSaveCfg();
+    cargoLog('✅ 登录货站系统成功（' + name + '）' + (CARGO_CFG.shareToken ? '，Token 已同步云端' : ''), 'ok');
+    closeModal('modalCargoLogin');
+    $('cargoLoginPwd').value = '';
+    toast('✅ 登录成功' + (CARGO_CFG.shareToken ? '，Token 已同步云端' : ''));
+    cargoUpdateChip();
+    await cargoTest(true);
+    renderCargoView();
+  }catch(e){
+    err.textContent = e.message || '登录失败';
+    err.hidden = false;
+    cargoRefreshCaptcha();
+  }finally{
+    btn.disabled = false; btn.textContent = '登录';
+  }
+}
+function cargoOpenToken(){
+  $('cargoTokenInput').value = CARGO_CFG.token || '';
+  $('cargoUserCode').value = CARGO_CFG.userCode || '';
+  $('cargoTokenErr').hidden = true;
+  openModal('modalCargoToken');
+}
+async function cargoSaveToken(){
+  const err = $('cargoTokenErr');
+  err.hidden = true;
+  let raw = String($('cargoTokenInput').value || '').trim();
+  if(!raw){
+    CARGO_CFG.token = ''; CARGO_CFG.userCode = ''; CARGO_CFG.auto = false; _cargoNeedLogin = false;
+    CARGO_CFG.tokenAt = Date.now();
+    CARGO_CFG.cfgAt = CARGO_CFG.tokenAt;
+    cargoSaveCfg(); closeModal('modalCargoToken'); renderCargoView(); cargoUpdateChip();
+    toast('已清除货站登录信息');
+    return;
+  }
+  if(/^\{/.test(raw)){
+    try{ const o = JSON.parse(raw); raw = o.token || o.access_token || raw; }catch(e){}
+  }
+  raw = raw.replace(/^Bearer\s+/i, '');
+  const m = raw.match(/Admin-Token=([^;\s]+)/i);
+  if(m) raw = m[1];
+  raw = raw.replace(/^["']|["']$/g, '').trim();
+  if(raw.length < 8){ err.textContent = 'Token 格式不正确，请重新复制'; err.hidden = false; return; }
+  CARGO_CFG.token = raw;
+  CARGO_CFG.userCode = String($('cargoUserCode').value || '').trim();
+  CARGO_CFG.tokenAt = Date.now();
+  CARGO_CFG.cfgAt = CARGO_CFG.tokenAt;
+  _cargoNeedLogin = false;
+  cargoSaveCfg();
+  cargoLog('✅ 已保存 Token' + (CARGO_CFG.shareToken ? '（已同步云端，多端共用）' : ''), 'ok');
+  closeModal('modalCargoToken');
+  cargoUpdateChip();
+  renderCargoView();
+  await cargoTest();
+}
+
+/* ---------- 连接测试 ---------- */
+async function cargoTest(silent){
+  if(!CARGO_CFG.token){ if(!silent) toast('❌ 请先登录货站系统'); return false; }
+  try{
+    const d = await cargoApi('/waybills/tUld/tUldPage', { query: { pageNum: 1, pageSize: 50 } });
+    _cargoNeedLogin = false;
+    cargoApplyGlobalScale(d && d.records);
+    const total = (d && d.total != null) ? d.total : '?';
+    cargoLog('✅ 连接测试成功，货站 ULD 台账 '+total+' 条', 'ok');
+    if(!silent) toast('✅ 连接正常，货站 ULD 记录共 '+total+' 条');
+    cargoUpdateChip(); renderCargoView();
+    return true;
+  }catch(e){
+    if(/登录失效/.test(String(e.message))) _cargoNeedLogin = true;
+    cargoLog('❌ 连接测试失败：'+e.message, 'err');
+    if(!silent) toast('❌ '+e.message);
+    cargoUpdateChip(); renderCargoView();
+    return false;
+  }
+}
+function cargoApplyGlobalScale(recs){
+  const ws = [];
+  (recs || []).forEach(r => { const w = Number(r && r.selfWeight); if(isFinite(w) && w > 0) ws.push(w); });
+  if(ws.length < 8) return;
+  ws.sort((a, b) => a - b);
+  const med = ws[Math.floor(ws.length / 2)];
+  let scale = CARGO_CFG.weightScale || 1;
+  if(med > 2000) scale = 1000;
+  else if(med < 1000) scale = 1;
+  else return;
+  if(scale !== CARGO_CFG.weightScale){
+    CARGO_CFG.weightScale = scale;
+    CARGO_CFG.cfgAt = Date.now();
+    cargoSaveCfg();
+    cargoLog('ℹ️ 已根据货站现有数据自动识别自重单位为' + (scale === 1000 ? '克' : '千克'), 'warn');
+  }
+}
+
+/* ---------- ULD 映射 ---------- */
+function cargoDetectScale(remote, u){
+  const rw = Number(remote && remote.selfWeight);
+  const lw = cargoWeightKg(u);
+  if(!isFinite(rw) || !lw) return;
+  const cur = CARGO_CFG.weightScale || 1;
+  if(Math.abs(rw - lw * cur) <= 0.5) return;
+  if(Math.abs(rw - lw * 1000) <= 0.5){ CARGO_CFG.weightScale = 1000; CARGO_CFG.cfgAt = Date.now(); cargoSaveCfg(); }
+  else if(Math.abs(rw - lw) <= 0.5){ CARGO_CFG.weightScale = 1; CARGO_CFG.cfgAt = Date.now(); cargoSaveCfg(); }
+}
+function cargoPayload(u, remote){
+  const sp = splitNo(u.no);
+  const scale = CARGO_CFG.weightScale || 1;
+  let w = Math.round(cargoWeightKg(u) * scale * 100) / 100;
+  if(!(w > 0) && remote && Number(remote.selfWeight) > 0) w = Number(remote.selfWeight);
+  // 与货站前端「新增」保持完全一致的字段：只传编号分段，不传 uldCode / id
+  const p = {
+    uldCodeOne: sp.model,
+    uldCodeTwo: sp.num,
+    uldCodeThird: '',
+    type: 0,
+    uldOwnerCode: sp.code,
+    selfWeight: w,
+    domesticType: Number(CARGO_CFG.domestic) || 2,
+    maxWeight: 0,
+    maxVolume: 0
+  };
+  if(remote){
+    // 货站前端「编辑」会回传 uldCode；maxWeight/maxVolume 前端按 ÷1000 回传
+    p.uldCode = String(u.no || '').toUpperCase();
+    if(Number(remote.maxWeight) > 0) p.maxWeight = Math.round(Number(remote.maxWeight) / 10) / 100;
+    if(Number(remote.maxVolume) > 0) p.maxVolume = Math.round(Number(remote.maxVolume) / 10) / 100;
+  }
+  return p;
+}
+function cargoNeedUpdate(remote, payload){
+  const rw = Number(remote.selfWeight), pw = Number(payload.selfWeight);
+  if(isFinite(rw) && isFinite(pw) && Math.abs(rw - pw) > 0.5) return true;
+  const ro = String(remote.uldOwnerCode || '').toUpperCase();
+  const po = String(payload.uldOwnerCode || '').toUpperCase();
+  if(ro && po && ro !== po) return true;
+  return false;
+}
+async function cargoGetUld(code){
+  const d = await cargoApi('/waybills/tUld/tUldPage', { query: { pageNum: 1, pageSize: 50, uldCode: code } });
+  const recs = (d && d.records) || [];
+  for(let i = 0; i < recs.length; i++){
+    if(String(recs[i].uldCode || '').toUpperCase() === code) return recs[i];
+  }
+  return null;
+}
+async function cargoListAll(onProgress){
+  const map = new Map();
+  let page = 1;
+  const size = 200;
+  let total = 0, collected = 0;
+  for(let guard = 0; guard < 200; guard++){
+    const d = await cargoApi('/waybills/tUld/tUldPage', { query: { pageNum: page, pageSize: size } });
+    const recs = (d && d.records) || [];
+    const t = Number(d && d.total);
+    if(isFinite(t) && t > 0) total = t;
+    for(let i = 0; i < recs.length; i++){
+      const c = String(recs[i].uldCode || '').toUpperCase();
+      if(c) map.set(c, recs[i]);
+    }
+    collected += recs.length;
+    if(onProgress) onProgress(map.size, total || map.size);
+    if(!recs.length) break;
+    if(total && collected >= total) break;
+    if(!total && recs.length < size) break;
+    page++;
+  }
+  return { map, total, truncated: !!(total && map.size < total) };
+}
+async function cargoStep(label, fn){
+  try{ return await fn(); }
+  catch(e){ throw new Error(label + '：' + String((e && e.message) || e)); }
+}
+async function cargoWaitUld(code, tries){
+  for(let i = 0; i < tries; i++){
+    await cargoSleep(i === 0 ? 400 : 800);
+    try{ const r = await cargoGetUld(code); if(r) return r; }catch(e){}
+  }
+  return null;
+}
+async function cargoCreate(u){
+  try{
+    await cargoApi('/waybills/tUld/savaUpdateTUld', { method: 'POST', body: cargoPayload(u, null) });
+    return '新增建档';
+  }catch(e){
+    const msg = String((e && e.message) || e);
+    if(!/不存在/.test(msg)) throw new Error('新增建档：' + msg);
+    const sp = splitNo(u.no);
+    const alt = cargoPayload(u, null);
+    alt.type = 1;
+    alt.uldCodeThird = sp.code;
+    try{
+      await cargoApi('/waybills/tUld/savaUpdateTUld', { method: 'POST', body: alt });
+      return '新增建档(后缀模式)';
+    }catch(err){
+      throw new Error('新增建档：' + msg + '（后缀模式也失败：' + String((err && err.message) || err) + '）');
+    }
+  }
+}
+async function cargoSyncOne(u){
+  const code = String(u.no || '').toUpperCase();
+  const wantCancel = u.stockStatus === 'outbound' ? 1 : 0;
+  const parts = [];
+  let remote = null;
+  try{ remote = await cargoGetUld(code); }
+  catch(e){ throw new Error('查询货站：' + e.message); }
+
+  if(!remote){
+    if(!cargoWeightKg(u)) throw new Error('新增建档：本地缺少自重');
+    parts.push(await cargoCreate(u));
+    remote = await cargoWaitUld(code, 3);
+    if(!remote){
+      await cargoDiag(code);
+      return { msg: parts.join('、') + '，货站暂未查到该编号，稍后自动重试', cancel: 0, pending: true };
+    }
+  }
+
+  cargoDetectScale(remote, u);
+  const payload = cargoPayload(u, remote);
+  if(cargoNeedUpdate(remote, payload)){
+    await cargoStep('更新信息', () => cargoApi('/waybills/tUld/savaUpdateTUld', { method: 'POST', body: payload }));
+    parts.push('更新信息');
+  }
+  const rc = Number(remote.isCancel) === 1 ? 1 : 0;
+  if(rc !== wantCancel){
+    const label = wantCancel ? '核销出港' : '入库在港';
+    const url = wantCancel ? '/waybills/tUld/isCancelBatch' : '/waybills/tUld/unCancelBatch';
+    try{
+      await cargoApi(url, { method: 'POST', body: [code] });
+    }catch(e){
+      if(/不存在/.test(String(e.message))){
+        let again = null;
+        try{ again = await cargoGetUld(code); }catch(err){}
+        if(again){
+          throw new Error(label + '：' + e.message + '（货站查询到该编号，可稍后重试）');
+        }
+        return { msg: label + '未生效，货站暂未查到该编号，稍后自动重试', cancel: 0, pending: true };
+      }
+      throw new Error(label + '：' + e.message);
+    }
+    parts.push(label);
+  }
+  return { msg: parts.length ? parts.join('、') : '已一致', cancel: wantCancel, pending: false };
+}
+async function cargoDiag(code){
+  try{
+    const d = await cargoApi('/waybills/tUld/tUldPage', { query: { pageNum: 1, pageSize: 20, uldCode: code } });
+    const recs = (d && d.records) || [];
+    const hit = recs.filter(r => String(r.uldCode || '').toUpperCase() === code);
+    if(hit.length){
+      const r = hit[0];
+      cargoLog('ℹ️ 诊断 ' + code + '：货站已有该编号（id=' + r.id + '，' + (Number(r.isCancel) === 1 ? '出港' : '在港') + '，自重=' + r.selfWeight + '，承运人=' + r.uldOwnerCode + '）', 'warn');
+      return;
+    }
+    cargoLog('ℹ️ 诊断 ' + code + '：货站查询不到该编号（共 ' + ((d && d.total != null) ? d.total : recs.length) + ' 条结果）', 'warn');
+    if(code.length > 2){
+      const pre = code.slice(0, -2);
+      try{
+        const d2 = await cargoApi('/waybills/tUld/tUldPage', { query: { pageNum: 1, pageSize: 20, uldCode: pre } });
+        const near = ((d2 && d2.records) || []).filter(r => String(r.uldCode || '').toUpperCase() !== code);
+        if(near.length){
+          cargoLog('ℹ️ 诊断 ' + code + '：货站存在近似编号 ' + near.slice(0, 5).map(r => r.uldCode).join('、') + '（可能是建档时后缀没拼上，需要人工核对）', 'warn');
+        }
+      }catch(e){}
+    }
+  }catch(e){
+    cargoLog('ℹ️ 诊断 ' + code + ' 失败：' + e.message, 'warn');
+  }
+}
+
+/* ---------- 同步执行 ---------- */
+function cargoProgressShow(label){
+  const w = $('cargoProgWrap'), t = $('cargoProgTxt'), b = $('cargoProgBar');
+  if(w) w.hidden = false;
+  if(b) b.style.width = '0%';
+  if(t){ t.hidden = false; t.textContent = label || '准备同步…'; }
+}
+function cargoProgressUpdate(done, total){
+  const b = $('cargoProgBar'), t = $('cargoProgTxt');
+  const pct = total ? Math.min(100, Math.round(done / total * 100)) : 0;
+  if(b) b.style.width = pct + '%';
+  if(t) t.textContent = '已处理 ' + done + ' / ' + total + '（' + pct + '%）';
+}
+function cargoProgressHide(){
+  const w = $('cargoProgWrap'), t = $('cargoProgTxt');
+  if(w) w.hidden = true;
+  if(t) t.hidden = true;
+}
+
+async function cargoSyncCodes(codes, opts){
+  opts = opts || {};
+  if(!isAdmin()){ if(!opts.silent) toast('❌ 仅管理员可操作货站对接'); return; }
+  if(_cargoBusy){ if(!opts.silent) toast('⚠️ 正在同步中，请稍候'); return; }
+  if(!CARGO_CFG.token){ if(!opts.silent){ toast('❌ 请先登录货站系统'); applyNav('cargo'); } return; }
+  const list = (codes || []).map(c => String(c || '').toUpperCase()).filter(Boolean);
+  if(!list.length){ if(!opts.silent) toast('✅ 没有待同步的记录'); return; }
+  _cargoBusy = true; _cargoAbort = false;
+  let ok = 0, fail = 0, wait = 0, done = 0;
+  let leased = false;
+  try{
+    if(!opts.leaseHeld){
+      cargoProgressShow('正在获取多端同步锁…');
+      const lease = await cargoLeaseAcquire();
+      if(!lease.ok){
+        const who = (lease.holder && (lease.holder.name || lease.holder.id)) || '其他设备';
+        if(!opts.silent) toast('⚠️ ' + who + ' 正在同步货站，请稍后再试');
+        cargoLog('⚠️ 跳过同步：' + who + ' 正在同步货站', 'warn');
+        return;
+      }
+      leased = true;
+    }
+    cargoProgressShow('准备同步 ' + list.length + ' 条…');
+    for(let i = 0; i < list.length; i++){
+      if(_cargoAbort) break;
+      const code = list[i];
+      const u = getUldByNo(code);
+      if(!u){ done++; cargoProgressUpdate(done, list.length); continue; }
+      try{
+        const res = await cargoSyncOne(u);
+        if(res && res.pending){
+          CARGO_STATE[code] = { sig: '', c: res.cancel, r: 'wait', m: res.msg, t: Date.now() };
+          wait++;
+          cargoLog('⏳ ' + code + '：' + res.msg, 'warn');
+        }else{
+          CARGO_STATE[code] = { sig: cargoSig(u), c: (res && res.cancel != null ? res.cancel : (u.stockStatus === 'outbound' ? 1 : 0)), r: 'ok', m: (res && res.msg) || '已同步', t: Date.now() };
+          ok++;
+          if(!opts.silent) cargoLog('✅ ' + code + '：' + ((res && res.msg) || '已同步'), 'ok');
+        }
+      }catch(err){
+        const msg = String((err && err.message) || err);
+        CARGO_STATE[code] = { sig: '', c: null, r: 'fail', m: msg, t: Date.now() };
+        fail++;
+        cargoLog('❌ ' + code + '：' + msg, 'err');
+        if(/登录失效/.test(msg)){ _cargoNeedLogin = true; _cargoAbort = true; }
+        else await cargoDiag(code);
+      }
+      done++;
+      cargoSaveState();
+      cargoProgressUpdate(done, list.length);
+      if(!opts.fast) await cargoSleep(120);
+    }
+    CARGO_CFG.lastRun = Date.now();
+    cargoSaveCfg();
+    renderCargoView();
+    cargoUpdateChip();
+    const tail = (wait ? ('，待复核 ' + wait) : '');
+    if(opts.silent){ if(fail) toast('⚠️ 货站同步失败 ' + fail + ' 条，点「货站对接」查看'); }
+    else toast(fail ? ('⚠️ 同步完成：成功 ' + ok + tail + '，失败 ' + fail) : ('✅ 同步完成：' + ok + ' 条' + tail));
+  } finally {
+    _cargoBusy = false;
+    cargoProgressHide();
+    if(leased) cargoLeaseRelease();
+  }
+}
+
+async function cargoFullSync(opts){
+  const auto = !!(opts && opts.auto);
+  if(!isAdmin()){ if(!auto) toast('❌ 仅管理员可操作货站对接'); return; }
+  if(_cargoBusy){ if(!auto) toast('⚠️ 正在同步中'); return; }
+  if(!CARGO_CFG.token){ if(!auto){ toast('❌ 请先登录货站系统'); applyNav('cargo'); } return; }
+  const scoped = cargoScopedUlds();
+  if(!scoped.length){ if(!auto) toast('⚠️ 当前同步范围内没有记录'); return; }
+  if(!auto && !confirm('将读取货站系统 ULD 台账，与本地 ' + scoped.length + ' 条记录逐条比对，差异记录自动写入货站系统。\n\n是否继续？')) return;
+  _cargoBusy = true; _cargoAbort = false;
+  if(!auto) cargoProgressShow('正在获取多端同步锁…');
+  const lease = await cargoLeaseAcquire();
+  if(!lease.ok){
+    _cargoBusy = false;
+    if(!auto) cargoProgressHide();
+    const who = (lease.holder && (lease.holder.name || lease.holder.id)) || '其他设备';
+    if(auto) cargoLog('⏭ 跳过每小时比对：' + who + ' 正在同步', 'warn');
+    else toast('⚠️ ' + who + ' 正在同步货站，请稍后再试');
+    return;
+  }
+  try{
+    if(!auto) cargoProgressShow('正在读取货站 ULD 台账…');
+    let listRes;
+    try{ listRes = await cargoListAll(auto ? null : ((n, t) => cargoProgressUpdate(n, Number(t) || n))); }
+    catch(e){
+      cargoLog('❌ 读取货站台账失败：' + e.message, 'err');
+      if(!auto) toast('❌ 读取货站台账失败：' + e.message);
+      return;
+    }
+    const remote = listRes.map;
+    cargoApplyGlobalScale(Array.from(remote.values()));
+    cargoLog('📥 已读取货站台账 ' + remote.size + ' 条' + (listRes.truncated ? '（分页受限，将逐条核对）' : ''), 'ok');
+    const todo = [];
+    let matched = 0;
+    for(let i = 0; i < scoped.length; i++){
+      const u = scoped[i];
+      const code = String(u.no || '').toUpperCase();
+      let r = remote.get(code);
+      if(!r && listRes.truncated){
+        try{ r = await cargoGetUld(code); }catch(e){}
+        if(r) remote.set(code, r);
+      }
+      if(!r){ todo.push(code); }
+      else{
+        cargoDetectScale(r, u);
+        const payload = cargoPayload(u, r);
+        const rc = Number(r.isCancel) === 1 ? 1 : 0;
+        const want = u.stockStatus === 'outbound' ? 1 : 0;
+        if(cargoNeedUpdate(r, payload) || rc !== want){ todo.push(code); }
+        else{
+          CARGO_STATE[code] = { sig: cargoSig(u), c: rc, r: 'ok', m: '已一致', t: Date.now() };
+          matched++;
+        }
+      }
+      if(!auto && i % 20 === 0) cargoProgressUpdate(i + 1, scoped.length);
+    }
+    cargoSaveState();
+    _cargoBusy = false; cargoProgressHide();
+    renderCargoView();
+    if(!todo.length){
+      if(auto){ cargoLog('🕐 每小时比对：货站已一致（' + matched + ' 条无需同步）', 'ok'); try{ renderCargoLog(); }catch(e){} }
+      else toast('✅ 货站台账已与本地一致（' + matched + ' 条无需同步）');
+      return;
+    }
+    if(!auto && !confirm('比对完成：' + matched + ' 条一致，' + todo.length + ' 条存在差异（新增 / 自重或承运人不同 / 在港出港状态不同）。\n\n确认写入货站系统？')) return;
+    if(auto) cargoLog('🕐 每小时比对：' + matched + ' 条一致，' + todo.length + ' 条差异，自动写入货站', 'warn');
+    await cargoSyncCodes(todo, { leaseHeld: true, silent: auto, fast: auto });
+    if(auto){ cargoLog('🕐 每小时比对完成', 'ok'); try{ renderCargoLog(); }catch(e){} }
+  } finally {
+    _cargoBusy = false;
+    cargoProgressHide();
+    cargoLeaseRelease();
+  }
+}
+
+function cargoSeedState(silent){
+  if(!isAdmin()){ if(!silent) toast('❌ 仅管理员可操作货站对接'); return; }
+  const list = cargoScopedUlds();
+  if(!silent && !confirm('将把当前 ' + list.length + ' 条记录标记为「已同步」。\n\n不会向货站系统写入任何数据，之后新增 / 变更才会推送；该状态会同步到云端所有设备。是否继续？')) return;
+  list.forEach(u => {
+    const code = String(u.no || '').toUpperCase();
+    CARGO_STATE[code] = { sig: cargoSig(u), c: null, r: 'seed', m: '已标记', t: Date.now() };
+  });
+  cargoSaveState();
+  renderCargoView();
+  if(!silent) toast('✅ 已标记 ' + list.length + ' 条为已同步');
+}
+
+/* ---------- 自动同步 ---------- */
+function cargoOnDataChanged(){
+  if(!isAdmin()) return;
+  if(!CARGO_CFG.auto || !CARGO_CFG.token) return;
+  clearTimeout(_cargoAutoTimer);
+  _cargoAutoTimer = setTimeout(cargoAutoTick, 6000);
+}
+function cargoAutoTick(){
+  if(!isAdmin()) return;
+  if(_cargoBusy || !CARGO_CFG.auto || !CARGO_CFG.token || _cargoNeedLogin) return;
+  const holder = cargoLeaseHolder();
+  if(holder && holder.id !== CLIENT_ID) return; // 其他设备正在同步，等它或等锁过期
+  const codes = cargoPendingCodes();
+  if(!codes.length) return;
+  cargoSyncCodes(codes.slice(0, 80), { silent: true });
+}
+
+/* ---------- 渲染 ---------- */
+function cargoUpdateChip(){
+  const chip = $('cargoChip');
+  if(!chip) return;
+  chip.classList.remove('on', 'err', 'warn');
+  if(!CARGO_CFG.token){ chip.textContent = '货站未登录'; return; }
+  if(_cargoNeedLogin){ chip.classList.add('err'); chip.textContent = '货站登录失效'; return; }
+  chip.classList.add('on');
+  chip.textContent = '货站已连接';
+}
+function cargoStatusBadge(s, st){
+  if(s === 'ok') return '<span class="cargo-badge ok">已同步</span>';
+  if(s === 'seed') return '<span class="cargo-badge seed">已标记</span>';
+  if(s === 'fail') return '<span class="cargo-badge fail" title="' + esc((st && st.m) || '') + '">失败</span>';
+  return '<span class="cargo-badge wait">待同步</span>';
+}
+function cargoRenderCloudInfo(){
+  const el = $('cargoCloudInfo');
+  if(!el) return;
+  const holder = cargoLeaseHolder();
+  el.innerHTML = '☁️ 多端云同步 · 本机 <b>' + esc(CLIENT_NAME) + '</b>'
+    + ' · 同步端：' + (holder ? (holder.id === CLIENT_ID ? '<b>本机</b>' : esc(holder.name || '其他设备')) : '空闲')
+    + ' · 云端更新：' + (CARGO_CLOUD_UPDATED ? fmt(new Date(CARGO_CLOUD_UPDATED)) : '—')
+    + (CARGO_CFG.shareToken ? ' · <b>Token 已共享</b>' : '');
+}
+function renderCargoView(){
+  if(!$('view-cargo')) return;
+  cargoUpdateChip();
+  const pill = $('cargoPill');
+  if(pill){
+    pill.classList.remove('on', 'err', 'warn');
+    if(!CARGO_CFG.token){ pill.textContent = '未登录'; }
+    else if(_cargoNeedLogin){ pill.classList.add('err'); pill.textContent = '登录已失效'; }
+    else { pill.classList.add('on'); pill.textContent = '已连接'; }
+  }
+  const ti = $('cargoTokenInfo');
+  if(ti){
+    if(!CARGO_CFG.token){ ti.textContent = '尚未登录。点「登录货站系统」用账号密码登录，或粘贴 Token。'; }
+    else{
+      const when = CARGO_CFG.tokenAt ? fmt(new Date(CARGO_CFG.tokenAt)) : '未知';
+      ti.textContent = '已保存 Token' + (CARGO_CFG.lastUser ? '（账号：' + CARGO_CFG.lastUser + '）' : '') + ' · 获取时间：' + when + (CARGO_CFG.lastRun ? ' · 上次同步：' + fmt(new Date(CARGO_CFG.lastRun)) : '');
+    }
+  }
+  const wm = $('cargoWeightMode');
+  if(wm) wm.textContent = '自重单位：' + ((CARGO_CFG.weightScale === 1000) ? '克（已自动识别）' : '千克');
+  const api = $('cargoApiBase');
+  if(api && document.activeElement !== api) api.value = CARGO_CFG.apiBase || CARGO_BASE_DEFAULT;
+  const shareEl = $('cargoShareToken');
+  if(shareEl) shareEl.checked = !!CARGO_CFG.shareToken;
+  const reconEl = $('cargoReconcile');
+  if(reconEl) reconEl.checked = !!CARGO_CFG.reconcile;
+  cargoRenderCloudInfo();
+  cargoRenderReconInfo();
+
+  const scoped = cargoScopedUlds();
+  let ok = 0, wait = 0, fail = 0;
+  scoped.forEach(u => { const s = cargoStatusOf(u); if(s === 'ok' || s === 'seed') ok++; else if(s === 'fail') fail++; else wait++; });
+  if($('cargoCntTotal')) $('cargoCntTotal').textContent = scoped.length;
+  if($('cargoCntOk')) $('cargoCntOk').textContent = ok;
+  if($('cargoCntWait')) $('cargoCntWait').textContent = wait;
+  if($('cargoCntFail')) $('cargoCntFail').textContent = fail;
+
+  const filter = ($('cargoFilter') && $('cargoFilter').value) || 'all';
+  const rows = [];
+  scoped.forEach(u => {
+    const s = cargoStatusOf(u);
+    if(filter === 'ok' && !(s === 'ok' || s === 'seed')) return;
+    if(filter !== 'all' && filter !== 'ok' && s !== filter) return;
+    rows.push({ u, s });
+  });
+  rows.sort((a, b) => {
+    const rank = x => (x.s === 'fail' ? 0 : x.s === 'wait' ? 1 : 2);
+    const d = rank(a) - rank(b);
+    if(d) return d;
+    const ta = CARGO_STATE[String(a.u.no).toUpperCase()];
+    const tb = CARGO_STATE[String(b.u.no).toUpperCase()];
+    return ((tb && tb.t) || 0) - ((ta && ta.t) || 0);
+  });
+  const shown = rows.slice(0, CARGO_MAX_ROWS);
+  const tbody = $('cargoTbody');
+  if(tbody){
+    tbody.innerHTML = shown.map(({ u, s }) => {
+      const st = CARGO_STATE[String(u.no || '').toUpperCase()];
+      const stk = STOCK[u.stockStatus] || STOCK.inbound;
+      const remoteTxt = (st && st.c === 1) ? '出港' : (st && st.c === 0 ? '在港' : '—');
+      const timeTxt = (st && st.t) ? fmt(new Date(st.t)) : '—';
+      const act = (s === 'ok' || s === 'seed') ? '<span class="muted">—</span>' : '<button class="btn primary" data-cargo-one="' + esc(u.no) + '" style="padding:4px 10px;font-size:11.5px;min-height:30px">同步</button>';
+      return '<tr>'
+        + '<td><span class="uld-no">' + esc(u.no) + '</span></td>'
+        + '<td><span class="badge ' + stk.cls + '">' + stk.label + '</span></td>'
+        + '<td>' + esc(tareNum(u.tare) || '—') + '</td>'
+        + '<td>' + esc(u.airlineName || u.airlineCode || '—') + '</td>'
+        + '<td>' + remoteTxt + '</td>'
+        + '<td>' + cargoStatusBadge(s, st) + (s === 'fail' && st && st.m ? '<div class="muted" style="font-size:10.5px;margin-top:3px;max-width:220px;white-space:normal">' + esc(st.m) + '</div>' : '') + '</td>'
+        + '<td class="muted" style="font-size:11.5px">' + timeTxt + '</td>'
+        + '<td>' + act + '</td>'
+        + '</tr>';
+    }).join('');
+  }
+  if($('cargoEmpty')) $('cargoEmpty').hidden = rows.length > 0;
+  if($('cargoListCount')) $('cargoListCount').textContent = rows.length ? ('显示 ' + shown.length + ' / ' + rows.length + ' 条') : '';
+  renderCargoLog();
+}
+function renderCargoLog(){
+  const el = $('cargoLog');
+  if(!el) return;
+  if(!CARGO_LOGS.length){ el.innerHTML = '<div style="color:#475569">暂无同步日志</div>'; return; }
+  el.innerHTML = CARGO_LOGS.slice(0, 200).map(l => {
+    const d = new Date(l.t);
+    const p = n => String(n).padStart(2, '0');
+    const ts = p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    return '<div class="' + (l.k || 'info') + '"><span class="t">' + ts + '</span>' + esc(l.m) + '</div>';
+  }).join('');
+}
+
+/* ---------- 设置保存 ---------- */
+function cargoSaveSettings(){
+  const baseEl = $('cargoApiBase');
+  CARGO_CFG.apiBase = ((baseEl && baseEl.value.trim()) || CARGO_BASE_DEFAULT).replace(/\/+$/, '');
+  CARGO_CFG.domestic = Number($('cargoDomestic').value) || 2;
+  CARGO_CFG.scope = $('cargoScope').value || 'active';
+  CARGO_CFG.weightScale = Number($('cargoUnit').value) === 1000 ? 1000 : 1;
+  const wantAuto = !!$('cargoAuto').checked;
+  const wantRecon = !!$('cargoReconcile').checked;
+  if((wantAuto || wantRecon) && !CARGO_CFG.token){
+    toast('❌ 请先登录货站系统，再启用自动同步 / 每小时比对');
+    if($('cargoAuto')) $('cargoAuto').checked = false;
+    if($('cargoReconcile')) $('cargoReconcile').checked = false;
+    CARGO_CFG.auto = false; CARGO_CFG.reconcile = false;
+    CARGO_CFG.cfgAt = Date.now();
+    cargoSaveCfg(); renderCargoView();
+    return;
+  }
+  CARGO_CFG.reconcile = wantRecon;
+  CARGO_CFG.cfgAt = Date.now();
+  if(wantAuto && !CARGO_CFG.auto){
+    const pending = cargoPendingCodes();
+    if(pending.length){
+      $('cargoArmCount').textContent = pending.length;
+      cargoSaveCfg();
+      openModal('modalCargoArm');
+      renderCargoView();
+      return;
+    }
+  }
+  CARGO_CFG.auto = wantAuto;
+  cargoSaveCfg();
+  cargoReconcileSchedule();
+  renderCargoView();
+  toast('✅ 设置已保存');
+}
+
+/* ---------- 多端共用登录（Token 云端保存） ---------- */
+function cargoToggleShareToken(){
+  const el = $('cargoShareToken');
+  if(!el) return;
+  const want = !!el.checked;
+  if(want){
+    if(!CARGO_CFG.token){ el.checked = false; toast('❌ 请先登录货站系统，再开启多端共用登录'); return; }
+    if(!confirm('开启后，当前货站 Token 会保存到云端（与台账配置同一行），所有能打开本页的设备都可以直接写货站系统。\n\n仅建议在内部设备上开启。是否继续？')){
+      el.checked = false; return;
+    }
+  }
+  CARGO_CFG.shareToken = want;
+  CARGO_CFG.shareTokenAt = Date.now();
+  CARGO_CFG.cfgAt = CARGO_CFG.shareTokenAt;
+  cargoSaveCfg();
+  cargoCloudFlush();
+  renderCargoView();
+  toast(want ? '✅ 已开启多端共用登录，Token 会同步到其他设备' : '✅ 已关闭多端共用登录，云端 Token 已清除（仅本机保留）');
+}
+
+/* ---------- 每小时自动全量比对 ---------- */
+let _cargoReconTimer = null;
+let _cargoReconNext = 0;
+function cargoRenderReconInfo(){
+  const el = $('cargoReconInfo');
+  if(!el) return;
+  if(!CARGO_CFG.reconcile){ el.textContent = '下次自动比对：未启用'; return; }
+  if(!CARGO_CFG.token){ el.textContent = '下次自动比对：已启用，但本机未登录货站'; return; }
+  el.textContent = '下次自动比对：' + (_cargoReconNext ? fmt(new Date(_cargoReconNext)) : '待排期') + '（页面需保持打开）';
+}
+function cargoReconcileSchedule(){
+  clearTimeout(_cargoReconTimer);
+  _cargoReconTimer = null;
+  _cargoReconNext = 0;
+  if(!CARGO_CFG.reconcile){ cargoRenderReconInfo(); return; }
+  const now = new Date();
+  const next = new Date(now.getTime());
+  next.setMinutes(5, 0, 0);
+  if(next.getTime() <= now.getTime()) next.setHours(next.getHours() + 1);
+  _cargoReconNext = next.getTime();
+  const delay = Math.max(30000, _cargoReconNext - now.getTime());
+  _cargoReconTimer = setTimeout(async () => {
+    _cargoReconTimer = null;
+    try{ await cargoReconcileTick(); }catch(e){}
+    cargoReconcileSchedule();
+  }, delay);
+  cargoRenderReconInfo();
+}
+async function cargoReconcileTick(){
+  if(!isAdmin()) return;
+  if(!CARGO_CFG.reconcile) return;
+  if(_cargoBusy || !CARGO_CFG.token || _cargoNeedLogin) return;
+  const holder = cargoLeaseHolder();
+  if(holder && holder.id !== CLIENT_ID) return;
+  cargoLog('🕐 开始每小时自动全量比对', 'info');
+  await cargoFullSync({ auto: true });
+}
+
+/* ---------- 事件绑定 ---------- */
+function initCargoSync(){
+  cargoLoad();
+  const api = $('cargoApiBase');
+  if(api) api.value = CARGO_CFG.apiBase || CARGO_BASE_DEFAULT;
+  if($('cargoDomestic')) $('cargoDomestic').value = String(CARGO_CFG.domestic || 2);
+  if($('cargoScope')) $('cargoScope').value = CARGO_CFG.scope || 'active';
+  if($('cargoUnit')) $('cargoUnit').value = String(CARGO_CFG.weightScale === 1000 ? 1000 : 1);
+  if($('cargoAuto')) $('cargoAuto').checked = !!CARGO_CFG.auto;
+  if($('cargoReconcile')) $('cargoReconcile').checked = !!CARGO_CFG.reconcile;
+
+  const on = (id, ev, fn) => { const el = $(id); if(el) el.addEventListener(ev, fn); };
+  on('btnCargoLogin', 'click', cargoOpenLogin);
+  on('btnCargoToken', 'click', cargoOpenToken);
+  on('btnCargoTest', 'click', () => cargoTest(false));
+  on('btnCargoDoLogin', 'click', cargoDoLogin);
+  on('btnCargoSaveToken', 'click', cargoSaveToken);
+  on('btnCargoSaveCfg', 'click', cargoSaveSettings);
+  on('btnCargoSync', 'click', () => cargoSyncCodes(cargoPendingCodes()));
+  on('btnCargoFull', 'click', () => cargoFullSync({}));
+  on('btnCargoSeed', 'click', () => cargoSeedState(false));
+  on('btnCargoRefresh', 'click', renderCargoView);
+  on('cargoShareToken', 'change', cargoToggleShareToken);
+  on('cargoReconcile', 'change', cargoSaveSettings);
+  on('btnCargoClearLog', 'click', () => {
+    if(!confirm('确定清空同步日志？\n\n日志保存在云端，清空后所有设备都会同步清空（同步状态不受影响）。')) return;
+    CARGO_LOGS = []; cargoSaveLogs(); renderCargoLog(); toast('🧹 日志已清空');
+  });
+  on('btnCargoArmFull', 'click', () => {
+    closeModal('modalCargoArm');
+    CARGO_CFG.auto = true; CARGO_CFG.cfgAt = Date.now(); cargoSaveCfg();
+    cargoReconcileSchedule();
+    const codes = cargoPendingCodes();
+    setTimeout(() => cargoSyncCodes(codes), 200);
+  });
+  on('btnCargoArmSkip', 'click', () => {
+    closeModal('modalCargoArm');
+    CARGO_CFG.auto = true; CARGO_CFG.cfgAt = Date.now(); cargoSaveCfg();
+    cargoReconcileSchedule();
+    cargoSeedState(true);
+    toast('✅ 自动同步已开启：今后新增 / 变更将自动推送');
+  });
+  on('cargoChip', 'click', () => applyNav('cargo'));
+  on('cargoCaptchaImg', 'click', cargoRefreshCaptcha);
+  on('cargoFilter', 'change', renderCargoView);
+  on('cargoLoginCode', 'keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); cargoDoLogin(); } });
+  on('cargoLoginPwd', 'keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('cargoLoginCode').focus(); } });
+  on('cargoApiBase', 'change', () => {
+    CARGO_CFG.apiBase = (($('cargoApiBase').value || '').trim() || CARGO_BASE_DEFAULT).replace(/\/+$/, '');
+    cargoSaveCfg(); toast('接口地址已更新');
+  });
+  const tbody = $('cargoTbody');
+  if(tbody){
+    tbody.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-cargo-one]');
+      if(!btn) return;
+      const code = btn.getAttribute('data-cargo-one');
+      btn.disabled = true;
+      cargoSyncCodes([code]).finally(() => { btn.disabled = false; });
+    });
+  }
+
+  window.__cargoOnDataChanged = cargoOnDataChanged;
+  window.__cargoSync = { render: renderCargoView, pending: cargoPendingCodes, cfg: function(){ return CARGO_CFG; }, state: function(){ return CARGO_STATE; }, payload: cargoPayload, test: cargoTest, apiBase: cargoApiBase, sync: cargoSyncCodes };
+  window.__cargoCloud = { snapshot: cargoCloudSnapshot, apply: cargoApplyCloud, pull: cargoCloudPull, flush: cargoCloudFlush, touch: cargoCloudTouch, lease: cargoLeaseAcquire, release: cargoLeaseRelease, holder: cargoLeaseHolder, client: CLIENT_ID, name: CLIENT_NAME, ready: function(){ return _cargoCloudReady; }, recon: cargoReconcileSchedule, reconNext: function(){ return _cargoReconNext; }, reconRun: cargoReconcileTick };
+  try{ MODAL_CLOSE_HOOKS['modalCargoArm'] = function(){ if(!CARGO_CFG.auto && $('cargoAuto')) $('cargoAuto').checked = false; }; }catch(e){}
+  renderCargoView();
+  cargoReconcileSchedule();
+  if(CARGO_CFG.auto && CARGO_CFG.token){
+    setTimeout(() => { if(!_cargoNeedLogin) cargoAutoTick(); }, 8000);
+  }
+  setInterval(() => { if(!_cargoBusy && CARGO_CFG.auto && CARGO_CFG.token && !_cargoNeedLogin) cargoAutoTick(); }, 120000);
+}
 
 /* ============ 启动 ============ */
 window.addEventListener('beforeunload', ()=>{
@@ -3223,13 +4880,17 @@ window.addEventListener('beforeunload', ()=>{
       const { json } = getSerializedUlds();
       localStorage.setItem(ULD_DATA_KEY, json);
     }
+    flushLocalSave();
   }catch(e){}
 });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) flushLocalSave(); });
 
 fillAirlineOptions();
+fillQuickAirlineOptions();
 initOperatorSys();
 updateAdminUI();
 updateTareCounts();
+initCargoSync();
 
 setInterval(()=>{
   const removed=cleanupExpiredOutbound();
@@ -3237,11 +4898,12 @@ setInterval(()=>{
 }, 60*60*1000);
 
 (async function initData(){
+  const bar=$('loadBar'); if(bar) bar.classList.add('on');
+  try{
   let loaded=false;
   try{ loaded=await loadUlds(); }catch(e){}
   if(!loaded){
     seed();
-    // 首次种子数据立即落本地
     const snap = getSerializedUlds();
     _lastLocalSnapshot = snap.json;
     scheduleLocalSave(snap.json);
@@ -3251,8 +4913,15 @@ setInterval(()=>{
   }
   let cfgLoaded=false;
   try{ cfgLoaded=await loadConfigFromCloud(); }catch(e){}
+  _configReady = _configCloudReadOk;
   if(cfgLoaded){ refreshUIAfterConfigSync(); }
   else { saveConfigToCloud(); }
+  let cloudCargo=null;
+  try{ cloudCargo=await cargoCloudPull(); }catch(e){}
+  _cargoCloudReady = true;
+  try{ renderCargoView(); }catch(e){}
+  if(!cloudCargo){ cargoCloudTouch(); }
+  else if(CARGO_CFG.auto && CARGO_CFG.token){ setTimeout(() => { try{ cargoAutoTick(); }catch(e){} }, 3000); }
   const removed=cleanupExpiredOutbound();
   if(removed>0) toast('🧹 已自动清理 '+removed+' 条超过 3 个月的出库记录');
   _lastFingerprint = computeFingerprint();
@@ -3260,6 +4929,9 @@ setInterval(()=>{
   render({skipSave:true}); renderVerifyList();
   setupRealtime();
   updateAdminUI();
+  } finally {
+    if(bar){ bar.classList.add('done'); setTimeout(()=>{ bar.classList.remove('on'); bar.classList.remove('done'); }, 320); }
+  }
 })();
 
 /* ============ Service Worker ============ */
